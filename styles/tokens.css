@@ -41,7 +41,7 @@
   --tone-n: #953800;  /* number  */
   --tone-b: #8250DF;  /* boolean */
   --tone-d: #6E7781;  /* dim     */          /* terminal windows: navy ink */
-  /* Translucent, so chips tint whatever they sit on (white page or sky)
+  /* Translucent, so chips tint whatever they sit on
      instead of sitting on it as grey blocks. */
   --chip:           rgb(23 24 31 / 0.05); /* quiet button / nav fill */
   --chip-hover:     rgb(23 24 31 / 0.09);
@@ -55,11 +55,6 @@
 
   /* Semantic warnings only (a failing contrast check on /dev). */
   --signal: #E43411;
-  --sky-top: #6FA4EC;   /* homepage sky; also the overscroll colour above it */
-  /* The homepage sky, shared by the hero and the root background behind
-     the scrollbar track, so the two always match. */
-  --sky: linear-gradient(180deg, var(--sky-top) 0%, #8EBAF1 30%, #C1DAF8 60%, var(--surface) 100%);
-  --sky-h: min(80svh, 48rem);
 
   /* ── Type scale. Five steps; nothing else sets a size. ────────────────── */
   --text-xs:   0.75rem;                      /* 12  code, console, captions   */
@@ -126,6 +121,4 @@
   --tone-d: #8B949E;
   --chip:           rgb(237 237 237 / 0.08);
   --chip-hover:     rgb(237 237 237 / 0.14);
-  --sky-top:        #0D1018;
-  --sky: linear-gradient(180deg, var(--sky-top) 0%, #10131C 40%, #0F1117 70%, var(--surface) 100%);
 }

@@ -158,10 +158,6 @@ export default function Dev() {
           <Button href="/dev">nav</Button>
           <Button href="/dev" active>nav, current</Button>
         </div>
-        <div className="dev-row dev-sky on-sky">
-          <a href="/dev" className="quiet-btn is-solid">is-solid</a>
-          <a href="/dev" className="quiet-btn">on the sky</a>
-        </div>
       </section>
 
       <section className="dev-section">

@@ -1,4 +1,5 @@
-import { Compare, Motion, SkyOverscroll } from "@/components/work/client";
+import BarField from "@/components/BarField";
+import { Compare, Motion } from "@/components/work/client";
 import { A, Console, Row } from "@/components/work/parts";
 import { consoles, ddCase, pricingMotion } from "@/lib/work";
 
@@ -12,27 +13,19 @@ const more = [
 export default function Home() {
   return (
     <div className="span-all">
-      {/* A dithered sky behind the top of the page; it fades into the page colour. */}
-      <div className="home-sky" aria-hidden suppressHydrationWarning>
-        {/* Before first paint: pick one of three cloud tiles and a random start. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "(function(e){e.dataset.v=1+Math.floor(Math.random()*3);e.style.setProperty('--sky-r',Math.random().toFixed(3))})(document.currentScript.parentElement)",
-          }}
-        />
-        <div className="home-sky-clouds" />
-      </div>
-      <SkyOverscroll />
-      <section className="home-hero on-sky" aria-labelledby="home-title">
-        <h1 id="home-title" className="home-title">Hi, I&apos;m zeriax.</h1>
-        <p className="home-sub">
-          I&apos;m a student and a part-time product designer at DollarDeploy. I also build small
-          tools for things people use every day.
-        </p>
-        <div className="actions">
-          <A href="#work" className="quiet-btn is-solid">See the work</A>
-          <A href="mailto:contact@zeriax.com" className="quiet-btn">Email me</A>
+      <section className="field-hero" aria-label="Introduction">
+        <BarField text="zeriax" />
+        <div className="field-meta">
+          <p className="t-label field-label">Product design / Software engineering</p>
+          <p className="t-label field-year">2026</p>
+          <p className="field-sub">
+            I&apos;m a student and a part-time product designer at DollarDeploy. I also build small
+            tools for things people use every day.
+          </p>
+          <div className="field-actions">
+            <A href="#work" className="quiet-btn is-action">See the work</A>
+            <A href="mailto:contact@zeriax.com" className="quiet-btn">Email me</A>
+          </div>
         </div>
       </section>
 

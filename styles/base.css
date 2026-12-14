@@ -14,8 +14,7 @@
 
 @layer base {
   /* A thin, quiet thumb on a page-coloured track. The track gets its own
-     colour because a transparent one shows the root background, which is
-     sky on the homepage (for the rubber band) all the way down. */
+     colour because a transparent one shows the root background. */
   html {
     scrollbar-gutter: stable;
     scrollbar-width: thin;
