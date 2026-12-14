@@ -144,9 +144,6 @@ body::after {
 
   /* ── Work: a frame, then a name and a few words ── */
   .work { margin-top: clamp(7rem, 14vw, 10rem); scroll-margin-top: 4rem; }
-  .work-head { max-width: 34rem; margin: 0 auto 2.5rem; text-align: center; }
-  .work-head .section-title { margin-bottom: 0.25rem; }
-  .work-meta { margin: 0; font-size: var(--text-sm); line-height: 1.5; color: var(--fg-muted); text-wrap: balance; }
   .work-fig { margin: 0; }
   .work-fig + .work-fig { margin-top: 3.5rem; }
   .frame {
