@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { balls, coverage, fieldAt, lineThickness, type Ball } from "@/lib/form";
+import { valueNoise } from "@/lib/bars";
+import { columnTop, composeField, stripePhase, stripeThickness, type Field } from "@/lib/stripes";
 
-/** A full-bleed field of fine continuous lines that swell into a drifting, morphing blob and thin to hairlines elsewhere. */
+const RADIUS = 220; // how far the pointer reaches, css px
+
+/** A full-bleed field of continuous horizontal stripes in tall columns, thin at the top and solid at the bottom. */
 export default function StripeField({ seed = 11 }: { seed?: number }) {
-  void seed;
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -18,6 +20,7 @@ export default function StripeField({ seed = 11 }: { seed?: number }) {
 
     let w = 1;
     let h = 1;
+    let field: Field = { columns: [], blocks: [], cuts: [] };
     let ink = "#000";
     let raf = 0;
     let visible = true;
@@ -36,6 +39,7 @@ export default function StripeField({ seed = 11 }: { seed?: number }) {
       cv.width = Math.round(w * dpr);
       cv.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      field = composeField(seed, w, h);
     };
 
     const draw = (t: number) => {
@@ -43,35 +47,29 @@ export default function StripeField({ seed = 11 }: { seed?: number }) {
       ptr.sy += (ptr.y - ptr.sy) * 0.12;
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = ink;
-      const pitch = w < 640 ? 7 : 9;
-      const step = w < 640 ? 6 : 4;
-      const bs: Ball[] = balls(t, w, h);
-      if (!reduce.matches && ptr.sx > -1000 && ptr.sx <= w && ptr.sy >= 0 && ptr.sy <= h) {
-        bs.push({ cx: ptr.sx, cy: ptr.sy, r: 0.1 * Math.min(w, h) });
-      }
-      const n = Math.ceil(h / pitch);
-      for (let i = 0; i < n; i++) {
-        const yc = (i + 0.5) * pitch;
-        const hs: number[] = [];
-        ctx.beginPath();
-        for (let x = 0; ; x = Math.min(x + step, w)) {
-          const th = lineThickness(pitch, coverage(fieldAt(bs, x, yc)), 0.75);
-          hs.push(th);
-          ctx.lineTo(x, yc - th / 2);
-          if (x >= w) break;
+      const cols = field.columns;
+      const tt = reduce.matches ? 0 : t;
+      for (let j = 0; j < cols.length; j++) {
+        const col = cols[j];
+        const cx = col.x + col.w / 2;
+        const top = columnTop(col, h, tt, j);
+        const ph = stripePhase(col, tt);
+        // Start one pitch above the top so the phase shift never opens a hole at the top edge.
+        for (let i = 0, y = top - col.pitch + ph; y < h; i++, y = top - col.pitch + ph + i * col.pitch) {
+          if (y + col.pitch / 2 < top) continue;
+          const n = 0.5 + (valueNoise(seed + j, y * 0.004, tt / 9000 + j * 3.1) - 0.5) * 0.6; // damped so the top stays hairline
+          const bump = Math.max(0, 1 - Math.hypot(cx - ptr.sx, y + col.pitch / 2 - ptr.sy) / RADIUS) ** 2;
+          const th = stripeThickness(col, y, h, n, bump);
+          if (th >= 0.5) ctx.fillRect(col.x, Math.round(y), col.w, Math.max(1, Math.round(th)));
         }
-        for (let k = hs.length - 1, x = w; k >= 0; k--) {
-          ctx.lineTo(x, yc + hs[k] / 2);
-          x = k > 0 ? (k - 1) * step : 0;
-        }
-        ctx.closePath();
-        ctx.fill();
       }
+      for (const b of field.blocks) ctx.fillRect(b.x, Math.round(b.y), b.w, Math.round(b.h));
+      for (const c of field.cuts) ctx.clearRect(Math.round(c.x), Math.round(c.y), Math.round(c.w), Math.max(1, Math.round(c.h)));
     };
 
     const frame = (t: number) => {
       raf = 0;
-      draw(reduce.matches ? 0 : t);
+      draw(t);
       if (alive && visible && !reduce.matches) raf = requestAnimationFrame(frame);
     };
     const kick = () => {
@@ -131,7 +129,7 @@ export default function StripeField({ seed = 11 }: { seed?: number }) {
       io.disconnect();
       mo.disconnect();
     };
-  }, []);
+  }, [seed]);
 
   return (
     <div ref={stage} className="field-stage">
