@@ -35,8 +35,8 @@
   }
 
   ::selection {
-    background: var(--accent);
-    color: #fff;
+    background: var(--action);
+    color: var(--action-fg);
   }
 
   input[type="checkbox"] {

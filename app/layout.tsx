@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Inter } from "next/font/google";
+import { Geist_Mono, Inter_Tight } from "next/font/google";
 import ClientShell from "@/components/ClientShell";
 import "./globals.css";
 
-// Inter Variable with its optical-size axis: text cuts at body sizes,
-// display cuts on headings, chosen automatically by size.
-const inter = Inter({
-  variable: "--font-inter",
+// Inter Tight: the free stand-in for the neo-grotesk. A licensed Söhne
+// replaces it by loading /fonts/trial/trial.css locally (never committed).
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
   subsets: ["latin"],
-  axes: ["opsz"],
 });
 
 const geistMono = Geist_Mono({
@@ -45,8 +44,13 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {process.env.NEXT_PUBLIC_TRIAL_FONTS === "1" && (
+          <link rel="stylesheet" href="/fonts/trial/trial.css" />
+        )}
+      </head>
       <body
-        className={`${inter.variable} ${geistMono.variable} antialiased font-sans`}
+        className={`${interTight.variable} ${geistMono.variable} antialiased font-sans`}
       >
         <ClientShell>{children}</ClientShell>
       </body>

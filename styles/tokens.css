@@ -23,11 +23,13 @@
      only a whisper of cool so the page doesn't read blue. */
   --surface:        #FFFFFF;          /* page background            */
   --surface-raised: #F7F7F9;          /* frames behind work         */
-  --fg:             #17181F;          /* 17.6:1  ALL reading text   */
-  --fg-muted:       #5E606C;          /*  6.3:1  notes, meta        */
+  --fg:             #0B0B0C;          /* ink: all reading text and the bars */
+  --fg-muted:       #55555B;          /* notes, meta (measured in Task 5)   */
   --fg-faint:       #A2A4AE;          /*  2.6:1  decorative only    */
   --rule:           #E6E7EB;
-  --accent:         #1F34D6;          /*  8.3:1  cobalt: links, focus, selection */
+  --accent:         var(--fg);        /* links, focus: ink, so the page stays 1-bit */
+  --action:         #FF5B1F;          /* the one orange: fill of the primary action */
+  --action-fg:      #0B0B0C;          /* label on the orange                        */
   /* Terminal windows follow the theme: paper in light, ink in dark. */
   --console:        #FFFFFF;
   --console-fg:     var(--fg);
@@ -88,6 +90,12 @@
   --radius-lg:   12px;   /* frames around work                 */
   --radius-full: 999px;  /* pills, round controls              */
 
+  /* ── Rule widths. The line-weight scale; nothing else sets a border. ─── */
+  --rule-1: 1px;
+  --rule-2: 2px;
+  --rule-4: 4px;
+  --rule-8: 8px;
+
   /* ── Layout ──────────────────────────────────────────────────────────── */
   --gutter:    clamp(1.25rem, 4vw, 3rem);
   --max-width: 1480px;
@@ -100,11 +108,11 @@
   /* Neutral night: plain near-black and grey, cobalt only as the accent. */
   --surface:        #0B0B0C;
   --surface-raised: #141415;
-  --fg:             #EDEDED;          /* 17.3:1 */
+  --fg:             #F4F4F4;
   --fg-muted:       #A1A1A6;          /*  7.6:1 */
   --fg-faint:       #636368;          /*  3.5:1  decorative only */
   --rule:           #222224;
-  --accent:         #7D8CFF;          /*  6.6:1 */
+  --accent:         var(--fg);
   --object-ring:    0 0 0 1px rgb(255 255 255 / 0.08);
   --console:        #111113;
   --console-fg:     #E6E6E6;

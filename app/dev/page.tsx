@@ -12,9 +12,10 @@ const COLOR_TOKENS = [
   ["--fg-muted", "notes, meta, dates"],
   ["--fg-faint", "decorative only, never text"],
   ["--rule", "hairlines between rows"],
-  ["--accent", "links, focus, selection"],
+  ["--accent", "links, focus"],
+  ["--action", "the one orange fill"],
+  ["--action-fg", "label on the orange"],
   ["--console", "terminal windows"],
-  ["--sky-top", "homepage sky and its overscroll"],
 ];
 const TEXT = new Set(["--fg", "--fg-muted", "--fg-faint", "--accent"]);
 

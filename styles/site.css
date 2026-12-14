@@ -77,6 +77,10 @@ body::after {
   .quiet-btn:active { transform: scale(0.97); }
   .quiet-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
+  /* The one filled, orange action per view. */
+  .quiet-btn.is-action { background: var(--action); color: var(--action-fg); font-weight: 500; }
+  .quiet-btn.is-action:hover { background: color-mix(in srgb, var(--action) 88%, var(--fg)); }
+
 
   /* ── Home hero ── */
   .home-hero {

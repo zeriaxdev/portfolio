@@ -44,3 +44,6 @@ next-env.d.ts
 
 # design-tool hook caches
 .impeccable/
+
+# local-only trial fonts (never commit or deploy)
+/public/fonts/trial/
