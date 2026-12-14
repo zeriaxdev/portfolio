@@ -190,7 +190,8 @@ body::after {
     .bar-thumb { grid-row: 1; }
     .spec-stack { grid-column: 3; text-align: end; }
   }
-  .work-also { margin-block: var(--space-6) 0; font-size: var(--text-sm); color: var(--fg-muted); text-align: center; }
+  .work-also { margin-block: 3.5rem 0; font-size: var(--text-sm); color: var(--fg-muted); text-align: center; }
+  .spec-list + .work-also { margin-block-start: var(--space-6); }
   @media (max-width: 48rem) {
     .frame { padding: 4%; min-height: 0; }
     .frame .console-body { font-size: var(--text-xs); }
