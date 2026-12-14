@@ -171,7 +171,26 @@ body::after {
   .work-row { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.75rem; font-size: var(--text-sm); }
   .work-row-name { margin: 0; font-size: inherit; font-weight: 500; }
   .work-row-note { margin: 0; color: var(--fg-muted); text-align: right; text-wrap: pretty; }
-  .work-also { margin-block: 3.5rem 0; font-size: var(--text-sm); color: var(--fg-muted); text-align: center; }
+  /* ── Spec list: thumbnail, name, stack ── */
+  .spec-list { container-type: inline-size; list-style: none; margin: var(--space-8) 0 0; padding: 0; border-block-start: var(--rule-1) solid var(--rule); }
+  .spec-row {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--space-4);
+    row-gap: var(--space-1);
+    padding-block: var(--space-4);
+    border-block-end: var(--rule-1) solid var(--rule);
+  }
+  .spec-name { margin: 0; font-size: var(--text-sm); font-weight: 500; }
+  .bar-thumb { grid-row: 1 / span 2; width: 100%; height: auto; fill: var(--fg); aspect-ratio: 2 / 1; }
+  .spec-stack { grid-column: 2; }
+  @container (min-width: 40rem) {
+    .spec-row { grid-template-columns: 7rem minmax(0, 1fr) minmax(0, 1fr); }
+    .bar-thumb { grid-row: 1; }
+    .spec-stack { grid-column: 3; text-align: end; }
+  }
+  .work-also { margin-block: var(--space-6) 0; font-size: var(--text-sm); color: var(--fg-muted); text-align: center; }
   @media (max-width: 48rem) {
     .frame { padding: 4%; min-height: 0; }
     .frame .console-body { font-size: var(--text-xs); }

@@ -1,14 +1,13 @@
 import BarField from "@/components/BarField";
 import { Compare, Motion } from "@/components/work/client";
-import { A, Console, Row } from "@/components/work/parts";
+import { A, Console, Row, SpecRow } from "@/components/work/parts";
 import { consoles, ddCase, pricingMotion } from "@/lib/work";
+import { projects, type Project } from "@/lib/projects";
 
-const more = [
-  { href: "/portfolio/solidtime-cli", label: "solidtime-cli" },
-  { href: "/portfolio/mcmove", label: "mcmove" },
-  { href: "/portfolio/k-ruoka-scraper", label: "k-ruoka-scraper" },
-  { href: "/portfolio/mac-schoolmenu", label: "mac-schoolmenu" },
-];
+const moreSlugs = ["solidtime-cli", "mcmove", "k-ruoka-scraper", "mac-schoolmenu"];
+const more: Project[] = moreSlugs
+  .map((slug) => projects.find((p) => p.slug === slug))
+  .filter((p): p is Project => Boolean(p));
 
 export default function Home() {
   return (
@@ -60,16 +59,12 @@ export default function Home() {
           </div>
           <Row name="menu-api" href="/portfolio/menu-api" note="Finnish school lunches as one JSON shape" />
         </figure>
-        <p className="work-also">
-          Also{" "}
-          {more.map((l, i) => (
-            <span key={l.href}>
-              <A href={l.href} className="t-link">{l.label}</A>
-              {i < more.length - 2 ? ", " : i === more.length - 2 ? " and " : ". "}
-            </span>
+        <ul className="spec-list">
+          {more.map((p) => (
+            <SpecRow key={p.slug} slug={p.slug} name={p.name} href={`/portfolio/${p.slug}`} stack={p.tags} />
           ))}
-          <A href="/portfolio" className="t-link">See all work</A>
-        </p>
+        </ul>
+        <p className="work-also"><A href="/portfolio" className="t-link">See all work</A></p>
       </section>
 
     </div>
