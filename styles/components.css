@@ -87,7 +87,7 @@
   }
   /* A solid band in the page colour, full viewport width, so the hero bars
      scroll under a clean strip instead of colliding with the nav text. */
-  .corner-bar::before {
+  body:has(.field-hero) .corner-bar::before {
     content: "";
     position: absolute;
     inset-block: 0 -10px;

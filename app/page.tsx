@@ -8,7 +8,7 @@ export default function Home() {
         <BarField text="zeriax" />
         <div className="field-meta">
           <p className="t-label field-label">Product design / Software engineering</p>
-          <p className="t-label field-year">2026</p>
+          <p className="t-label field-year">{new Date().getFullYear()}</p>
           <p className="field-sub">
             I&apos;m a student and a part-time product designer at DollarDeploy. I also build small
             tools for things people use every day.

@@ -3,7 +3,7 @@
    carries the page (design.how is the reference). Colours come from tokens.
    ═══════════════════════════════════════════════════════════════════════ */
 
-/* The hero cloud is wider than the screen on phones; never scroll sideways. */
+/* The full-bleed hero is wider than the content column; never scroll sideways. */
 body { overflow-x: clip; }
 
 /* Content softens into the top and bottom edges of the window instead of
@@ -80,7 +80,7 @@ body::after {
 
 
   /* ── Home hero: the bar field ── */
-  .field-hero { position: relative; z-index: 41; margin-inline: calc(-1 * var(--gutter)); }
+  .field-hero { position: relative; z-index: 41; margin-inline: calc(50% - 50vw); }
   .field-stage { position: relative; height: min(78svh, 56rem); overflow: clip; }
   .field-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .field-h1 { margin: 0; font-size: var(--text-xl); font-weight: 500; letter-spacing: -0.04em; }
@@ -94,6 +94,8 @@ body::after {
     column-gap: var(--space-4);
     row-gap: var(--space-4);
     padding: var(--space-8) var(--gutter) 0;
+    max-width: var(--max-width);
+    margin-inline: auto;
   }
   .field-label { grid-column: 1 / span 8; }
   .field-year { grid-column: 9 / -1; text-align: end; }
@@ -168,6 +170,7 @@ body::after {
   .work-row { display: flex; justify-content: space-between; gap: 1rem; margin-top: 0.75rem; font-size: var(--text-sm); }
   .work-row-name { margin: 0; font-size: inherit; font-weight: 500; }
   .work-row-note { margin: 0; color: var(--fg-muted); text-align: right; text-wrap: pretty; }
+  /* Kept for reuse: SpecRow/BarThumb are not on the homepage right now. Delete together if never reused. */
   /* ── Spec list: thumbnail, name, stack ── */
   .spec-list { container-type: inline-size; list-style: none; margin: var(--space-8) 0 0; padding: 0; border-block-start: var(--rule-1) solid var(--rule); }
   .spec-row {
