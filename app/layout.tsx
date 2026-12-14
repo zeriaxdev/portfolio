@@ -46,7 +46,10 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         {process.env.NEXT_PUBLIC_TRIAL_FONTS === "1" && (
-          <link rel="stylesheet" href="/fonts/trial/trial.css" />
+          <>
+            {/* eslint-disable-next-line @next/next/no-css-tags */}
+            <link rel="stylesheet" href="/fonts/trial/trial.css" />
+          </>
         )}
       </head>
       <body

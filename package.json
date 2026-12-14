@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "sh -c 'set -a; [ -f .env ] && . ./.env; set +a; exec next start'",
     "lint": "eslint",
-    "test": "node --test lib/bars.test.mjs"
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test lib/bars.test.mjs"
   },
   "dependencies": {
     "@base-ui-components/react": "^1.0.0-rc.0",

@@ -81,22 +81,30 @@
   /* Ground and figure swapped. Use anywhere you'd reach for "invert". */
   .invert { background-color: var(--fg); color: var(--surface); }
 
-  /* One link style for the whole site: cobalt, no underline at rest, a full
-     underline on hover, an accent ring on keyboard focus, and a cobalt block
-     with the label in the page colour while pressed. Row titles follow it. */
+  /* One link style for the whole site: ink, underlined at rest (so colour is
+     never the only cue), a thicker underline on hover and keyboard focus, an
+     ink ring on keyboard focus, and an ink block with the label in the page
+     colour while pressed. Row titles follow it. */
   :is(.t-link, .prose a, article a:not(.heading-anchor)),
   .row-link .row-main {
     color: var(--accent);
     text-decoration: none;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
+    text-decoration-thickness: var(--rule-1);
+    text-underline-offset: 0.2em;
     text-decoration-skip-ink: auto;
   }
-  :is(.t-link, .prose a, article a:not(.heading-anchor)):hover,
+  :is(.t-link, .prose a, article a:not(.heading-anchor)) {
+    text-decoration: underline;
+    text-decoration-thickness: var(--rule-1);
+    text-underline-offset: 0.2em;
+  }
+  :is(.t-link, .prose a, article a:not(.heading-anchor)):is(:hover, :focus-visible) {
+    text-decoration-thickness: var(--rule-2);
+  }
   .row-link:hover .row-main { text-decoration-line: underline; }
   :is(.t-link, .prose a, article a:not(.heading-anchor), .row-link):focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
+    outline: var(--rule-2) solid var(--accent);
+    outline-offset: var(--rule-2);
     border-radius: var(--radius-sm);
   }
   :is(.t-link, .prose a, article a:not(.heading-anchor)):active {
