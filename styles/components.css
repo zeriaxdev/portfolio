@@ -136,8 +136,8 @@
     color: var(--btn-fg-active);
   }
   .btn:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: -2px;
+    outline: var(--rule-2) solid var(--accent);
+    outline-offset: calc(-1 * var(--rule-2));
   }
 
   /* pronounced / inverted */
@@ -237,7 +237,7 @@
   .block h2 {
     margin: 0 0 1.75rem;
     padding-top: 0.875rem;
-    border-top: 1px solid var(--fg);
+    border-top: var(--rule-1) solid var(--fg);
     font-size: var(--text-lg);
     font-weight: 600;
     letter-spacing: -0.03em;
@@ -323,7 +323,7 @@
   .list-row {
     display: block;
     padding-block: 1.75rem;
-    border-top: 1px solid var(--rule);
+    border-top: var(--rule-1) solid var(--rule);
     color: inherit;
     text-decoration: none;
   }
@@ -331,7 +331,7 @@
   .list-row:hover .list-title {
     text-decoration: underline;
     text-underline-position: from-font;
-    text-decoration-thickness: 1px;
+    text-decoration-thickness: var(--rule-1);
     text-underline-offset: 2px;
   }
   .list-head {
@@ -375,8 +375,8 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    outline: 1px solid oklch(0 0 0 / 0.1);
-    outline-offset: -1px;
+    outline: var(--rule-1) solid oklch(0 0 0 / 0.1);
+    outline-offset: calc(-1 * var(--rule-1));
   }
 
   .tags { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.9rem; }
@@ -412,7 +412,7 @@
   .list-row {
     display: block;
     padding-block: 1.75rem;
-    border-top: 1px solid var(--rule);
+    border-top: var(--rule-1) solid var(--rule);
     color: inherit;
     text-decoration: none;
   }
@@ -420,7 +420,7 @@
   .list-row:hover .list-title {
     text-decoration: underline;
     text-underline-position: from-font;
-    text-decoration-thickness: 1px;
+    text-decoration-thickness: var(--rule-1);
     text-underline-offset: 2px;
   }
   .list-head {
@@ -464,8 +464,8 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    outline: 1px solid oklch(0 0 0 / 0.1);
-    outline-offset: -1px;
+    outline: var(--rule-1) solid oklch(0 0 0 / 0.1);
+    outline-offset: calc(-1 * var(--rule-1));
   }
 
   .tags { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.9rem; }
@@ -508,8 +508,8 @@
   }
 
   .list-row:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: -2px;
+    outline: var(--rule-2) solid var(--accent);
+    outline-offset: calc(-1 * var(--rule-2));
   }
 }
 
@@ -534,13 +534,13 @@
     transform: translateX(-50%);
     width: min(34rem, calc(100vw - 2rem));
     background: var(--surface-raised);
-    outline: 1px solid var(--rule);
+    outline: var(--rule-1) solid var(--rule);
   }
   .palette-input {
     width: 100%;
     padding: 0.9rem 1rem;
     border: 0;
-    border-bottom: 1px solid var(--rule);
+    border-bottom: var(--rule-1) solid var(--rule);
     background: transparent;
     color: var(--fg);
     font-family: var(--font-sans);
@@ -588,21 +588,21 @@
   .dev-section > h2 { margin-bottom: 0.4rem; }
   .dev-note { color: var(--fg-muted); }
 
-  .dev-swatches { margin-top: 1.5rem; border-top: 1px solid var(--rule); }
+  .dev-swatches { margin-top: 1.5rem; border-top: var(--rule-1) solid var(--rule); }
   .dev-swatch {
     display: grid;
     grid-template-columns: 2rem 12rem 8rem 11rem minmax(0, 1fr);
     align-items: center;
     gap: 1rem;
     padding-block: 0.7rem;
-    border-bottom: 1px solid var(--rule);
+    border-bottom: var(--rule-1) solid var(--rule);
   }
   .dev-swatch-head { color: var(--fg-muted); }
   .dev-swatch-plain { grid-template-columns: 12rem minmax(0, 1fr); }
   .dev-chip {
     width: 1.5rem;
     height: 1.5rem;
-    outline: 1px solid var(--rule);
+    outline: var(--rule-1) solid var(--rule);
   }
   .dev-name { color: var(--fg); }
   @media (max-width: 52rem) {
@@ -614,14 +614,14 @@
     .dev-swatch-head { display: none; }
   }
 
-  .dev-type { margin-top: 1.5rem; border-top: 1px solid var(--rule); }
+  .dev-type { margin-top: 1.5rem; border-top: var(--rule-1) solid var(--rule); }
   .dev-type-row {
     display: grid;
     grid-template-columns: 16rem minmax(0, 1fr);
     gap: 1.5rem;
     align-items: baseline;
     padding-block: 1.5rem;
-    border-bottom: 1px solid var(--rule);
+    border-bottom: var(--rule-1) solid var(--rule);
   }
   .dev-type-meta { display: flex; flex-direction: column; gap: 0.2rem; }
   @media (max-width: 52rem) {

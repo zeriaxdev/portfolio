@@ -105,7 +105,7 @@
   article code {
     padding: 0.1rem 0.35rem;
     background: var(--surface-raised);
-    border: 1px solid var(--rule);
+    border: var(--rule-1) solid var(--rule);
     font-family: var(--font-mono);
     font-size: 0.9em;
   }
@@ -114,7 +114,7 @@
     margin-bottom: 1rem;
     overflow-x: auto;
     background: var(--surface-raised);
-    border: 1px solid var(--rule);
+    border: var(--rule-1) solid var(--rule);
   }
   article pre code {
     @apply p-0 bg-transparent border-none text-sm leading-relaxed rounded-none;
@@ -213,18 +213,18 @@
     margin: 1.5rem 0;
     padding-block: 0.125rem;
     padding-inline-start: 1rem;
-    border-inline-start: 2px solid var(--rule);
+    border-inline-start: var(--rule-2) solid var(--rule);
     color: var(--fg-muted);
     font-style: italic;
   }
   article hr {
     margin-block: 2rem;
     border: 0;
-    border-top: 1px solid var(--rule);
+    border-top: var(--rule-1) solid var(--rule);
   }
   article th {
     padding: 0.75rem 1rem;
-    border-bottom: 1px solid var(--rule);
+    border-bottom: var(--rule-1) solid var(--rule);
     background: var(--surface-raised);
     font-weight: 600;
     color: var(--fg);
@@ -232,7 +232,7 @@
   }
   article td {
     padding: 0.75rem 1rem;
-    border-bottom: 1px solid var(--rule);
+    border-bottom: var(--rule-1) solid var(--rule);
     border-top: 0;
   }
   article tr:last-child td {

@@ -19,7 +19,8 @@
   --grey-100: #FFFFFF;
 
   /* ── Semantic. USE THESE. Contrast measured vs the surface. ─────────── */
-  /* design.how's white space and the posters' one cobalt; greys carry
+  /* design.how's white space; ink carries links and focus, the one orange is
+     --action; greys carry
      only a whisper of cool so the page doesn't read blue. */
   --surface:        #FFFFFF;          /* page background            */
   --surface-raised: #F7F7F9;          /* frames behind work         */
@@ -100,7 +101,7 @@
 
 /* ── Dark theme: the same semantic names, different values. ───────────── */
 .dark {
-  /* Neutral night: plain near-black and grey, cobalt only as the accent. */
+  /* Neutral night: plain near-black and grey, ink for links and focus, orange only as --action. */
   --surface:        #0B0B0C;
   --surface-raised: #141415;
   --fg:             #F4F4F4;
