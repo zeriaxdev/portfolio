@@ -7,6 +7,7 @@ import rehypeHighlight from "rehype-highlight";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import { Pre, Table, P } from "@/components/MDXComponents";
+import PageHead from "@/components/PageHead";
 
 export async function generateStaticParams() {
   const posts = getBlogPosts();
@@ -82,16 +83,20 @@ export default async function BlogPostPage({
           }),
         }}
       />
-      <header className="page-head">
-        <h1 className="page-title">{post.title}</h1>
-        <p className="page-lede">
-          <time dateTime={post.date}>
-            {new Date(post.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
-          </time>
-          , {post.readingTime} min read
-        </p>
-      </header>
-      <article className="col">
+      <PageHead
+        label="Blog"
+        title={post.title}
+        seed={post.slug}
+        lede={
+          <>
+            <time dateTime={post.date}>
+              {new Date(post.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
+            </time>
+            , {post.readingTime} min read
+          </>
+        }
+      />
+      <article className="col col-prose">
         <MDXRemote
           source={post.content}
           options={{

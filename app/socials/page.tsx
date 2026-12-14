@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageHead from "@/components/PageHead";
 import {
   siGithub,
   siX,
@@ -101,10 +102,7 @@ const socials = [
 export default function Socials() {
   return (
     <div className="span-all">
-      <header className="page-head">
-        <h1 className="page-title">Socials</h1>
-        <p className="page-lede">Now, here is a bajillion different ways to contact me.</p>
-      </header>
+      <PageHead label="Socials" title="Socials" lede="Now, here is a bajillion different ways to contact me." seed="socials" />
       <ul className="rows col">
         {socials.map(({ label, href, handle, rel, icon }) => (
           <li key={label}>

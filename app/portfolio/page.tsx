@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import PageHead from "@/components/PageHead";
 import { A, Console, Row } from "@/components/work/parts";
 import { projects } from "@/lib/projects";
 import { consoles, ddCase, hidden, notes, projectConsole } from "@/lib/work";
@@ -18,12 +19,14 @@ export default function Portfolio() {
 
   return (
     <div className="span-all">
-      <header className="page-head">
-        <h1 className="page-title">Work</h1>
-        <p className="page-lede">Product design at DollarDeploy, and small tools I build for myself and other people.</p>
-      </header>
+      <PageHead
+        label="Work"
+        title="Work"
+        lede="Product design at DollarDeploy, and small tools I build for myself and other people."
+        seed="portfolio"
+      />
 
-      <div className="col">
+      <div className="col work-grid">
         {framed.map((p) => {
           const key = projectConsole[p.slug];
           return (

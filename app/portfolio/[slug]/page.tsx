@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import PageHead from "@/components/PageHead";
 import { Compare, Motion } from "@/components/work/client";
 import { A, Console, Row } from "@/components/work/parts";
 import { projects, getProject } from "@/lib/projects";
@@ -33,13 +34,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <div className="span-all">
+      <PageHead label="Work" title={project.name} lede={project.description} seed={project.slug} />
       <div className="col">
         <Link href="/portfolio" className="back"><span aria-hidden>←</span> Work</Link>
       </div>
-      <header className="page-head">
-        <h1 className="page-title">{project.name}</h1>
-        <p className="page-lede">{project.description}</p>
-      </header>
 
       {isDD && (
         <div className="col-wide project-media">

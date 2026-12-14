@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageHead from "@/components/PageHead";
 import { getBlogPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
@@ -12,9 +13,7 @@ export default function BlogPage() {
 
   return (
     <div className="span-all">
-      <header className="page-head">
-        <h1 className="page-title">Blog</h1>
-      </header>
+      <PageHead label="Blog" title="Blog" seed="blog" />
       <ul className="rows col">
         {posts.map((post) => (
           <li key={post.slug}>

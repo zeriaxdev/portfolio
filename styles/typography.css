@@ -101,7 +101,7 @@
   :is(.t-link, .prose a, article a:not(.heading-anchor)):is(:hover, :focus-visible) {
     text-decoration-thickness: var(--rule-2);
   }
-  .row-link:hover .row-main { text-decoration-line: underline; }
+  .row-link:hover .row-main { text-decoration-line: underline; text-decoration-thickness: var(--rule-2); }
   :is(.t-link, .prose a, article a:not(.heading-anchor), .row-link):focus-visible {
     outline: var(--rule-2) solid var(--accent);
     outline-offset: var(--rule-2);

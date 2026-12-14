@@ -80,10 +80,10 @@
      a neutral hairline, never tinted, no drop shadow. */
   --object-ring: 0 0 0 1px rgb(0 0 0 / 0.08);
 
-  /* ── Radius. Small things get small corners. ───────────────────────── */
-  --radius-sm:   6px;    /* chips, focus rings, compare halves */
-  --radius-md:   8px;    /* buttons, consoles, screenshots     */
-  --radius-lg:   12px;   /* frames around work                 */
+  /* ── Radius. Hard edges, to match the stripes: a 2px hint, not a curve. ── */
+  --radius-sm:   2px;    /* chips, focus rings, compare halves */
+  --radius-md:   2px;    /* buttons, consoles, screenshots     */
+  --radius-lg:   2px;    /* frames around work                 */
   --radius-full: 999px;  /* pills, round controls              */
 
   /* ── Rule widths. The line-weight scale; nothing else sets a border. ─── */
