@@ -30,6 +30,7 @@
 2. Accent: existing `--accent` (cobalt) currently colours links, focus rings and selection. It becomes ink (`--fg`) so the page stays 1-bit. A new `--action` / `--action-fg` pair is the orange fill.
 3. Type scale: reuse the existing five-step `--text-*` scale (no new display token); the canvas word is sized in JS to 90% of the stage width. Add a `.t-label` mono style.
 4. Work rows show name, stack tags and a bar thumbnail. There is no year column: project data has no years and none are invented.
+5. Task 6 (added at the user's request after Task 5) removed the work showcase from the homepage; Task 4's spec rows are built but unused. Global Constraint 'keep the DollarDeploy case content exactly as it is' applies to /portfolio, not the homepage.
 
 ## File Structure
 

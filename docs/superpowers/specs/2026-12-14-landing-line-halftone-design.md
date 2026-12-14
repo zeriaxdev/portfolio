@@ -88,6 +88,12 @@ One scale, from the ruler reference: `--rule-1: 1px`, `--rule-2: 2px`, `--rule-4
 - The existing cobalt `--accent` becomes ink so links and focus stay 1-bit. The orange is a new `--action` / `--action-fg` pair, used only for the primary button.
 - The existing five-step `--text-*` scale is reused; the canvas word is sized in JS to 90% of the stage width. A `.t-label` mono style is added.
 - Work rows show name, stack and a bar thumbnail. No year column: the project data has no years and none are invented.
+- The homepage is the hero only. At the user's request on 2026-12-14 the whole work showcase (DollarDeploy case figures, menu-api console, the spec-sheet "More" rows) was removed from the homepage; the case content stays in `lib/work.ts` and on the /portfolio pages; the hero's primary action goes to /portfolio; SpecRow, BarThumb and the `.spec-*` CSS are kept, unused, for reuse. Section 3 of this spec ("Work rows and thumbnails") therefore describes parked work, not the live homepage.
+- The h1 is visually hidden with `@media (scripting: enabled)` (not a `has-field` class).
+- The optional trial font loads from `public/fonts/trial/trial.css` when `NEXT_PUBLIC_TRIAL_FONTS=1` (not `styles/trial-fonts.css`).
+- `::selection` is 1-bit (ink on paper), so orange is used only for the primary action.
+- The year label is `new Date().getFullYear()`.
+- The corner nav has a solid page-colour band behind it, only on pages with the hero.
 - Plan: `docs/superpowers/plans/2026-12-14-landing-line-halftone.md`.
 
 ## Open items
