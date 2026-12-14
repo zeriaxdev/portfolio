@@ -1,33 +1,26 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { barWidth, valueNoise } from "@/lib/bars";
+import { valueNoise } from "@/lib/bars";
+import { composeField, stripeThickness, type Field } from "@/lib/stripes";
 
-const COL = 14; // target column width, css px
-const ROW = 22; // row height, css px
-const GAP = 3; // break between stacked bars, css px
-const RADIUS = 180; // how far the pointer reaches, css px
-const SEED = 7;
+const RADIUS = 220; // how far the pointer reaches, css px
 
-/** A full-bleed field of vertical bars. Thickness is the word's coverage plus drifting noise plus the pointer. */
-export default function BarField({ text }: { text: string }) {
+/** A full-bleed field of continuous horizontal stripes in tall columns, thin at the top and solid at the bottom. */
+export default function StripeField({ seed = 11 }: { seed?: number }) {
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     const st = stage.current!;
     const cv = canvas.current!;
-    const h1 = heading.current!;
     const ctx = cv.getContext("2d");
     if (!ctx) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     let w = 1;
     let h = 1;
-    let cols = 1;
-    let rows = 1;
-    let lum = new Float32Array(1);
+    let field: Field = { columns: [], blocks: [], cuts: [] };
     let ink = "#000";
     let raf = 0;
     let visible = true;
@@ -46,26 +39,7 @@ export default function BarField({ text }: { text: string }) {
       cv.width = Math.round(w * dpr);
       cv.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cols = Math.max(1, Math.round(w / COL));
-      rows = Math.max(1, Math.round(h / ROW));
-
-      // Draw the word at one pixel per cell; the browser averages the coverage for us.
-      const off = document.createElement("canvas");
-      off.width = cols;
-      off.height = rows;
-      const o = off.getContext("2d")!;
-      o.scale(cols / w, rows / h);
-      const family = getComputedStyle(h1).fontFamily;
-      o.font = `500 100px ${family}`;
-      const fs = Math.min((100 * w * 0.9) / o.measureText(text).width, h * 0.7);
-      o.font = `500 ${fs}px ${family}`;
-      o.textAlign = "center";
-      o.textBaseline = "middle";
-      o.fillStyle = "#fff";
-      o.fillText(text, w / 2, h / 2);
-      const px = o.getImageData(0, 0, cols, rows).data;
-      lum = new Float32Array(cols * rows);
-      for (let i = 0; i < lum.length; i++) lum[i] = px[i * 4 + 3] / 255;
+      field = composeField(seed, w, h);
     };
 
     const draw = (t: number) => {
@@ -73,18 +47,17 @@ export default function BarField({ text }: { text: string }) {
       ptr.sy += (ptr.y - ptr.sy) * 0.12;
       ctx.clearRect(0, 0, w, h);
       ctx.fillStyle = ink;
-      const cw = w / cols;
-      const rh = h / rows;
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const cx = (c + 0.5) * cw;
-          const cy = (r + 0.5) * rh;
-          const bump = Math.max(0, 1 - Math.hypot(cx - ptr.sx, cy - ptr.sy) / RADIUS) ** 2;
-          const n = valueNoise(SEED, c * 0.12 + t / 8000, r * 0.3);
-          const bw = barWidth(lum[r * cols + c], n, bump, cw);
-          if (bw > 0) ctx.fillRect(cx - bw / 2, r * rh, bw, Math.max(1, rh - GAP));
+      field.columns.forEach((col, ci) => {
+        const cx = col.x + col.w / 2;
+        for (let y = col.top; y < h; y += col.pitch) {
+          const n = 0.5 + (valueNoise(seed + ci, y * 0.004, t / 9000 + ci * 3.1) - 0.5) * 0.6; // damped so the top stays hairline
+          const bump = Math.max(0, 1 - Math.hypot(cx - ptr.sx, y + col.pitch / 2 - ptr.sy) / RADIUS) ** 2;
+          const th = stripeThickness(col, y, h, n, bump);
+          if (th >= 0.5) ctx.fillRect(col.x, y, col.w - 2, Math.max(1, th));
         }
-      }
+      });
+      for (const b of field.blocks) ctx.fillRect(b.x, b.y, b.w - 2, b.h);
+      for (const c of field.cuts) ctx.clearRect(c.x, c.y, c.w, c.h);
     };
 
     const frame = (t: number) => {
@@ -135,13 +108,9 @@ export default function BarField({ text }: { text: string }) {
     io.observe(st);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
-    // Wait for the web font so the word is rasterised in the real face.
-    document.fonts.ready.then(() => {
-      if (!alive) return;
-      readInk();
-      layout();
-      kick();
-    });
+    readInk();
+    layout();
+    kick();
 
     return () => {
       alive = false;
@@ -153,11 +122,10 @@ export default function BarField({ text }: { text: string }) {
       io.disconnect();
       mo.disconnect();
     };
-  }, [text]);
+  }, [seed]);
 
   return (
     <div ref={stage} className="field-stage">
-      <h1 ref={heading} className="field-h1">{text}</h1>
       <canvas ref={canvas} className="field-canvas" aria-hidden="true" />
     </div>
   );

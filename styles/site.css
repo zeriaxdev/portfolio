@@ -79,15 +79,10 @@ body::after {
   .quiet-btn.is-action:hover { background: color-mix(in srgb, var(--action) 88%, var(--fg)); }
 
 
-  /* ── Home hero: the bar field ── */
+  /* ── Home hero: the stripe field ── */
   .field-hero { position: relative; z-index: 41; margin-inline: calc(50% - 50vw); }
-  .field-stage { position: relative; height: min(78svh, 56rem); overflow: clip; }
+  .field-stage { position: relative; height: min(72svh, 52rem); overflow: clip; }
   .field-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .field-h1 { margin: 0; font-size: var(--text-xl); font-weight: 500; letter-spacing: -0.04em; }
-  /* With scripting on, the canvas draws the word; the real h1 stays for assistive tech and crawlers. */
-  @media (scripting: enabled) {
-    .field-h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  }
   .field-meta {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -99,11 +94,21 @@ body::after {
   }
   .field-label { grid-column: 1 / span 8; }
   .field-year { grid-column: 9 / -1; text-align: end; }
-  .field-sub { grid-column: 1 / span 7; max-width: 33rem; margin: var(--space-8) 0 0; font-size: var(--text-base); line-height: 1.5; text-wrap: pretty; }
+  .field-lead {
+    grid-column: 1 / span 9;
+    max-width: 34ch;
+    margin: 0;
+    font-size: var(--text-xl);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    text-align: start;
+    text-wrap: balance;
+  }
   .field-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--space-2); }
   @media (max-width: 48rem) {
-    .field-label, .field-year, .field-sub { grid-column: 1 / -1; text-align: start; }
-    .field-stage { height: min(64svh, 36rem); }
+    .field-label, .field-year, .field-lead { grid-column: 1 / -1; text-align: start; }
+    .field-stage { height: min(58svh, 32rem); }
   }
 
   /* ── Console: a terminal window of real output ── */
