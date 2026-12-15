@@ -1,14 +1,13 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import Button from "@/components/ui/Button";
-import { GithubIcon, EmailIcon } from "@/components/Footer";
+import Link from "next/link";
 import { useThemeHotkey } from "@/hooks/useThemeHotkey";
 
 const links = [
-  { href: "/blog", label: "Blog" },
-  { href: "/portfolio", label: "Portfolio" },
-  { href: "/socials", label: "Socials" },
+  { href: "/portfolio", label: "Work" },
+  { href: "/blog", label: "Writing" },
+  { href: "/socials", label: "Contact" },
 ];
 
 export default function CornerNav() {
@@ -16,36 +15,26 @@ export default function CornerNav() {
   const pathname = usePathname();
 
   return (
-    <div className="corner-bar">
+    <header className="corner-bar">
       <div className="corner-group">
-        <Button href="/">zeriax</Button>
+        <Link className="nav-link nav-home" href="/" aria-current={pathname === "/" ? "page" : undefined}>
+          zeriax
+        </Link>
       </div>
 
       <nav className="corner-group" aria-label="Main">
         {links.map(({ href, label }) => (
-          <Button key={href} href={href} active={pathname.startsWith(href)}>
+          <Link key={href} href={href} className="nav-link" aria-current={pathname.startsWith(href) ? "page" : undefined}>
             {label}
-          </Button>
+          </Link>
         ))}
       </nav>
 
-      <div className="corner-group">
-        <Button
-          href="https://github.com/zeriaxdev/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub"
-          iconOnly
-          glyph={<GithubIcon />}
-        />
-        <Button
-          href="mailto:contact@zeriax.com"
-          variant="primary"
-          glyph={<EmailIcon />}
-        >
-          Email me
-        </Button>
+      <div className="corner-group corner-group-end">
+        <a className="nav-link" href="https://github.com/zeriaxdev/" target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
       </div>
-    </div>
+    </header>
   );
 }

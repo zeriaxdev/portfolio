@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowIcon } from "@/components/Footer";
 import DollarDeployLogo from "@/components/icons/DollarDeployLogo";
 import { projects, type Project } from "@/lib/projects";
 
@@ -31,7 +30,7 @@ export default function ProjectList({ only }: { only?: "featured" } = {}) {
 
             <span className="list-head">
               <span className="list-title">
-                {icons[project.name] ?? <ArrowIcon />}
+                {icons[project.name] ?? <span aria-hidden="true">↗</span>}
                 {project.name}
               </span>
               {project.archived && <span className="badge">archive</span>}

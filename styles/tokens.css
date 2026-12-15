@@ -29,8 +29,8 @@
   --fg-faint:       #A2A4AE;          /*  2.6:1  decorative only    */
   --rule:           #E6E7EB;
   --accent:         var(--fg);        /* links, focus: ink, so the page stays 1-bit */
-  --action:         #FF5B1F;          /* the one orange: fill of the primary action */
-  --action-fg:      #0B0B0C;          /* label on the orange                        */
+  --action:         var(--fg);        /* primary action as ink for an index-like feel */
+  --action-fg:      var(--surface);   /* label on the action */
   /* Terminal windows follow the theme: paper in light, ink in dark. */
   --console:        #FFFFFF;
   --console-fg:     var(--fg);

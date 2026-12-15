@@ -6,33 +6,6 @@
 /* The full-bleed hero is wider than the content column; never scroll sideways. */
 body { overflow-x: clip; }
 
-/* Content softens into the top and bottom edges of the window instead of
-   running into the nav: a blur that fades out, under a darkening tint. */
-body::before,
-body::after {
-  content: "";
-  position: fixed;
-  left: 0;
-  right: 0;
-  z-index: 40;
-  pointer-events: none;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-body::before {
-  top: 0;
-  height: 72px;
-  background: linear-gradient(var(--surface) 0%, color-mix(in srgb, var(--surface) 70%, transparent) 55%, transparent);
-  mask-image: linear-gradient(black 50%, transparent);
-  -webkit-mask-image: linear-gradient(black 50%, transparent);
-}
-body::after {
-  bottom: 0;
-  height: 56px;
-  background: linear-gradient(transparent, color-mix(in srgb, var(--surface) 75%, transparent));
-  mask-image: linear-gradient(transparent, black 70%);
-  -webkit-mask-image: linear-gradient(transparent, black 70%);
-}
 
 @layer components {
   .only-dark { display: none !important; }
@@ -46,15 +19,9 @@ body::after {
   .col-prose, .project-text, .project-list { max-width: var(--measure); }
 
   /* ── Page head: tick band, mono label, plain title, one quiet line ── */
-  .page-head { margin: 0 0 clamp(2.5rem, 6vw, 4rem); text-align: start; }
-  .tick-band {
-    display: block;
-    width: 100vw;
-    margin-inline: calc(50% - 50vw);
-    height: clamp(4.5rem, 9vw, 7rem);
-    fill: var(--fg);
-  }
-  .page-label { margin-top: var(--space-8); }
+  .page-head { margin: 0 0 clamp(2rem, 5vw, 3rem); text-align: start; }
+  .tick-band { display: none; }
+  .page-label { margin-top: 0; }
   .page-title {
     margin: var(--space-2) 0 0;
     font-size: var(--text-xl);
@@ -357,4 +324,19 @@ body::after {
   @media (prefers-reduced-motion: reduce) {
     .quiet-btn, .motion-btn { transition: none; }
   }
+
+  /* ── A90-style index home ── */
+  .index-page { max-width: 52rem; }
+  .index-head { padding: clamp(1rem, 3vw, 2rem) 0 clamp(2rem, 5vw, 3.5rem); }
+  .index-title { margin: var(--space-3) 0 0; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 500; line-height: 1.2; letter-spacing: var(--heading-tracking, -0.02em); max-width: 28ch; text-wrap: balance; }
+  .index-lede { margin: var(--space-4) 0 0; max-width: 42ch; font-size: var(--text-base); line-height: 1.6; color: var(--fg-muted); }
+  .index-section { margin-top: clamp(2rem, 4vw, 3rem); }
+  .index-section-head { margin-bottom: var(--space-2); }
+  .index-more { margin-top: var(--space-4); font-size: var(--text-sm); }
+
+  /* Text-nav (replaces button chrome) */
+  .nav-link { font-size: var(--text-sm); color: var(--fg-muted); text-decoration: none; padding: 6px 0; }
+  .nav-link:hover, .nav-link[aria-current="page"] { color: var(--fg); }
+  .nav-home { color: var(--fg); font-weight: 500; margin-right: 0.5rem; }
+  .corner-group-end { justify-self: end; }
 }
