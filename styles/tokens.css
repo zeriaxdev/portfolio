@@ -63,6 +63,9 @@
   --text-base: 1rem;                         /* 16  body, ledes               */
   --text-lg:   1.375rem;                     /* 22  section titles, h2        */
   --text-xl:   clamp(1.75rem, 3vw, 2.25rem); /* 28–36  page and hero titles   */
+  --heading-tracking: -0.03em;
+  --field-height: 44svh;
+  --stripe-speed-scale: 1;
 
   /* ── Spacing. Every gap and pad comes from here. ─────────────────────── */
   --space-1: 0.25rem;   /*  4px  within a control          */

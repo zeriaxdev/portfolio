@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import CornerNav from "@/components/CornerNav";
 import CommandPalette from "@/components/CommandPalette";
 import Footer from "@/components/Footer";
+import DesignTweaker from "@/components/DesignTweaker";
 
 export default function ClientShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -17,6 +18,7 @@ export default function ClientShell({ children }: { children: React.ReactNode })
           {children}
         </main>
         <Footer />
+        <DesignTweaker />
       </div>
     </ThemeProvider>
   );

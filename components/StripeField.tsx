@@ -25,6 +25,9 @@ export default function StripeField({ seed = 11 }: { seed?: number }) {
     let raf = 0;
     let visible = true;
     let alive = true;
+    const ds = Number(document.documentElement.dataset.stripeSeed);
+    let speedScale = Number(getComputedStyle(document.documentElement).getPropertyValue('--stripe-speed-scale')) || 1;
+    let activeSeed = Number.isFinite(ds) && ds > 0 ? ds : seed;
     const ptr = { x: -9999, y: -9999, sx: -9999, sy: -9999 };
 
     const readInk = () => {
@@ -39,7 +42,7 @@ export default function StripeField({ seed = 11 }: { seed?: number }) {
       cv.width = Math.round(w * dpr);
       cv.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      field = composeField(seed, w, h);
+      field = composeField(activeSeed, w, h);
     };
 
     const draw = (t: number) => {
@@ -53,11 +56,11 @@ export default function StripeField({ seed = 11 }: { seed?: number }) {
         const col = cols[j];
         const cx = col.x + col.w / 2;
         const top = columnTop(col, h, tt, j);
-        const ph = stripePhase(col, tt);
+        const ph = stripePhase(col, tt * speedScale);
         // Start one pitch above the top so the phase shift never opens a hole at the top edge.
         for (let i = 0, y = top - col.pitch + ph; y < h; i++, y = top - col.pitch + ph + i * col.pitch) {
           if (y + col.pitch / 2 < top) continue;
-          const n = 0.5 + (valueNoise(seed + j, y * 0.004, tt / 9000 + j * 3.1) - 0.5) * 0.6; // damped so the top stays hairline
+          const n = 0.5 + (valueNoise(activeSeed + j, y * 0.004, (tt * speedScale) / 9000 + j * 3.1) - 0.5) * 0.6; // damped so the top stays hairline
           const bump = Math.max(0, 1 - Math.hypot(cx - ptr.sx, y + col.pitch / 2 - ptr.sy) / RADIUS) ** 2;
           const th = stripeThickness(col, y, h, n, bump);
           if (th >= 0.5) ctx.fillRect(col.x, Math.round(y), col.w, Math.max(1, Math.round(th)));
@@ -108,12 +111,20 @@ export default function StripeField({ seed = 11 }: { seed?: number }) {
       readInk();
       kick();
     });
+    const onTweaks = (e: Event) => {
+      const detail = (e as CustomEvent<{ stripeSeed?: number; stripeSpeed?: number }>).detail || {};
+      if (typeof detail.stripeSeed === "number") activeSeed = detail.stripeSeed;
+      if (typeof detail.stripeSpeed === "number") speedScale = detail.stripeSpeed;
+      layout();
+      kick();
+    };
 
     st.addEventListener("pointermove", move);
     st.addEventListener("pointerleave", leave);
     ro.observe(st);
     io.observe(st);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    window.addEventListener("design-tweaks", onTweaks as EventListener);
 
     readInk();
     layout();
@@ -128,6 +139,7 @@ export default function StripeField({ seed = 11 }: { seed?: number }) {
       ro.disconnect();
       io.disconnect();
       mo.disconnect();
+      window.removeEventListener("design-tweaks", onTweaks as EventListener);
     };
   }, [seed]);
 

@@ -23,6 +23,10 @@
     color: var(--fg);
     text-wrap: pretty;
   }
+  .t-display, .t-title, .t-heading, .page-title, .field-lead, .section-title {
+    font-family: var(--font-heading-override, var(--font-sans));
+    letter-spacing: var(--heading-tracking);
+  }
 
   .t-display {
     font-size: var(--text-xl);

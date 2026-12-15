@@ -51,6 +51,12 @@ export default function RootLayout({
             <link rel="stylesheet" href="/fonts/trial/trial.css" />
           </>
         )}
+        {process.env.NEXT_PUBLIC_SUISSE_TRIAL_FONTS === "1" && (
+          <>
+            {/* eslint-disable-next-line @next/next/no-css-tags */}
+            <link rel="stylesheet" href="/fonts/suisse-trial/trial.css" />
+          </>
+        )}
       </head>
       <body
         className={`${interTight.variable} ${geistMono.variable} antialiased font-sans`}

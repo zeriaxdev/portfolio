@@ -60,7 +60,7 @@ body::after {
     font-size: var(--text-xl);
     font-weight: 500;
     line-height: 1.1;
-    letter-spacing: -0.035em;
+    letter-spacing: var(--heading-tracking, -0.035em);
     text-wrap: balance;
   }
   .page-lede { max-width: 40ch; margin: var(--space-3) 0 0; font-size: var(--text-base); line-height: 1.5; color: var(--fg-muted); text-wrap: pretty; }
@@ -92,7 +92,7 @@ body::after {
 
   /* ── Home hero: the stripe field ── */
   .field-hero { position: relative; z-index: 41; margin-inline: calc(50% - 50vw); }
-  .field-stage { position: relative; height: min(44svh, 26rem); overflow: clip; }
+  .field-stage { position: relative; height: min(var(--field-height, 44svh), 40rem); overflow: clip; }
   .field-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .field-meta {
     display: grid;
@@ -111,7 +111,7 @@ body::after {
     margin: 0;
     font-size: var(--text-xl);
     font-weight: 500;
-    letter-spacing: -0.03em;
+    letter-spacing: var(--heading-tracking, -0.03em);
     line-height: 1.15;
     text-align: start;
     text-wrap: balance;

@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
+import { withDialKit } from "dialkit/next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
 };
 
-export default nextConfig;
+export default withDialKit(nextConfig);
