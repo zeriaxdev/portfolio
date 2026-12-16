@@ -1,5 +1,18 @@
 import type { ReactNode } from "react";
-import PierreFileIcon from "@/components/PierreFileIcon";
+import { createFileTreeIconResolver } from "@pierre/trees";
+
+// Pierre's resolver picks the icon for a file name (package.json → npm, next.config.ts → Next.js).
+const { resolveIcon } = createFileTreeIconResolver({ set: "complete", colored: true });
+
+/** A Pierre file icon from the sprite <PierreSprite /> puts on the page. */
+function FileIcon({ name, lang }: { name: string; lang?: string }) {
+  const icon = resolveIcon("file-tree-icon-file", /\.\w+$/.test(name) ? name : `file.${lang || "txt"}`);
+  return (
+    <svg className="code-icon" data-icon={icon.token} width={16} height={16} viewBox={icon.viewBox ?? "0 0 16 16"} aria-hidden>
+      <use href={`#${icon.name}`} />
+    </svg>
+  );
+}
 
 /** The panel from the Paper design: header (icon, name, +/− counts, actions) over a framed body. */
 export default function CodeFrame({
@@ -10,7 +23,7 @@ export default function CodeFrame({
   return (
     <figure className="code">
       <figcaption className="code-head">
-        <PierreFileIcon name={name} lang={lang} className="code-icon" />
+        <FileIcon name={name} lang={lang} />
         <span className="code-name">{name}</span>
         {add != null && (
           <span className="code-stats tabular">

@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import PageHead from "@/components/PageHead";
 import { Compare, Motion } from "@/components/work/client";
 import { Console, Row } from "@/components/work/parts";
+import PierreSprite from "@/components/PierreSprite";
 import Rows from "@/components/Rows";
 import { repoStats } from "@/lib/github";
 import { projects, getProject } from "@/lib/projects";
@@ -45,6 +46,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
+      <PierreSprite />
       <Link href="/portfolio" className="back"><span aria-hidden>←</span> Work</Link>
       <PageHead
         title={project.name}

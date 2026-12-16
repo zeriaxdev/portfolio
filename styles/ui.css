@@ -172,15 +172,6 @@
     font-family: ui-monospace, "SF Mono", var(--font-geist-mono), monospace; font-size: 12px; line-height: 16px; color: var(--c-head);
   }
   .code-icon { flex-shrink: 0; }
-  /* Pierre's file icon palette (@pierre/trees), light then dark. */
-  :root {
-    --fi-blue: #1a85d4; --fi-cyan: #1ca1c7; --fi-gray: #84848a; --fi-green: #199f43; --fi-indigo: #693acf;
-    --fi-orange: #d47628; --fi-red: #d52c36; --fi-yellow: #d5a910; --fi-fg: var(--fg);
-  }
-  .dark {
-    --fi-blue: #69b1ff; --fi-cyan: #68cdf2; --fi-gray: #adadb1; --fi-green: #5ecc71; --fi-indigo: #9d6afb;
-    --fi-orange: #ffa359; --fi-red: #ff6762; --fi-yellow: #ffd452;
-  }
   .code-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: pre; }
   .code-stats { display: flex; gap: 8px; margin-inline-start: auto; }
   .code-stats .add { color: var(--c-add); }

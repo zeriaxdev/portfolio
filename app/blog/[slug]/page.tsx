@@ -11,6 +11,7 @@ import { Definition, Demo, Kbd, Output, P, Pre, Prompt, Quote, Shortcuts, Table 
 import CopyLink from "@/components/CopyLink";
 import PageHead from "@/components/PageHead";
 import Rows from "@/components/Rows";
+import PierreSprite from "@/components/PierreSprite";
 import Toc from "@/components/Toc";
 import { rehypeCodeLines } from "@/lib/code-lines";
 
@@ -116,6 +117,7 @@ export default async function BlogPostPage({
           </>
         }
       />
+      <PierreSprite />
       <Toc />
       <article className="prose">
         <MDXRemote
