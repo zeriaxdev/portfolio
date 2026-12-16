@@ -2,23 +2,30 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Console as C } from "@/lib/work";
 
-/** A terminal window of real output, titled with its project. */
-export function Console({ console: { label, lines }, className = "" }: { console: C; className?: string }) {
+/** Real output in a dark panel, DollarDeploy-style: header, optional line numbers,
+ *  one accent colour for values and the line that matters. */
+export function Console({ console: { label, lines, kind = "shell", hl = [] } }: { console: C }) {
+  const json = kind === "json";
   return (
-    <span className={`console ${className}`}>
-      <span className="console-bar">{label}</span>
-      <span className="console-body">
-        {lines.map((line, i) => (
-          <span key={i} className="console-line">
-            {line.length === 0
-              ? " "
-              : line.map(([text, tone], j) => (
-                  <span key={j} className={tone ? `tone-${tone}` : undefined}>{text}</span>
-                ))}
-          </span>
-        ))}
-      </span>
-    </span>
+    <figure className="code">
+      <figcaption className="code-head">
+        <span className="code-glyph" aria-hidden>{json ? "{}" : "$"}</span>
+        {label}
+        <span className="code-kind">{json ? "JSON" : "Terminal"}</span>
+      </figcaption>
+      <pre className="code-body">
+        <code>
+          {lines.map((line, i) => (
+            <span key={i} className={hl.includes(i) ? "code-line is-hl" : "code-line"}>
+              {json && <span className="code-num" aria-hidden>{i + 1}</span>}
+              <span className="code-text">
+                {line.length === 0 ? " " : line.map(([text, tone], j) => <span key={j} className={tone ? `tone-${tone}` : undefined}>{text}</span>)}
+              </span>
+            </span>
+          ))}
+        </code>
+      </pre>
+    </figure>
   );
 }
 

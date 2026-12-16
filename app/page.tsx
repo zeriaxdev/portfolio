@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Clock from "@/components/Clock";
-import { AppMark, ContactMark, DollarDeployMark } from "@/components/Marks";
+import { ContactMark, DollarDeployMark } from "@/components/Marks";
 import Rows from "@/components/Rows";
 import { experience } from "@/lib/projects";
 import { contact, listed, projectHref } from "@/lib/work";
@@ -41,7 +41,6 @@ export default function Home() {
             .filter((p) => p.featured)
             .map((p) => ({
               name: p.name,
-              mark: p.logo ? <AppMark light={p.logo.light} dark={p.logo.dark} label="" /> : undefined,
               note: p.note,
               meta: p.kind,
               href: projectHref(p),

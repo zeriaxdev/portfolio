@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import PageHead from "@/components/PageHead";
-import { AppMark, DollarDeployMark } from "@/components/Marks";
+import { DollarDeployMark } from "@/components/Marks";
 import Rows from "@/components/Rows";
 import { experience, groups } from "@/lib/projects";
 import { listed, projectHref } from "@/lib/work";
@@ -30,7 +30,7 @@ export default function Portfolio() {
           <Rows
             items={listed
               .filter((p) => p.group === g.id)
-              .map((p) => ({ name: p.name, mark: p.logo ? <AppMark light={p.logo.light} dark={p.logo.dark} label="" /> : undefined, note: p.note, meta: p.kind, href: projectHref(p) }))}
+              .map((p) => ({ name: p.name, note: p.note, meta: p.kind, href: projectHref(p) }))}
           />
         </section>
       ))}

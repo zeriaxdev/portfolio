@@ -70,7 +70,10 @@
     }
     a.row:hover .row-act { opacity: 1; filter: none; transform: none; transition-delay: 0.14s; }
     .rows:has(a.row:hover) .row:not(:hover) { opacity: 0.42; }
+    /* Everything else on the page steps back too, so one row is in focus. */
+    .site-main:has(a.row:hover) :is(.page-head, .section-label, .section-more, .project-text, .project-list, .rows:not(:has(a.row:hover)) .row) { opacity: 0.42; }
   }
+  :is(.page-head, .section-label, .section-more, .project-text, .project-list) { transition: opacity 0.25s; }
   .rows:has(a.row:focus-visible) .row:not(:focus-within) { opacity: 0.42; }
   a.row:focus-visible { outline: none; }
   @media (hover: none) {
@@ -136,19 +139,53 @@
   .project-foot { margin-block-start: 2lh; }
   .caption { display: flex; justify-content: space-between; gap: 1em; margin-block-start: 0.5lh; }
 
-  /* ── Console: real terminal output ── */
-  .console { display: block; overflow: hidden; border-radius: var(--radius-md); background: var(--console); box-shadow: var(--object-ring); color: var(--console-fg); }
-  .console-bar { display: block; padding: 0.6em 1.1em; border-bottom: 1px solid var(--console-rule); font-family: var(--font-mono); font-size: var(--text-xs); color: var(--tone-d); }
-  .console-body { display: block; padding: 0.9em 1.1em 1.1em; overflow-wrap: anywhere; white-space: pre-wrap; font-family: var(--font-mono); font-size: var(--text-xs); line-height: 1.6; letter-spacing: 0; }
-  .console-line { display: block; padding-left: 2ch; text-indent: -2ch; }
-  .tone-p { color: var(--tone-p); }
-  .tone-c { color: var(--console-fg); font-weight: 500; }
-  .tone-k { color: var(--tone-k); }
-  .tone-f { color: var(--tone-f); }
-  .tone-s { color: var(--tone-s); }
-  .tone-n { color: var(--tone-n); }
-  .tone-b { color: var(--tone-b); }
-  .tone-d { color: var(--tone-d); }
+  /* ── Code: real output in a dark panel, styled after DollarDeploy's code blocks.
+     Dark in both themes; DD's blurple is the one highlight colour. ── */
+  .code {
+    --code-bg: #0e0e0f;
+    --code-inner: #161617;
+    --code-line: #262628;
+    --code-fg: #e8e8ea;
+    --code-dim: #808086;
+    --code-accent: oklch(0.79 0.11 272);
+    --code-accent-bg: oklch(0.569 0.195 269 / 0.16);
+    margin: 0;
+    padding: 6px;
+    border-radius: 14px;
+    background: var(--code-bg);
+    box-shadow: inset 0 0 0 1px var(--code-line);
+    color: var(--code-fg);
+  }
+  .code-head { display: flex; align-items: center; gap: 0.6em; padding: 0.45em 0.6em 0.65em; font-size: var(--text-sm); letter-spacing: 0; }
+  .code-glyph {
+    display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; padding-inline: 0.25em;
+    border-radius: 6px; background: var(--code-accent-bg); color: var(--code-accent);
+    font-family: var(--font-mono); font-size: 0.8em;
+  }
+  .code-kind { margin-inline-start: auto; color: var(--code-dim); }
+  .code-body {
+    margin: 0;
+    padding: 0.9em 0;
+    border-radius: 10px;
+    background: var(--code-inner);
+    box-shadow: inset 0 0 0 1px var(--code-line);
+    overflow-x: auto;
+    font-family: var(--font-mono-override, var(--font-mono));
+    font-size: 0.875rem;
+    line-height: 1.75;
+    letter-spacing: 0;
+  }
+  .code-body code { display: block; min-width: max-content; }
+  .code-line { display: flex; padding-inline: 1.1em; }
+  .code-line.is-hl { background: var(--code-accent-bg); box-shadow: inset 2px 0 var(--code-accent); }
+  .code-num { flex-shrink: 0; width: 2ch; margin-inline-end: 1.5em; text-align: end; color: var(--code-dim); user-select: none; }
+  .code-text { white-space: pre; }
+  .tone-p { color: var(--code-accent); }
+  .tone-c { color: var(--code-fg); font-weight: 500; }
+  .tone-k { color: var(--code-fg); }
+  .tone-f { color: #b4b4ba; }
+  .tone-s, .tone-n, .tone-b { color: var(--code-accent); }
+  .tone-d { color: var(--code-dim); }
 
   /* ── Before/after slider ── */
   .compare { position: relative; overflow: hidden; border-radius: var(--radius-md); box-shadow: var(--object-ring); }

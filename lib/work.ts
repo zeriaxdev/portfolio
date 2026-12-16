@@ -6,7 +6,8 @@ import { projects } from "@/lib/projects";
 /** A console line: [text, colour]. Colours: p prompt, c command, k subcommand,
  *  f flag, s string, n number, b boolean, d dim. Unmarked text is plain. */
 export type Seg = [string, ("p" | "c" | "k" | "f" | "s" | "n" | "b" | "d")?];
-export type Console = { label: string; lines: Seg[][] };
+/** `kind` picks the header glyph and line numbers; `hl` lists 0-based lines to highlight. */
+export type Console = { label: string; lines: Seg[][]; kind?: "shell" | "json"; hl?: number[] };
 
 /** Real output. Whitespace in help text is condensed and long values are
  *  trimmed with "…"; solidtime-cli ran against its own demo server, whose
@@ -14,6 +15,7 @@ export type Console = { label: string; lines: Seg[][] };
 export const consoles = {
   solidtime: {
     label: "solidtime-cli",
+    hl: [7],
     lines: [
       [["$ ", "p"], ["solidtime ", "c"], ["report ", "k"], ["--from ", "f"], ["2026-01-01 ", "n"], ["--to ", "f"], ["2026-01-31", "n"]],
       [["2026-01-01 .. 2026-01-31", "d"]],
@@ -27,6 +29,7 @@ export const consoles = {
   },
   solidtimeDelete: {
     label: "solidtime-cli",
+    hl: [6],
     lines: [
       [["$ ", "p"], ["solidtime ", "c"], ["delete ", "k"], ["--from ", "f"], ["2026-01-01 ", "n"], ["--to ", "f"], ["2026-01-31 ", "n"], ["--project ", "f"], ["Internal", "s"]],
       [["DATE            TIME         HOURS  PROJECT", "d"]],
@@ -49,6 +52,8 @@ export const consoles = {
   },
   kruoka: {
     label: "k-ruoka-scraper",
+    kind: "json",
+    hl: [2],
     lines: [
       [["{", "d"]],
       [["  \"name\"", "f"], [": "], ["\"Oddlygood Barista…\"", "s"], [","]],
