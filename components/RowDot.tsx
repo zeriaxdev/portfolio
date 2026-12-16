@@ -1,82 +1,57 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 
-// Measured off a90.com at 120fps: the dot glides between rows with an
-// exponential ease (≈20% of the remaining distance per 16ms frame, τ≈75ms)
-// and keeps going when retargeted mid-move; it fades in and out in place (τ≈45ms).
-const TAU_MOVE = 75;
-const TAU_FADE = 45;
-
-/** One dot per page that follows the hovered or focused `a.row`. */
+/** Moves each list's dot (a `.row-dot` inside `.rows`) to the hovered or focused row.
+ *  JS only sets `--y` and `.on`; the motion is CSS, copied from a90.com. */
 export default function RowDot() {
-  const ref = useRef<HTMLSpanElement>(null);
-
   useEffect(() => {
-    const dot = ref.current;
-    const main = dot?.parentElement;
-    if (!dot || !main) return;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    let x = 0, y = 0, o = 0, tx = 0, ty = 0, to = 0, raf = 0, last = 0;
-
-    const paint = () => {
-      dot.style.transform = `translate(${x}px, ${y}px) scale(${0.6 + 0.4 * o})`;
-      dot.style.opacity = String(o);
-    };
-    const step = (t: number) => {
-      const dt = last ? Math.min(t - last, 64) : 16.7;
-      last = t;
-      const km = reduce.matches ? 1 : 1 - Math.exp(-dt / TAU_MOVE);
-      const kf = reduce.matches ? 1 : 1 - Math.exp(-dt / TAU_FADE);
-      x += (tx - x) * km;
-      y += (ty - y) * km;
-      o += (to - o) * kf;
-      const done = Math.abs(tx - x) + Math.abs(ty - y) < 0.05 && Math.abs(to - o) < 0.004;
-      if (done) { x = tx; y = ty; o = to; }
-      paint();
-      raf = done ? 0 : requestAnimationFrame(step);
-    };
-    const kick = () => {
-      if (!raf) { last = 0; raf = requestAnimationFrame(step); }
-    };
+    const off = (except?: Element) =>
+      document.querySelectorAll(".rows.on").forEach((l) => l !== except && l.classList.remove("on"));
 
     const show = (row: Element) => {
-      const name = row.querySelector(".row-name");
+      const list = row.closest(".rows");
+      const dot = list?.querySelector<HTMLElement>(":scope > .row-dot");
       const base = row.querySelector(".row-base");
-      if (!name || !base) return;
-      const m = main.getBoundingClientRect();
-      const fs = parseFloat(getComputedStyle(name).fontSize);
-      tx = name.getBoundingClientRect().left - m.left - 0.75 * fs;
-      ty = base.getBoundingClientRect().top - m.top - 0.34 * fs; // between x-height and cap height
-      if (o < 0.05) { x = tx; y = ty; } // entering from nothing: appear in place
-      to = 1;
-      kick();
+      if (!list || !dot || !base) return;
+      const fs = parseFloat(getComputedStyle(list).fontSize);
+      // 0.34em above the baseline: between x-height and cap height, as on a90.
+      const y = base.getBoundingClientRect().top - list.getBoundingClientRect().top - 0.34 * fs;
+      if (!list.classList.contains("on")) {
+        // Entering a list: put the dot in place without sliding, then let it grow in.
+        dot.style.transition = "none";
+        dot.style.setProperty("--y", `${y}px`);
+        void dot.offsetWidth;
+        dot.style.transition = "";
+      } else {
+        dot.style.setProperty("--y", `${y}px`);
+      }
+      off(list);
+      list.classList.add("on");
     };
-    const hide = () => { to = 0; kick(); };
 
     const onOver = (e: PointerEvent) => {
       if (e.pointerType === "touch") return;
-      const row = (e.target as Element).closest("a.row");
+      const row = (e.target as Element).closest?.("a.row");
       if (row) show(row);
-      else hide();
+      else off();
     };
     const onFocus = (e: FocusEvent) => {
-      const row = (e.target as Element).closest("a.row");
+      const row = (e.target as Element).closest?.("a.row");
       if (row && (e.target as Element).matches(":focus-visible")) show(row);
+      else off();
     };
+    const onLeave = () => off();
 
-    main.addEventListener("pointerover", onOver);
-    main.addEventListener("pointerleave", hide);
-    main.addEventListener("focusin", onFocus);
-    main.addEventListener("focusout", hide);
+    document.addEventListener("pointerover", onOver);
+    document.addEventListener("focusin", onFocus);
+    document.documentElement.addEventListener("pointerleave", onLeave);
     return () => {
-      cancelAnimationFrame(raf);
-      main.removeEventListener("pointerover", onOver);
-      main.removeEventListener("pointerleave", hide);
-      main.removeEventListener("focusin", onFocus);
-      main.removeEventListener("focusout", hide);
+      document.removeEventListener("pointerover", onOver);
+      document.removeEventListener("focusin", onFocus);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
     };
   }, []);
 
-  return <span ref={ref} className="row-dot" aria-hidden />;
+  return null;
 }

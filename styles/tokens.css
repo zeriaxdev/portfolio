@@ -3,7 +3,7 @@
 :root {
   --surface:        #ffffff;
   --surface-raised: #f7f7f7;
-  --fg:             #111111;
+  --fg:             #000000; /* a90 uses pure black */
   --fg-muted:       #767676; /* 4.5:1 on --surface */
   --fg-faint:       #9a9a9a; /* decoration only, never text */
   --rule:           #e9e9e9;
@@ -29,7 +29,7 @@
   --text-lg:   var(--text-base);
   --text-xl:   var(--text-base);
   --leading:   1.3;                                         /* 20/26 */
-  --tracking:  -0.008em;
+  --tracking:  normal;
 
   --page:   44rem;
   --gutter: clamp(1.25rem, 4vw, 3rem);

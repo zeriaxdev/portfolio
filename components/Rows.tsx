@@ -19,9 +19,10 @@ function action(href: string) {
 }
 
 /** The site's one list: name, muted note, meta. Hover dims the rest of the page. */
-export default function Rows({ items }: { items: RowItem[] }) {
+export default function Rows({ items, variant }: { items: RowItem[]; variant?: "contact" }) {
+  const contact = variant === "contact";
   return (
-    <ul className="rows">
+    <ul className={contact ? "rows rows-contact" : "rows"}>
       {items.map((item, i) => {
         const body = (
           <>
@@ -29,7 +30,7 @@ export default function Rows({ items }: { items: RowItem[] }) {
             <span className="row-note">{item.note}</span>
             <span className="row-meta">
               <span>{item.meta}</span>
-              {item.href && <span className="row-act" aria-hidden>{action(item.href)}</span>}
+              {item.href && !contact && <span className="row-act" aria-hidden>{action(item.href)}</span>}
             </span>
           </>
         );
@@ -48,6 +49,7 @@ export default function Rows({ items }: { items: RowItem[] }) {
           </li>
         );
       })}
+      <li className="row-dot" aria-hidden />
     </ul>
   );
 }
@@ -60,7 +62,7 @@ export function Mark({ children, label }: { children: ReactNode; label: string }
 export function DollarDeployMark() {
   return (
     <Mark label="DollarDeploy">
-      <svg viewBox="0 0 128 128" aria-hidden>
+      <svg viewBox="-0.7 15.5 112.3 109" aria-hidden>
         <path d="M21.6 15.5h90v87.3L89.2 81.1V37.2H44Z" fill="currentColor" />
         <path d="M44 37.2l45.2 43.9v43.4L-.7 37.2Z" fill="currentColor" />
       </svg>

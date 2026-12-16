@@ -12,7 +12,7 @@ export default function Contact() {
   return (
     <>
       <PageHead title="Contact" lede="Email is best." />
-      <Rows items={contact.map((c) => ({ name: c.label, note: c.handle, href: c.href, rel: c.rel }))} />
+      <Rows variant="contact" items={contact.map((c) => ({ name: c.label, note: c.handle, href: c.href, rel: c.rel }))} />
     </>
   );
 }

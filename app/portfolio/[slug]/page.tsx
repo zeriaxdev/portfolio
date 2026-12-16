@@ -4,7 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHead from "@/components/PageHead";
 import { Compare, Motion } from "@/components/work/client";
-import { A, Console, Row } from "@/components/work/parts";
+import { Console, Row } from "@/components/work/parts";
+import Rows from "@/components/Rows";
+import { repoStats } from "@/lib/github";
 import { projects, getProject } from "@/lib/projects";
 import { consoles, ddCase, hidden, pricingMotion, projectConsole } from "@/lib/work";
 
@@ -19,10 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return { title: project.name, description: project.description };
 }
 
-function sourceLabel(href: string) {
-  const host = new URL(href).hostname.replace(/^www\./, "");
-  return host === "github.com" ? "Source on GitHub" : `Visit ${host}`;
-}
+const month = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { month: "short", year: "numeric" });
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -30,6 +29,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (!project?.overview || hidden.has(project.slug)) notFound();
 
   const key = projectConsole[project.slug];
+  const gh = await repoStats(project.href);
+  const facts = gh
+    ? [
+        { name: "Source", note: `github.com/${gh.repo}`, href: project.href },
+        ...(gh.stars > 0 ? [{ name: "Stars", note: String(gh.stars) }] : []),
+        ...(gh.release ? [{ name: "Release", note: gh.release }] : []),
+        ...(gh.language ? [{ name: "Language", note: gh.language }] : []),
+        { name: "Updated", note: month(gh.pushed) },
+      ]
+    : project.href
+      ? [{ name: "Site", note: new URL(project.href).hostname.replace(/^www\./, ""), href: project.href }]
+      : [];
   const isDD = project.slug === "dollardeploy";
 
   return (
@@ -70,8 +81,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </ul>
       )}
 
-      {project.href && (
-        <p className="project-foot"><A href={project.href} className="t-link">{sourceLabel(project.href)}</A></p>
+      {facts.length > 0 && (
+        <div className="project-foot">
+          <Rows variant="contact" items={facts} />
+        </div>
       )}
     </>
   );

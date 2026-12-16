@@ -25,10 +25,11 @@
   .section-label { color: var(--fg-muted); margin-block-end: 0.5lh; }
   .section-more { margin-block-start: 0.5lh; color: var(--fg-muted); }
 
-  /* ── Rows: one line each. Hover dims every other row on the page and puts
-     a dot in the gutter; the meta swaps to what the click does. ── */
+  /* ── Rows. Values copied from a90.com's own CSS: dim to 0.42 over 0.25s per
+     list, one dot per list sliding on transform, a blur "roll" from meta to action. ── */
   /* One grid per list, rows on subgrid: every note in a list starts on the same edge. */
   .rows {
+    position: relative;
     list-style: none;
     padding: 0;
     display: grid;
@@ -43,72 +44,84 @@
     align-items: start; /* one font, one line-height: same as baseline, minus the empty-cell bug */
     color: inherit;
     text-decoration: none;
-    transition: opacity 240ms ease; /* a90: ~0.48 opacity, ≈240ms ease, both ways */
+    transition: opacity 0.25s;
   }
   .row-name { display: block; white-space: nowrap; }
   .row-note { color: var(--fg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .row-meta { display: grid; justify-items: end; color: var(--fg-muted); font-variant-numeric: tabular-nums; }
-  .row-meta > * { grid-area: 1 / 1; }
-  .row-act { opacity: 0; color: var(--fg); filter: blur(2px); translate: 0 3px; }
   .row-base { display: inline-block; width: 0; height: 0; } /* baseline probe for RowDot */
 
-  /* Exit: everything eases back, quicker than it came in. */
-  .row-meta > :first-child { transition: opacity 140ms ease, filter 140ms ease, translate 140ms ease; }
-  .row-act { transition: opacity 120ms ease, filter 120ms ease, translate 120ms ease; }
-
-  /* Enter, measured off a90: the date blurs up and out, then the action blurs in. */
-  a.row:is(:hover, :focus-visible) .row-meta > :first-child {
-    opacity: 0;
-    filter: blur(2px);
-    translate: 0 -2px;
-    transition: opacity 100ms ease-in 50ms, filter 100ms ease-in 50ms, translate 100ms ease-in 50ms;
+  /* Roll: both directions share one slow ease-out, so nothing snaps. */
+  .row-meta > * {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s, filter 0.35s;
   }
-  a.row:is(:hover, :focus-visible) .row-act {
-    opacity: 1;
-    filter: blur(0);
-    translate: 0 0;
-    transition: opacity 220ms ease-out 100ms, filter 220ms ease-out 100ms, translate 220ms ease-out 100ms;
+  .row-act { opacity: 0; filter: blur(1.5px); color: var(--fg); transform: translateY(0.3em); }
+  a.row:focus-visible .row-meta > :first-child {
+    opacity: 0; filter: blur(1.5px); transform: translateY(-0.3em);
+    transition-duration: 0.45s, 0.22s, 0.22s; transition-delay: 60ms;
   }
-  a.row:focus-visible { outline: none; }
+  a.row:focus-visible .row-act { opacity: 1; filter: none; transform: none; transition-delay: 0.14s; }
   @media (hover: hover) {
-    .site-main:has(a.row:hover) .row:not(:hover) { opacity: 0.45; }
+    a.row:hover .row-meta > :first-child {
+      opacity: 0; filter: blur(1.5px); transform: translateY(-0.3em);
+      transition-duration: 0.45s, 0.22s, 0.22s; transition-delay: 60ms;
+    }
+    a.row:hover .row-act { opacity: 1; filter: none; transform: none; transition-delay: 0.14s; }
+    .rows:has(a.row:hover) .row:not(:hover) { opacity: 0.42; }
   }
-  .site-main:has(a.row:focus-visible) .row:not(:focus-visible) { opacity: 0.45; }
+  .rows:has(a.row:focus-visible) .row:not(:focus-within) { opacity: 0.42; }
+  a.row:focus-visible { outline: none; }
+  @media (hover: none) {
+    a.row:active { opacity: 0.42; transition-duration: 0s; }
+  }
 
-  /* The one dot. RowDot moves it; it sits at the row baseline it measures. */
-  .site-main { position: relative; }
-  .row-dot {
+  /* Contact lists: label muted, value in ink, hairline underline fades in. */
+  .rows-contact .row-name { color: var(--fg-muted); }
+  .rows-contact .row-note {
+    color: var(--fg);
+    text-decoration: underline 1px transparent;
+    text-underline-offset: 0.17em;
+    transition: text-decoration-color 0.2s;
+  }
+  .rows-contact a.row:is(:hover, :focus-visible) .row-note { text-decoration-color: currentColor; }
+
+  /* The dot: one per list. RowDot sets --y and .on; CSS does the motion. */
+  .rows > .row-dot {
+    display: block;
     position: absolute;
-    top: -2.5px;
-    left: -2.5px;
-    width: 5px;
-    height: 5px;
+    top: 0;
+    left: -0.875em;
+    width: 0.25em;
+    height: 0.25em;
+    margin-top: -0.125em;
     border-radius: 50%;
     background: var(--fg);
-    opacity: 0;
     pointer-events: none;
-    will-change: transform, opacity;
+    opacity: 0;
+    transform: translateY(var(--y, 0px)) scale(0.4);
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s;
+  }
+  .rows.on > .row-dot { opacity: 1; transform: translateY(var(--y, 0px)); }
+  @media (hover: none) {
+    .row-act, .rows > .row-dot { display: none; }
   }
 
-  /* Company mark: an inline tile centred on the cap height, so it sits like a glyph. */
+  /* Company mark: a bare logo the size of a capital, sitting on the baseline like a letter. */
   .mark {
     display: inline-block;
-    overflow: hidden; /* baseline = bottom edge, so vertical-align is exact */
-    width: 1em;
-    height: 1em;
-    margin-inline-end: 0.5em;
-    vertical-align: -0.03em;
-    border-radius: 3px;
-    background: var(--fg);
-    color: var(--surface);
-    font-size: 0.8em;
-    line-height: 1em;
-    text-align: center;
+    overflow: hidden; /* baseline = bottom edge */
+    height: 0.72em;
+    width: auto;
+    margin-inline-end: 0.3em;
+    vertical-align: 0;
+    color: currentColor;
   }
-  .mark svg { display: block; width: 70%; height: 70%; margin: 15%; }
+  .mark svg { display: block; height: 100%; width: auto; }
 
   @media (max-width: 36rem) {
-    .rows, .rows > li { display: block; }
+    .rows, .rows > li:not(.row-dot) { display: block; }
     .row { grid-template-columns: minmax(0, 1fr) max-content; column-gap: 1em; }
     .row-note { grid-row: 2; grid-column: 1 / -1; white-space: normal; }
     .rows > li + li { margin-block-start: 0.4lh; }

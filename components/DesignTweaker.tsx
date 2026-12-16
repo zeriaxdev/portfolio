@@ -55,12 +55,12 @@ export default function DesignTweaker() {
         options: ["site", "headings", "body"] as FontScope[],
         default: "site" as FontScope,
       },
-      // Defaults mirror styles/tokens.css (20px / 1.3 / -0.008em).
+      // Defaults mirror styles/tokens.css (20px / 1.3 / normal tracking).
       bodySize: [1.25, 0.95, 1.6, 0.01],
       leading: [1.3, 1.1, 1.7, 0.01],
-      tracking: [-0.008, -0.04, 0.02, 0.001],
+      tracking: [0, -0.04, 0.02, 0.001],
     },
-    { id: "zeriax-design-v5", persist: true, defaultCollapsed: true }
+    { id: "zeriax-design-v6", persist: true, defaultCollapsed: true }
   );
 
   useEffect(() => {

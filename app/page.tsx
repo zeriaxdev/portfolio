@@ -11,7 +11,13 @@ export default function Home() {
   return (
     <>
       <header className="page-head">
-        <p>Product designer at DollarDeploy and vocational student of electricity and automation in Helsinki.</p>
+        <p>
+          Product designer at{" "}
+          <a className="t-link inline-mark" href="https://dollardeploy.com" target="_blank" rel="noopener noreferrer">
+            <DollarDeployMark />DollarDeploy
+          </a>{" "}
+          and vocational student of electricity and automation in Helsinki.
+        </p>
         <p className="page-lede">I design interfaces and build the tools behind them.</p>
       </header>
 
@@ -40,7 +46,7 @@ export default function Home() {
 
       <section className="section" aria-labelledby="contact">
         <h2 id="contact" className="section-label">Contact</h2>
-        <Rows items={contact.slice(0, 4).map((c) => ({ name: c.label, note: c.handle, href: c.href }))} />
+        <Rows variant="contact" items={contact.slice(0, 4).map((c) => ({ name: c.label, note: c.handle, href: c.href }))} />
         <p className="section-more"><Link className="t-link" href="/socials">More ways</Link></p>
       </section>
     </>
