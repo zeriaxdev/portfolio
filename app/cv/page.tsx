@@ -11,10 +11,33 @@ export const metadata: Metadata = {
   description: "CV of Egor Gaynutdinov: product designer at DollarDeploy in Helsinki.",
 };
 
-const ICONS: Record<string, { path: string }> = {
+const ICONS: Record<string, { path: string; hex: string }> = {
   figma: siFigma, typescript: siTypescript, react: siReact, nextdotjs: siNextdotjs, nodedotjs: siNodedotjs, bun: siBun,
   rust: siRust, go: siGo, swift: siSwift, python: siPython, git: siGit, linux: siLinux, docker: siDocker, gnubash: siGnubash,
 };
+
+/* Brand colour where it reads on paper; the text colour where the brand is
+   black or white (Next.js, Rust, Bun) or reads oddly as a silhouette (Linux). */
+const MONO = new Set(["linux"]);
+function brandFill(key: string, hex: string) {
+  if (MONO.has(key)) return "currentColor";
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return lum < 0.08 || lum > 0.85 ? "currentColor" : `#${hex}`;
+}
+
+/** Figma's own five-shape logo; Simple Icons only has a one-colour silhouette. */
+function FigmaLogo() {
+  return (
+    <svg viewBox="0 0 38 57" aria-hidden>
+      <path d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" fill="#1ABCFE" />
+      <path d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z" fill="#0ACF83" />
+      <path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z" fill="#FF7262" />
+      <path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" fill="#F24E1E" />
+      <path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" fill="#A259FF" />
+    </svg>
+  );
+}
 
 /** Harvard order, site look: organisation and place, then role and dates, then points. */
 function Entries({ items }: { items: CvEntry[] }) {
@@ -73,7 +96,9 @@ export default function CvPage() {
               <dd>
                 {s.items.map((i) => (
                   <span key={i.name} className="cv-skill">
-                    {i.icon && ICONS[i.icon] && <svg viewBox="0 0 24 24" aria-hidden><path d={ICONS[i.icon].path} /></svg>}
+                    {i.icon === "figma" ? <FigmaLogo /> : i.icon && ICONS[i.icon] && (
+                      <svg viewBox="0 0 24 24" aria-hidden><path d={ICONS[i.icon].path} fill={brandFill(i.icon, ICONS[i.icon].hex)} /></svg>
+                    )}
                     {i.name}
                   </span>
                 ))}
