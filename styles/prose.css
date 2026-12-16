@@ -11,7 +11,7 @@
     transition: color 0.2s, background-color 0.2s;
   }
   .post-btn:hover { color: var(--fg); }
-  .post-next { display: block; margin-block-start: 3lh; padding-block-start: 1.5lh; border-top: 1px solid var(--rule); text-align: end; text-decoration: none; color: var(--fg); }
+  .post-next { display: block; margin-block-start: 3lh; padding-block-start: 1.5lh; border-top: var(--hair) solid var(--rule); text-align: end; text-decoration: none; color: var(--fg); }
   .post-next span { display: block; color: var(--fg-muted); }
   .post-next strong { font-weight: 400; }
   .post-next:hover strong { text-decoration: underline 1px; text-underline-offset: 0.17em; }
@@ -27,7 +27,7 @@
   .toc a.is-on .toc-line { background: var(--fg); }
   .toc-pill {
     position: absolute; top: 0; left: 48px; padding: 0.35em 0.8em; border-radius: 12px; white-space: nowrap; pointer-events: none;
-    background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--rule), 0 8px 24px -12px #0000002e;
+    background: var(--surface-raised); box-shadow: inset 0 0 0 var(--hair) var(--rule), 0 8px 24px -12px #0000002e;
     color: var(--fg); font-size: var(--text-sm); opacity: 0; transform-origin: left center;
   }
 
@@ -37,12 +37,12 @@
   .prose :is(h2, h3) { margin-block: 2.2em 0.6em; font-weight: 500; line-height: 1.3; scroll-margin-top: 2rem; }
   .prose :is(h2, h3) a.heading-anchor { position: relative; color: inherit; text-decoration: none; }
   .prose h2 a.heading-anchor { display: flex; align-items: center; gap: 0.6em; }
-  .prose h2 a.heading-anchor::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+  .prose h2 a.heading-anchor::after { content: ""; flex: 1; height: var(--hair); background: var(--rule); }
   .prose :is(h2, h3) a.heading-anchor::before {
     content: "#"; position: absolute; inset-inline-start: -1em; color: var(--fg-faint);
     opacity: 0; transition: opacity 0.15s;
   }
-  .prose :is(h2, h3):hover a.heading-anchor::before { opacity: 1; }
+  @media (hover: hover) { .prose :is(h2, h3):hover a.heading-anchor::before { opacity: 1; } }
   .prose a:not(.heading-anchor, .row, .post-btn) { color: inherit; text-decoration: underline 1px color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 0.17em; transition: text-decoration-color 0.2s; }
   .prose a:not(.heading-anchor, .row, .post-btn):hover { text-decoration-color: currentColor; }
   .prose :is(ul, ol):not(.rows, .shortcuts) { padding-inline-start: 1.2em; }
@@ -53,17 +53,17 @@
   .prose li::marker { color: var(--fg-muted); }
   .prose li.task-list-item { list-style: none; }
   .prose blockquote { padding-inline-start: 1em; border-inline-start: 2px solid var(--rule); color: var(--fg-muted); }
-  .prose hr { border: 0; border-top: 1px solid var(--rule); margin-block: 2em; }
+  .prose hr { border: 0; border-top: var(--hair) solid var(--rule); margin-block: 2em; }
   .prose img, .prose video { display: block; width: 100%; height: auto; border-radius: 14px; }
   .prose figcaption:not(.code-head, .box-foot) { margin-block-start: 0.6em; color: var(--fg-muted); font-size: var(--text-sm); text-align: center; }
   .prose table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
-  .prose :is(th, td) { padding: 0.6em 0.8em; border-bottom: 1px solid var(--rule); text-align: start; }
+  .prose :is(th, td) { padding: 0.6em 0.8em; border-bottom: var(--hair) solid var(--rule); text-align: start; }
   .prose th { color: var(--fg-muted); font-weight: 400; }
 
   /* Inline code: a quiet pill. */
   .prose :not(pre) > code {
     padding: 0.1em 0.4em; border-radius: 6px;
-    background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--rule);
+    background: var(--surface-raised); box-shadow: inset 0 0 0 var(--hair) var(--rule);
     font-family: var(--font-mono-override, var(--font-mono)); font-size: 0.82em; letter-spacing: 0;
   }
 
@@ -72,9 +72,9 @@
   /* ── Boxes: the code panel's card and frame, with the site's type. ── */
   .box {
     margin-block: 1.5em; padding: 4px; border-radius: 16px; background: var(--c-outer);
-    border: 0.5px solid var(--c-border); color: var(--c-strong);
+    border: var(--hair) solid var(--c-border); color: var(--c-strong);
   }
-  .box-frame { border-radius: 12.8px; background: var(--c-inner); padding: 1em 1.1em; }
+  .box-frame { border-radius: 12.8px; background: var(--c-inner); box-shadow: inset 0 0 0 var(--hair) var(--c-border); padding: 1em 1.1em; }
   .box-frame + .box-frame { margin-block-start: 4px; }
   .box-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.75em; min-height: 40px; padding: 6px 12px; color: var(--c-num); font-size: var(--text-sm); }
   .box-foot:only-of-type { justify-content: center; }
@@ -96,10 +96,10 @@
   .prompt .box-frame { font-family: ui-monospace, "SF Mono", var(--font-geist-mono), monospace; font-size: 13px; line-height: 22px; color: var(--c-text); white-space: pre-wrap; }
   .box-btn {
     display: inline-flex; align-items: center; gap: 0.45em; height: 30px; padding-inline: 0.8em; border: 0; border-radius: 9px;
-    background: var(--c-inner); box-shadow: inset 0 0 0 1px var(--c-border), 0 1px 2px #0000000d;
+    background: var(--c-inner); box-shadow: inset 0 0 0 var(--hair) var(--c-border), 0 1px 2px #0000000d;
     color: var(--c-strong); font: inherit; font-size: var(--text-sm); cursor: pointer; transition: box-shadow 0.2s;
   }
-  .box-btn:hover { box-shadow: inset 0 0 0 1px var(--c-num), 0 1px 2px #0000000d; }
+  .box-btn:hover { box-shadow: inset 0 0 0 var(--hair) var(--c-num), 0 1px 2px #0000000d; }
   .box-btn svg { width: 14px; height: 14px; }
 
   .demo .box-frame {
@@ -111,12 +111,12 @@
   /* Keyboard keys and shortcut lists. */
   .kbd {
     display: inline-grid; place-items: center; min-width: 1.7em; height: 1.7em; padding-inline: 0.35em;
-    border-radius: 6px; background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--rule), 0 1px 0 var(--rule);
+    border-radius: 6px; background: var(--surface-raised); box-shadow: inset 0 0 0 var(--hair) var(--rule), 0 var(--hair) 0 var(--rule);
     font-family: var(--font-mono-override, var(--font-mono)); font-size: 0.72em; letter-spacing: 0; vertical-align: 0.15em;
   }
   .kbd + .kbd { margin-inline-start: 0.25em; }
   .shortcuts { list-style: none; padding: 0; }
   .shortcuts li { display: flex; align-items: center; gap: 0.8em; }
-  .shortcuts li::after { content: ""; order: 1; flex: 1; height: 1px; background: var(--rule); }
+  .shortcuts li::after { content: ""; order: 1; flex: 1; height: var(--hair); background: var(--rule); }
   .shortcuts .keys { order: 2; }
 }

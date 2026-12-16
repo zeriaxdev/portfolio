@@ -159,7 +159,7 @@
     padding: 4px;
     border-radius: 16px;
     background: var(--c-outer);
-    border: 0.5px solid var(--c-border);
+    border: var(--hair) solid var(--c-border);
     letter-spacing: 0;
   }
   .dark :is(.code, .box) {
@@ -191,7 +191,7 @@
   }
   .code-stats + .code-copy { margin-inline-start: 4px; }
   .code-copy:hover { color: var(--c-head); background: var(--c-pill); }
-  .code-frame { overflow: hidden; border-radius: 12.8px; background: var(--c-inner); }
+  .code-frame { overflow: hidden; border-radius: 12.8px; background: var(--c-inner); box-shadow: inset 0 0 0 var(--hair) var(--c-border); }
   .code-pill { margin: 8px 8px 0; padding: 4px 10px; border-radius: 8.4px; background: var(--c-pill); color: var(--c-num); font-size: 11px; line-height: 21px; }
   .code-body {
     margin: 0; padding: 8px 0; overflow-x: auto; scrollbar-width: none;
@@ -260,9 +260,9 @@
   .palette-backdrop { position: fixed; inset: 0; z-index: 100; background: rgb(0 0 0 / 0.5); }
   .palette {
     position: fixed; z-index: 101; top: 12vh; left: 50%; transform: translateX(-50%);
-    width: min(34rem, calc(100vw - 2rem)); background: var(--surface-raised); outline: 1px solid var(--rule); border-radius: var(--radius-md); overflow: hidden;
+    width: min(34rem, calc(100vw - 2rem)); background: var(--surface-raised); outline: var(--hair) solid var(--rule); border-radius: var(--radius-md); overflow: hidden;
   }
-  .palette-input { width: 100%; padding: 0.9rem 1rem; border: 0; border-bottom: 1px solid var(--rule); background: transparent; color: var(--fg); font: inherit; }
+  .palette-input { width: 100%; padding: 0.9rem 1rem; border: 0; border-bottom: var(--hair) solid var(--rule); background: transparent; color: var(--fg); font: inherit; }
   .palette-input:focus { outline: none; }
   .palette-list { max-height: 22rem; overflow-y: auto; margin: 0; padding: 0; list-style: none; }
   .palette-item {
@@ -281,7 +281,7 @@
   .cv-actions { margin-block-start: 1lh; }
   .cv-section + .cv-section { margin-block-start: 1.4lh; }
   .cv-heading { display: flex; align-items: center; gap: 0.6em; margin-block-end: 0.6lh; color: var(--fg-muted); }
-  .cv-heading::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+  .cv-heading::after { content: ""; flex: 1; height: var(--hair); background: var(--rule); }
   .cv-entries { list-style: none; padding: 0; }
   .cv-entries > li + li { margin-block-start: 0.7lh; }
   .cv-row { display: flex; justify-content: space-between; gap: 1em; }
