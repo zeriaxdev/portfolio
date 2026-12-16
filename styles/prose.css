@@ -72,7 +72,7 @@
   /* ── Boxes: the code panel's card and frame, with the site's type. ── */
   .box {
     margin-block: 1.5em; padding: 4px; border-radius: 16px; background: var(--c-outer);
-    border: 1px solid var(--c-border); color: var(--c-strong);
+    border: 0.5px solid var(--c-border); color: var(--c-strong);
   }
   .box-frame { border-radius: 12.8px; background: var(--c-inner); padding: 1em 1.1em; }
   .box-frame + .box-frame { margin-block-start: 4px; }

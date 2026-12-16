@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
-import { siBluesky, siGithub, siGnuprivacyguard, siX } from "simple-icons";
+import { IconAt, IconBrandGithub, IconBrandTwitterX, IconKey } from "@pierre/icons";
+import { siBluesky } from "simple-icons";
 
 /** An inline logo that sits in running text like a capital letter.
  *  `h` is the box height in em; `va` lowers or raises the box so its optical
@@ -61,8 +62,14 @@ export function AppMark({ light, dark, label }: { light: string; dark: string; l
   );
 }
 
-/** The mark for each contact row: brand logos where one exists, a font glyph otherwise. */
+/** The mark for each contact row: Pierre icons where Pierre has one, Simple Icons
+ *  for the brands it doesn't (LinkedIn, Bluesky). */
 export function ContactMark({ icon, label }: { icon: string; label: string }) {
-  const brands: Record<string, { path: string }> = { github: siGithub, x: siX, bluesky: siBluesky, pgp: siGnuprivacyguard, linkedin };
+  const pierre: Record<string, React.ComponentType<{ size?: string | number }>> = {
+    email: IconAt, github: IconBrandGithub, x: IconBrandTwitterX, pgp: IconKey,
+  };
+  const P = pierre[icon];
+  if (P) return <Mark label={label}><P size="1em" /></Mark>;
+  const brands: Record<string, { path: string }> = { bluesky: siBluesky, linkedin };
   return brands[icon] ? <BrandMark icon={brands[icon]} label={label} /> : <GlyphMark char="@" label={label} />;
 }

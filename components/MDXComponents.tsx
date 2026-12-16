@@ -106,15 +106,6 @@ export function Quote({ children, by, source }: { children: React.ReactNode; by:
   );
 }
 
-function CopyGlyph() {
-  return (
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden>
-      <rect x="5.5" y="5.5" width="8" height="8" rx="2" />
-      <path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5" />
-    </svg>
-  );
-}
-
 /** A prompt or snippet the reader can copy: <Prompt>text</Prompt> */
 export function Prompt({ children, label = "Copy prompt" }: { children: React.ReactNode; label?: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -124,7 +115,7 @@ export function Prompt({ children, label = "Copy prompt" }: { children: React.Re
       <div ref={ref} className="box-frame">{children}</div>
       <div className="box-foot">
         <span>Prompt</span>
-        <button type="button" className="box-btn" onClick={() => copy(ref.current?.innerText)}><CopyGlyph />{copied ? "Copied" : label}</button>
+        <button type="button" className="box-btn" onClick={() => copy(ref.current?.innerText)}><IconCopy size={14} />{copied ? "Copied" : label}</button>
       </div>
     </div>
   );

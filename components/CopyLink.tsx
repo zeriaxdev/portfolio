@@ -1,5 +1,6 @@
 "use client";
 
+import { IconCheck, IconLink } from "@pierre/icons";
 import { useState } from "react";
 
 export default function CopyLink() {
@@ -14,7 +15,7 @@ export default function CopyLink() {
         setTimeout(() => setDone(false), 1500);
       }}
     >
-      {done ? "Copied" : "Copy link"}
+      {done ? <IconCheck size={14} /> : <IconLink size={14} />}{done ? "Copied" : "Copy link"}
     </button>
   );
 }
