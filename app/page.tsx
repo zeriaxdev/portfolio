@@ -24,7 +24,7 @@ export default function Home() {
       <section className="section" aria-labelledby="experience">
         <h2 id="experience" className="section-label">Experience</h2>
         <Rows
-          items={experience.map((e) => ({
+          items={experience.filter((e) => e.home).map((e) => ({
             name: e.company,
             mark: e.company === "DollarDeploy" ? <DollarDeployMark /> : undefined,
             note: e.role,
@@ -46,7 +46,7 @@ export default function Home() {
               href: projectHref(p),
             }))}
         />
-        <p className="section-more"><Link className="t-link" href="/portfolio">All work</Link></p>
+        <p className="section-more"><Link className="more-link" href="/portfolio">All work <span aria-hidden>→</span></Link></p>
       </section>
 
       <section className="section" aria-labelledby="contact">

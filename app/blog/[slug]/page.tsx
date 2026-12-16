@@ -6,8 +6,25 @@ import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
-import { Pre, Table, P } from "@/components/MDXComponents";
+import Link from "next/link";
+import { Definition, Demo, Kbd, Output, P, Pre, Prompt, Shortcuts, Table } from "@/components/MDXComponents";
+import CopyLink from "@/components/CopyLink";
 import PageHead from "@/components/PageHead";
+import Rows from "@/components/Rows";
+import Toc from "@/components/Toc";
+
+/** ```ts title="next.config.ts" → data-title on the <pre>, read by Pre for the panel header. */
+function rehypeCodeTitle() {
+  type Node = { tagName?: string; properties?: Record<string, unknown>; data?: { meta?: string }; children?: Node[] };
+  return (tree: Node) => {
+    const walk = (node: Node) => {
+      const title = node.tagName === "pre" ? node.children?.[0]?.data?.meta?.match(/title="([^"]+)"/)?.[1] : undefined;
+      if (title) node.properties = { ...node.properties, "data-title": title };
+      node.children?.forEach(walk);
+    };
+    walk(tree);
+  };
+}
 
 export async function generateStaticParams() {
   const posts = getBlogPosts();
@@ -62,6 +79,9 @@ export default async function BlogPostPage({
     notFound();
   }
 
+  const posts = getBlogPosts();
+  const next = posts[posts.findIndex((p) => p.slug === post.slug) + 1];
+
   return (
     <section>
       <script
@@ -76,13 +96,14 @@ export default async function BlogPostPage({
             dateModified: post.date,
             description: post.content.substring(0, 160),
             url: `https://zeriax.com/blog/${post.slug}`,
-            author: {
-              "@type": "Person",
-              name: "zeriaxdev",
-            },
+            author: { "@type": "Person", name: "Egor Gaynutdinov" },
           }),
         }}
       />
+      <div className="post-bar">
+        <Link href="/blog" className="post-btn"><span aria-hidden>←</span> Writing</Link>
+        <CopyLink />
+      </div>
       <PageHead
         title={post.title}
         lede={
@@ -94,35 +115,32 @@ export default async function BlogPostPage({
           </>
         }
       />
-      <article>
+      <Toc />
+      <article className="prose">
         <MDXRemote
           source={post.content}
           options={{
+            // Posts are our own files: allow props like items={[…]}; dangerous JS stays blocked.
+            blockJS: false,
             mdxOptions: {
               remarkPlugins: [remarkGfm],
               rehypePlugins: [
+                rehypeCodeTitle,
                 rehypeHighlight,
                 rehypeSlug,
-                [
-                  rehypeAutolinkHeadings,
-                  {
-                    behavior: "wrap",
-                    properties: {
-                      className: ["heading-anchor"],
-                      ariaLabel: "Link to section",
-                    },
-                  },
-                ],
+                [rehypeAutolinkHeadings, { behavior: "wrap", properties: { className: ["heading-anchor"] } }],
               ],
             },
           }}
-          components={{
-            pre: Pre,
-            table: Table,
-            p: P,
-          }}
+          components={{ pre: Pre, table: Table, p: P, Kbd, Shortcuts, Definition, Prompt, Demo, Output, Rows }}
         />
       </article>
+      {next && (
+        <Link href={`/blog/${next.slug}`} className="post-next">
+          <span>Next</span>
+          <strong>{next.title}</strong>
+        </Link>
+      )}
     </section>
   );
 }

@@ -24,6 +24,11 @@
   .section + .section, .page-head + .section { margin-block-start: 2lh; }
   .section-label { color: var(--fg-muted); margin-block-end: 0.5lh; }
   .section-more { margin-block-start: 0.5lh; color: var(--fg-muted); }
+  /* "All work →": no underline; the arrow nudges on hover. */
+  .more-link { color: var(--fg-muted); text-decoration: none; transition: color 0.2s; }
+  .more-link span { display: inline-block; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  .more-link:hover { color: var(--fg); }
+  .more-link:hover span { transform: translateX(0.2em); }
 
   /* ── Rows. Values copied from a90.com's own CSS: dim to 0.42 over 0.25s per
      list, one dot per list sliding on transform, a blur "roll" from meta to action. ── */
@@ -240,6 +245,33 @@
   .palette-hint { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--fg-muted); }
   .palette-item.is-active .palette-hint { color: var(--surface); }
   .palette-empty { padding: 0.9rem 1rem; color: var(--fg-muted); font-size: var(--text-sm); }
+
+  /* ── CV: same rhythm as the site; prints to one A4 page ── */
+  .cv-contact { display: flex; flex-wrap: wrap; gap: 0 1em; margin-block-start: 0.5lh; }
+  .cv-actions { margin-block-start: 1lh; }
+  .cv-list { list-style: none; padding: 0; }
+  .cv-list > li + li { margin-block-start: 0.5lh; }
+  /* One grid per entry: the line's cells and the points share the same columns. */
+  .cv-list > li { display: grid; grid-template-columns: 13em minmax(0, 1fr) max-content; column-gap: 1em; }
+  .cv-line { display: contents; }
+  .cv-points { grid-column: 2 / -1; list-style: none; padding: 0; margin-block-start: 0.2em; color: var(--fg-muted); font-size: var(--text-sm); line-height: 1.45; }
+  .cv-points li::before { content: "–\00a0\00a0"; }
+  .cv-skills > div { display: grid; grid-template-columns: 13em minmax(0, 1fr); column-gap: 1em; }
+  @media (max-width: 40rem) {
+    .cv-list > li, .cv-skills > div { grid-template-columns: 1fr; }
+    .cv-points { grid-column: 1; }
+  }
+  @media print {
+    @page { size: A4; margin: 14mm 16mm; }
+    /* The PDF gets shared, so never embed a trial font in it. */
+    body { font-family: var(--font-inter-tight), system-ui, sans-serif !important; font-size: 9.5pt; letter-spacing: 0; background: #fff; color: #000; }
+    .site-nav, .site-footer, .cv-actions, .hover-dot { display: none !important; }
+    .site-main { padding: 0; max-width: none; }
+    .cv { --fg-muted: #555; }
+    .cv .section + .section, .cv .page-head + .section { margin-block-start: 1.4lh; }
+    .cv .page-head { margin-block-end: 1lh; }
+    .cv a { text-decoration: none; }
+  }
 
   /* ── /dev specimen ── */
   .dev-swatch { display: grid; grid-template-columns: 1.25em 11em minmax(0, 1fr) max-content; gap: 0.75em; align-items: center; }

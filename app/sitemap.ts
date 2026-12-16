@@ -10,5 +10,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/portfolio/dollardeploy` },
     ...listed.filter((p) => p.overview).map((p) => ({ url: `${base}/portfolio/${p.slug}` })),
     { url: `${base}/socials` },
+    { url: `${base}/cv` },
   ];
 }

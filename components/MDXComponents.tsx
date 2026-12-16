@@ -1,101 +1,120 @@
 "use client";
 
-import React from "react";
-import { useRef, useState } from "react";
+import React, { useRef, useState } from "react";
+import { Console } from "@/components/work/parts";
+import { consoles } from "@/lib/work";
 
-function CopyIcon() {
-  return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-    </svg>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <polyline points="20 6 9 17 4 12" />
-    </svg>
-  );
-}
-
-export function Pre({ children, ...props }: any) {
+function useCopy() {
   const [copied, setCopied] = useState(false);
-  const preRef = useRef<HTMLPreElement>(null);
-
-  const onCopy = async () => {
-    const text = preRef.current?.textContent;
+  const copy = async (text?: string | null) => {
     if (!text) return;
     await navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   };
+  return { copied, copy };
+}
 
+const LANG: Record<string, string> = { ts: "TS", tsx: "TSX", js: "JS", jsx: "JSX", css: "CSS", json: "{}", bash: "$", sh: "$", shell: "$", diff: "±", md: "MD", mdx: "MDX", rust: "RS", go: "GO", python: "PY", swift: "SW" };
+
+/** Fenced code in the DollarDeploy-style panel. ```ts title="next.config.ts" sets the header. */
+export function Pre({ children, ...props }: React.ComponentProps<"pre"> & { "data-title"?: string }) {
+  const ref = useRef<HTMLPreElement>(null);
+  const { copied, copy } = useCopy();
+  const code = React.Children.only(children) as React.ReactElement<{ className?: string }>;
+  const lang = /language-(\w+)/.exec(code.props.className ?? "")?.[1] ?? "";
+  const title = props["data-title"];
   return (
-    <div className="relative group">
-      <pre ref={preRef} {...props}>
-        {children}
-      </pre>
-      <button
-        onClick={onCopy}
-        aria-label={copied ? "Copied" : "Copy code"}
-        className="absolute top-2.5 right-2.5 p-1 rounded opacity-0 group-hover:opacity-100 transition-opacity text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-200"
-      >
-        {copied ? <CheckIcon /> : <CopyIcon />}
-      </button>
+    <figure className="code">
+      <figcaption className="code-head">
+        <span className="code-glyph" aria-hidden>{LANG[lang] ?? (lang.toUpperCase() || "›")}</span>
+        {title ?? lang}
+        <span className="code-kind" />
+        <button type="button" className="code-copy" onClick={() => copy(ref.current?.textContent)}>{copied ? "Copied" : "Copy"}</button>
+      </figcaption>
+      <pre ref={ref} className="code-body">{children}</pre>
+    </figure>
+  );
+}
+
+export function Table({ children, ...props }: React.ComponentProps<"table">) {
+  return (
+    <div className="panel" style={{ overflowX: "auto" }}>
+      <div className="panel-body" style={{ padding: 0 }}>
+        <table {...props}>{children}</table>
+      </div>
     </div>
   );
 }
 
-export function Table({ children, ...props }: any) {
-  return (
-    <div className="overflow-x-auto w-full my-8 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl">
-      <table className="w-full text-left border-collapse" {...props}>
-        {children}
-      </table>
-    </div>
-  );
-}
-
-/**
- * Smart paragraph component.
- * Detects the image-caption pattern:
- *   ![alt](url)
- *   *caption text*
- * which renders as <p><img /><em>caption</em></p> in MDX,
- * and converts it to a proper <figure> + <figcaption>.
- */
+/** Turns "![alt](src)\n*caption*" into a figure with a caption. */
 export function P({ children }: { children?: React.ReactNode }) {
   const arr = React.Children.toArray(children);
-
-  const imgIndex = arr.findIndex(
-    (c) => React.isValidElement(c) && (c as React.ReactElement).type === "img",
+  const img = arr.find((c) => React.isValidElement(c) && c.type === "img");
+  if (!img) return <p>{children}</p>;
+  const caption = arr.find((c) => React.isValidElement(c) && c.type === "em") as React.ReactElement<{ children: React.ReactNode }> | undefined;
+  return (
+    <figure>
+      {img}
+      {caption && <figcaption>{caption.props.children}</figcaption>}
+    </figure>
   );
+}
 
-  if (imgIndex !== -1) {
-    const imgEl = arr[imgIndex];
-    // Caption: first <em> after the image (skip whitespace text nodes)
-    const after = arr
-      .slice(imgIndex + 1)
-      .filter((c) => !(typeof c === "string" && c.trim() === ""));
-    const captionEl = after.find(
-      (c) =>
-        React.isValidElement(c) && (c as React.ReactElement).type === "em",
-    );
+/** <Kbd>⌘</Kbd> or <Kbd keys="⌘ ⌥ E" /> */
+export function Kbd({ children, keys }: { children?: React.ReactNode; keys?: string }) {
+  if (keys) return <>{keys.split(" ").map((k) => <kbd key={k} className="kbd">{k}</kbd>)}</>;
+  return <kbd className="kbd">{children}</kbd>;
+}
 
-    return (
-      <figure className="my-8">
-        {imgEl}
-        {captionEl && (
-          <figcaption>
-            {(captionEl as React.ReactElement<{ children: React.ReactNode }>)
-              .props.children}
-          </figcaption>
-        )}
-      </figure>
-    );
-  }
+/** <Shortcuts items={[["Open the menu", "⌘ K"]]} /> */
+export function Shortcuts({ items }: { items: [string, string][] }) {
+  return (
+    <ul className="shortcuts">
+      {items.map(([label, keys]) => (
+        <li key={label}>{label}<span className="keys"><Kbd keys={keys} /></span></li>
+      ))}
+    </ul>
+  );
+}
 
-  return <p>{children}</p>;
+/** A dictionary entry: <Definition word="com·mod·i·ty" ipa="/kəˈmɒdɪti/" senses={["…"]} /> */
+export function Definition({ word, ipa, senses }: { word: string; ipa?: string; senses: string[] }) {
+  return (
+    <div className="panel definition">
+      <div className="panel-head">{word}{ipa && <span className="ipa">{ipa}</span>}</div>
+      <div className="panel-body">
+        <ol>{senses.map((s) => <li key={s}>{s}</li>)}</ol>
+      </div>
+    </div>
+  );
+}
+
+/** A prompt or snippet the reader can copy: <Prompt>text</Prompt> */
+export function Prompt({ children, label = "Copy prompt" }: { children: React.ReactNode; label?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { copied, copy } = useCopy();
+  return (
+    <div className="panel prompt">
+      <div ref={ref} className="panel-body">{children}</div>
+      <div className="panel-foot">
+        <button type="button" className="post-btn" onClick={() => copy(ref.current?.innerText)}>{copied ? "Copied" : label}</button>
+      </div>
+    </div>
+  );
+}
+
+/** A frame for live components: <Demo caption="…"><Rows … /></Demo> */
+export function Demo({ children, caption }: { children: React.ReactNode; caption?: string }) {
+  return (
+    <figure className="panel demo">
+      <div className="panel-body">{children}</div>
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+  );
+}
+
+/** Real terminal output from lib/work: <Output name="mcmove" /> */
+export function Output({ name }: { name: keyof typeof consoles }) {
+  return <Console console={consoles[name]} />;
 }

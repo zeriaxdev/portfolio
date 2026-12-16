@@ -41,7 +41,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${interTight.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
         {/* Profile verification for accounts no longer listed on the page. */}
         <link rel="me" href="https://mementomori.social/@zeriax" />
@@ -58,9 +58,10 @@ export default function RootLayout({
           </>
         )}
       </head>
-      <body
-        className={`${interTight.variable} ${geistMono.variable} antialiased`}
-      >
+      {/* Font variables live on <html>: the :root theme stacks reference them, and a
+          variable that points at one defined lower down is invalid (that silently
+          dropped every font to system-ui). */}
+      <body className="antialiased">
         <ClientShell>{children}</ClientShell>
       </body>
     </html>

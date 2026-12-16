@@ -1,0 +1,61 @@
+---
+title: "Writing components"
+description: "Every block a post can use, in one place. Dev-only reference."
+date: "2026-12-16"
+author: "zeriax"
+tags: ["reference"]
+---
+
+A reference for what a post can do. Writing is dev-only for now, so this page is only here to check the pieces. Inline code looks like `remark-gfm`, and keys like <Kbd keys="⌘ K" />.
+
+## Code
+
+Fenced code gets the panel, a language badge and a copy button. A `title` sets the header.
+
+```ts title="next.config.ts"
+export default withMDX(nextConfig, {
+  pageExtensions: ["ts", "tsx", "mdx"],
+  experimental: { mdxRs: true },
+});
+```
+
+```diff title="package.json"
+-  "start": "tsc && node dist/index.js",
++  "start": "node dist/index.js",
+```
+
+Real output from a project, straight from the site's data:
+
+<Output name="solidtimeDelete" />
+
+## Boxes
+
+<Definition
+  word="com·mod·i·ty"
+  ipa="/kəˈmɒdɪti/"
+  senses={[
+    "an article of trade or commerce, especially a product.",
+    "something of use, advantage, or value.",
+  ]}
+/>
+
+<Prompt>Based on everything you know about me, suggest a few small tools I could build that I'd actually use. For each idea, say what it would do and why you suggested it.</Prompt>
+
+### Live components
+
+Anything from the site can sit in a post. This list is the real one, so hover it.
+
+<Demo caption="The row list from the home page">
+  <Rows items={[
+    { name: "metalport", note: "Windows Unity games on Apple Silicon", meta: "Tooling", href: "/portfolio/metalport" },
+    { name: "Wiki Refresh", note: "Wikipedia, a little quieter", meta: "Extension", href: "/portfolio/wiki-refresh" },
+    { name: "tcv-mods", note: "Multiplayer mods for The Choicer Voicer", meta: "Mod", href: "/portfolio/tcv-mods" },
+  ]} />
+</Demo>
+
+## Shortcuts
+
+<Shortcuts items={[
+  ["Open the command palette", "⌘ K"],
+  ["Toggle the theme", "D"],
+]} />
