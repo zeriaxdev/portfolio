@@ -147,53 +147,68 @@
   .project-foot { margin-block-start: 2lh; }
   .caption { display: flex; justify-content: space-between; gap: 1em; margin-block-start: 0.5lh; }
 
-  /* ── Code: real output in a dark panel, styled after DollarDeploy's code blocks.
-     Dark in both themes; DD's blurple is the one highlight colour. ── */
+  /* ── Code panel, from the Paper design: an outer card, a header, a framed body.
+     Dark values are the design's; light mirrors them. ── */
   .code {
-    --code-bg: #0e0e0f;
-    --code-inner: #161617;
-    --code-line: #262628;
-    --code-fg: #e8e8ea;
-    --code-dim: #808086;
-    --code-accent: oklch(0.79 0.11 272);
-    --code-accent-bg: oklch(0.569 0.195 269 / 0.16);
+    --c-outer: #f4f4f4; --c-inner: #ffffff; --c-border: rgb(0 0 0 / 0.08);
+    --c-head: #171717; --c-text: #6b6b6b; --c-strong: #171717; --c-num: #a4a4a4; --c-pill: rgb(0 0 0 / 0.04);
+    --c-key: #c4432c; --c-str: #3a5bd6; --c-add: #12974a; --c-del: #c4432c;
+    --c-add-bar: #22c373; --c-del-bar: #ee3533;
     margin: 0;
-    padding: 6px;
-    border-radius: 14px;
-    background: var(--code-bg);
-    box-shadow: inset 0 0 0 1px var(--code-line);
-    color: var(--code-fg);
-  }
-  .code-head { display: flex; align-items: center; gap: 0.6em; padding: 0.45em 0.6em 0.65em; font-size: var(--text-sm); letter-spacing: 0; }
-  .code-glyph {
-    display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; padding-inline: 0.25em;
-    border-radius: 6px; background: var(--code-accent-bg); color: var(--code-accent);
-    font-family: var(--font-mono); font-size: 0.8em;
-  }
-  .code-kind { margin-inline-start: auto; color: var(--code-dim); }
-  .code-body {
-    margin: 0;
-    padding: 0.9em 0;
-    border-radius: 10px;
-    background: var(--code-inner);
-    box-shadow: inset 0 0 0 1px var(--code-line);
-    overflow-x: auto;
-    font-family: var(--font-mono-override, var(--font-mono));
-    font-size: 0.875rem;
-    line-height: 1.75;
+    padding: 4px;
+    border-radius: 16px;
+    background: var(--c-outer);
+    box-shadow: 0 1px 2px #0000000a, 0 8px 24px -12px #0000002e;
     letter-spacing: 0;
   }
-  .code-body code { display: block; min-width: max-content; }
-  .code-line { display: flex; padding-inline: 1.1em; }
-  .code-line.is-hl { background: var(--code-accent-bg); box-shadow: inset 2px 0 var(--code-accent); }
-  .code-num { flex-shrink: 0; width: 2ch; margin-inline-end: 1.5em; text-align: end; color: var(--code-dim); user-select: none; }
-  .code-text { white-space: pre; }
-  .tone-p { color: var(--code-accent); }
-  .tone-c { color: var(--code-fg); font-weight: 500; }
-  .tone-k { color: var(--code-fg); }
-  .tone-f { color: #b4b4ba; }
-  .tone-s, .tone-n, .tone-b { color: var(--code-accent); }
-  .tone-d { color: var(--code-dim); }
+  .dark .code {
+    --c-outer: #171717; --c-inner: #0d0d0d; --c-border: rgb(255 255 255 / 0.1);
+    --c-head: #fafafa; --c-text: #a4a4a4; --c-strong: #fafafa; --c-num: #a4a4a4; --c-pill: rgb(250 250 250 / 0.04);
+    --c-key: #fd978c; --c-str: #9bb4fe; --c-add: #19db69; --c-del: #fd978c;
+  }
+  .code-head {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 40px; padding: 6px 12px;
+    font-family: ui-monospace, "SF Mono", var(--font-geist-mono), monospace; font-size: 12px; line-height: 16px; color: var(--c-head);
+  }
+  .code-icon { flex-shrink: 0; width: 14px; height: 14px; fill: currentColor; opacity: 0.85; }
+  .code-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: pre; }
+  .code-stats { display: flex; gap: 8px; margin-inline-start: auto; }
+  .code-stats .add { color: var(--c-add); }
+  .code-stats .del { color: var(--c-del); }
+  .code-copy {
+    margin-inline-start: auto; padding: 2px 8px; border: 0; border-radius: 6px; background: transparent;
+    color: var(--c-num); font: inherit; cursor: pointer; transition: color 0.2s, background-color 0.2s;
+  }
+  .code-stats + .code-copy { margin-inline-start: 4px; }
+  .code-copy:hover { color: var(--c-head); background: var(--c-pill); }
+  .code-frame { overflow: hidden; border-radius: 12.8px; background: var(--c-inner); box-shadow: inset 0 0 0 1px var(--c-border); }
+  .code-pill { margin: 8px 8px 0; padding: 4px 10px; border-radius: 8.4px; background: var(--c-pill); color: var(--c-num); font-size: 11px; line-height: 21px; }
+  .code-body {
+    margin: 0; padding: 8px 0; overflow-x: auto; scrollbar-width: none;
+    /* System mono, as in the design: the trial Suisse Mono runs too wide at 12px. */
+    font-family: ui-monospace, "SF Mono", var(--font-geist-mono), monospace; font-size: 12px; line-height: 21px; color: var(--c-text);
+  }
+  .code-body::-webkit-scrollbar { display: none; }
+  .code-body code { display: block; min-width: max-content; background: none; padding: 0; }
+  .line { display: grid; grid-template-columns: 43px minmax(0, 1fr); }
+  .line:not(:has(.ln)) { grid-template-columns: minmax(0, 1fr); padding-inline-start: 14px; }
+  .code-body[data-diff] .line { grid-template-columns: 43px 43px 22px minmax(0, 1fr); }
+  .ln { padding-inline-end: 8px; text-align: end; color: var(--c-num); user-select: none; }
+  .sg { text-align: center; opacity: 0.7; user-select: none; }
+  .lc { padding-inline-end: 16px; white-space: pre; }
+  .line.add { background: color-mix(in srgb, var(--c-add-bar) 7%, transparent); box-shadow: inset 2px 0 var(--c-add-bar); }
+  .line.del { background: color-mix(in srgb, var(--c-del-bar) 7%, transparent); box-shadow: inset 2px 0 var(--c-del-bar); }
+  .line.add :is(.ln, .sg) { color: var(--c-add); }
+  .line.del :is(.ln, .sg) { color: var(--c-del); }
+  .line:is(.add, .del) .lc { color: var(--c-strong); }
+  .line.hl { background: color-mix(in srgb, var(--c-str) 9%, transparent); box-shadow: inset 2px 0 var(--c-str); }
+  .line.hl .lc { color: var(--c-strong); }
+  /* Console tones and highlight.js share the design's two colours. */
+  .tone-f, .hljs-attr, .hljs-property, .hljs-attribute, .hljs-keyword, .hljs-selector-tag { color: var(--c-key); }
+  .tone-s, .tone-n, .tone-b, .hljs-string, .hljs-number, .hljs-literal, .hljs-built_in, .hljs-regexp { color: var(--c-str); }
+  .tone-c, .tone-k, .hljs-title, .hljs-name, .hljs-tag { color: var(--c-strong); }
+  .tone-p, .tone-d, .hljs-comment, .hljs-quote, .hljs-meta { color: var(--c-num); }
+  .hljs { background: none; color: inherit; }
 
   /* ── Before/after slider ── */
   .compare { position: relative; overflow: hidden; border-radius: var(--radius-md); box-shadow: var(--object-ring); }

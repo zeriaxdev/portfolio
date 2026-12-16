@@ -19,9 +19,13 @@ export default withMDX(nextConfig, {
 });
 ```
 
-```diff title="package.json"
--  "start": "tsc && node dist/index.js",
-+  "start": "node dist/index.js",
+```diff title="package.json" start="12" unchanged="11"
+   "dependencies": {
+     "next": "16.4.5",
+-    "ws": "8.21.3"
++    "ws": "8.23.0"
+   }
+ }
 ```
 
 Real output from a project, straight from the site's data:

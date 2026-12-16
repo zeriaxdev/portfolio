@@ -12,6 +12,7 @@ import CopyLink from "@/components/CopyLink";
 import PageHead from "@/components/PageHead";
 import Rows from "@/components/Rows";
 import Toc from "@/components/Toc";
+import { rehypeCodeLines } from "@/lib/code-lines";
 
 /** ```ts title="next.config.ts" → data-title on the <pre>, read by Pre for the panel header. */
 function rehypeCodeTitle() {
@@ -127,6 +128,7 @@ export default async function BlogPostPage({
               rehypePlugins: [
                 rehypeCodeTitle,
                 rehypeHighlight,
+                rehypeCodeLines,
                 rehypeSlug,
                 [rehypeAutolinkHeadings, { behavior: "wrap", properties: { className: ["heading-anchor"] } }],
               ],

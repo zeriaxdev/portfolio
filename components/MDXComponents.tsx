@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import CodeFrame from "@/components/CodeFrame";
 import { Console } from "@/components/work/parts";
 import { consoles } from "@/lib/work";
 
@@ -15,25 +16,31 @@ function useCopy() {
   return { copied, copy };
 }
 
-const LANG: Record<string, string> = { ts: "TS", tsx: "TSX", js: "JS", jsx: "JSX", css: "CSS", json: "{}", bash: "$", sh: "$", shell: "$", diff: "±", md: "MD", mdx: "MDX", rust: "RS", go: "GO", python: "PY", swift: "SW" };
+type PreProps = React.ComponentProps<"pre"> & {
+  "data-title"?: string; "data-diff"?: string; "data-add"?: string; "data-del"?: string; "data-unchanged"?: string;
+};
 
-/** Fenced code in the DollarDeploy-style panel. ```ts title="next.config.ts" sets the header. */
-export function Pre({ children, ...props }: React.ComponentProps<"pre"> & { "data-title"?: string }) {
+/** Fenced code in the panel. ```ts title="next.config.ts" names it; ```diff shows +/− columns. */
+export function Pre({ children, ...props }: PreProps) {
   const ref = useRef<HTMLPreElement>(null);
   const { copied, copy } = useCopy();
   const code = React.Children.only(children) as React.ReactElement<{ className?: string }>;
-  const lang = /language-(\w+)/.exec(code.props.className ?? "")?.[1] ?? "";
-  const title = props["data-title"];
+  const lang = /language-([\w-]+)/.exec(code.props.className ?? "")?.[1] ?? "";
+  const diff = props["data-diff"] != null;
+  // Copy what the file looks like now: every line but the removed ones, without numbers.
+  const text = () =>
+    [...(ref.current?.querySelectorAll(".line:not(.del) .lc") ?? [])].map((l) => l.textContent).join("\n");
   return (
-    <figure className="code">
-      <figcaption className="code-head">
-        <span className="code-glyph" aria-hidden>{LANG[lang] ?? (lang.toUpperCase() || "›")}</span>
-        {title ?? lang}
-        <span className="code-kind" />
-        <button type="button" className="code-copy" onClick={() => copy(ref.current?.textContent)}>{copied ? "Copied" : "Copy"}</button>
-      </figcaption>
-      <pre ref={ref} className="code-body">{children}</pre>
-    </figure>
+    <CodeFrame
+      name={props["data-title"] ?? lang}
+      lang={lang}
+      add={diff ? Number(props["data-add"]) : undefined}
+      del={diff ? Number(props["data-del"]) : undefined}
+      unchanged={props["data-unchanged"] ? Number(props["data-unchanged"]) : undefined}
+      actions={<button type="button" className="code-copy" onClick={() => copy(text())}>{copied ? "Copied" : "Copy"}</button>}
+    >
+      <pre ref={ref} className="code-body" {...(diff ? { "data-diff": "" } : {})}>{children}</pre>
+    </CodeFrame>
   );
 }
 

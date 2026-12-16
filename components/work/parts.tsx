@@ -1,31 +1,26 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import CodeFrame from "@/components/CodeFrame";
 import type { Console as C } from "@/lib/work";
 
-/** Real output in a dark panel, DollarDeploy-style: header, optional line numbers,
- *  one accent colour for values and the line that matters. */
+/** Real output from a project, in the same panel as blog code. JSON gets line numbers. */
 export function Console({ console: { label, lines, kind = "shell", hl = [] } }: { console: C }) {
   const json = kind === "json";
   return (
-    <figure className="code">
-      <figcaption className="code-head">
-        <span className="code-glyph" aria-hidden>{json ? "{}" : "$"}</span>
-        {label}
-        <span className="code-kind">{json ? "JSON" : "Terminal"}</span>
-      </figcaption>
+    <CodeFrame name={json ? `${label}.json` : label} lang={json ? "json" : "sh"}>
       <pre className="code-body">
         <code>
           {lines.map((line, i) => (
-            <span key={i} className={hl.includes(i) ? "code-line is-hl" : "code-line"}>
-              {json && <span className="code-num" aria-hidden>{i + 1}</span>}
-              <span className="code-text">
+            <span key={i} className={hl.includes(i) ? "line hl" : "line"}>
+              {json && <span className="ln" aria-hidden>{i + 1}</span>}
+              <span className="lc">
                 {line.length === 0 ? " " : line.map(([text, tone], j) => <span key={j} className={tone ? `tone-${tone}` : undefined}>{text}</span>)}
               </span>
             </span>
           ))}
         </code>
       </pre>
-    </figure>
+    </CodeFrame>
   );
 }
 
