@@ -38,11 +38,11 @@ export default function Rows({ items, variant }: { items: RowItem[]; variant?: "
         return (
           <li key={i}>
             {!href ? (
-              <div className="row">{body}</div>
+              <div className={item.mark ? "row has-mark" : "row"}>{body}</div>
             ) : href.startsWith("/") && !/\.\w+$/.test(href) ? (
-              <Link href={href} className="row">{body}</Link>
+              <Link href={href} className={item.mark ? "row has-mark" : "row"}>{body}</Link>
             ) : (
-              <a href={href} className="row" {...(href.startsWith("http") ? { target: "_blank", rel: `noopener noreferrer${item.rel ? ` ${item.rel}` : ""}` } : {})}>
+              <a href={href} className={item.mark ? "row has-mark" : "row"} {...(href.startsWith("http") ? { target: "_blank", rel: `noopener noreferrer${item.rel ? ` ${item.rel}` : ""}` } : {})}>
                 {body}
               </a>
             )}

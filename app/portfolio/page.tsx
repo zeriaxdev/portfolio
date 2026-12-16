@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import PageHead from "@/components/PageHead";
-import { DollarDeployMark, Startup100Mark } from "@/components/Marks";
+import { DollarDeployMark, OmniaMark, Startup100Mark } from "@/components/Marks";
 import Rows from "@/components/Rows";
 import { education, experience, groups } from "@/lib/projects";
 import { listed, projectHref } from "@/lib/work";
@@ -27,7 +27,7 @@ export default function Portfolio() {
 
       <section className="section" aria-labelledby="education">
         <h2 id="education" className="section-label">Education</h2>
-        <Rows items={education.map((e) => ({ name: e.school, note: e.course, meta: e.years, href: e.href }))} />
+        <Rows items={education.map((e) => ({ name: e.school, mark: <OmniaMark />, note: e.course, meta: e.years, href: e.href }))} />
       </section>
 
       {groups.map((g) => (

@@ -86,3 +86,7 @@ export function FileMark({ src, label, ratio = 1 }: { src: string; label: string
 export function Startup100Mark() {
   return <FileMark src="/marks/startup100.svg" label="Startup100" ratio={74 / 81} />;
 }
+
+export function OmniaMark() {
+  return <FileMark src="/marks/omnia.svg" label="Omnia" ratio={120 / 117} />;
+}
