@@ -54,7 +54,8 @@ export default function Toc() {
         if (Math.abs(target - w[i]) > 0.05) moving = true;
         lines.current[i]?.style.setProperty("transform", `scaleX(${w[i] / MAX})`);
       });
-      const ty = nearest < 0 ? y : center(nearest);
+      // The pill rides the cursor itself (clamped to the rail), like jakub.kr; only its label snaps.
+      const ty = cursor == null ? y : Math.min(Math.max(cursor, center(0)), center(heads.length - 1));
       const to = cursor == null ? 0 : 1;
       if (o < 0.02 && to === 1) y = ty; // first appearance: no slide in from elsewhere
       y += (ty - y) * k(TAU_Y);
