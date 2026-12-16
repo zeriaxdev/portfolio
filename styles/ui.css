@@ -257,23 +257,35 @@
   }
   .motion-btn:hover, .motion-btn:focus-visible { opacity: 1; }
 
-  /* ── Command palette (⌘K) ── */
-  .palette-backdrop { position: fixed; inset: 0; z-index: 100; background: rgb(0 0 0 / 0.5); }
+  /* ── Command palette (⌘K): the site's rows in a floating card. ── */
+  .palette-backdrop { position: fixed; inset: 0; z-index: 100; background: rgb(0 0 0 / 0.18); backdrop-filter: blur(2px); transition: opacity 0.2s; }
+  .palette-backdrop[data-starting-style], .palette-backdrop[data-ending-style] { opacity: 0; }
   .palette {
-    position: fixed; z-index: 101; top: 12vh; left: 50%; transform: translateX(-50%);
-    width: min(34rem, calc(100vw - 2rem)); background: var(--surface-raised); outline: var(--hair) solid var(--rule); border-radius: var(--radius-md); overflow: hidden;
+    position: fixed; z-index: 101; top: 14vh; left: 50%; transform: translateX(-50%);
+    width: min(34rem, calc(100vw - 2rem)); padding: 4px; border-radius: 16px;
+    background: var(--surface-raised); border: var(--hair) solid var(--rule); box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.18);
+    font-size: var(--text-sm); transition: opacity 0.2s, transform 0.3s cubic-bezier(.22,1,.36,1), filter 0.2s;
   }
-  .palette-input { width: 100%; padding: 0.9rem 1rem; border: 0; border-bottom: var(--hair) solid var(--rule); background: transparent; color: var(--fg); font: inherit; }
+  .palette[data-starting-style], .palette[data-ending-style] { opacity: 0; filter: blur(2px); transform: translate(-50%, 6px) scale(0.98); }
+  .palette-search { display: flex; align-items: center; gap: 0.6em; padding: 0.75rem 0.9rem; color: var(--fg-muted); border-radius: 12.8px 12.8px 0 0; background: var(--surface); border: var(--hair) solid var(--rule); border-bottom: 0; }
+  .palette-input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--fg); font: inherit; font-size: 16px; /* no iOS zoom */ }
   .palette-input:focus { outline: none; }
-  .palette-list { max-height: 22rem; overflow-y: auto; margin: 0; padding: 0; list-style: none; }
+  .palette-esc, .palette-foot kbd { font: inherit; font-size: 0.8em; padding: 0.05em 0.4em; border-radius: 5px; border: var(--hair) solid var(--rule); background: var(--surface-raised); color: var(--fg-muted); }
+  .palette-list { max-height: min(24rem, 55vh); overflow-y: auto; margin: 0; padding: 0.3rem; list-style: none; background: var(--surface); border: var(--hair) solid var(--rule); border-top: var(--hair) solid var(--rule); border-radius: 0 0 12.8px 12.8px; scroll-padding-block: 2rem; }
+  .palette-group { padding: 0.6rem 0.6rem 0.25rem; color: var(--fg-muted); font-size: 0.85em; }
   .palette-item {
-    display: flex; width: 100%; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.6rem 1rem;
-    border: 0; background: transparent; color: var(--fg); font: inherit; font-size: var(--text-sm); text-align: left; cursor: pointer;
+    display: flex; width: 100%; align-items: center; gap: 0.65em; padding: 0.5rem 0.6rem; border: 0; border-radius: 8px;
+    background: transparent; color: var(--fg); font: inherit; text-align: start; cursor: pointer;
   }
-  .palette-item.is-active { background: var(--fg); color: var(--surface); }
-  .palette-hint { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--fg-muted); }
-  .palette-item.is-active .palette-hint { color: var(--surface); }
-  .palette-empty { padding: 0.9rem 1rem; color: var(--fg-muted); font-size: var(--text-sm); }
+  .palette-item.is-active { background: var(--surface-raised); }
+  .palette-icon { display: inline-flex; color: var(--fg-muted); }
+  .palette-item.is-active .palette-icon { color: var(--fg); }
+  .palette-label { flex-shrink: 0; }
+  .palette-hint { flex: 1; min-width: 0; text-align: end; color: var(--fg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .palette-empty { padding: 0.9rem 0.6rem; color: var(--fg-muted); }
+  .palette-foot { display: flex; gap: 1.2em; padding: 0.55rem 0.9rem 0.45rem; color: var(--fg-muted); font-size: 0.85em; }
+  .palette-foot span { display: inline-flex; align-items: center; gap: 0.3em; }
+  @media (hover: none) { .palette-foot, .palette-esc { display: none; } }
 
   /* ── CV: Harvard structure, the site's type. One size throughout; prints to A4. ── */
   .cv-head { text-align: center; margin-block-end: 1.5lh; }

@@ -64,6 +64,15 @@ async function renders(family: string) {
   );
 }
 
+/* Rough licence cost for a personal site, from the foundries' own pages
+   (Dec 2026). "?" = not published or unconfirmed; ask the foundry. */
+const PRICE: Record<string, string> = {
+  suisse: "student 50 CHF?", inter: "free", system: "free", sohne: "Klim, $$$",
+  "neue-montreal": "free personal", "euclid-circular": "student 50 CHF?",
+  Dinamo: "student pack €55?", Klim: "paid, by pageviews", Displaay: "paid", Trials: "paid", "GT Trials": "paid",
+};
+const priceOf = (f: FontOption) => PRICE[f.id] ?? PRICE[f.group] ?? "";
+
 export function fontFamilyForId(id: string) {
   return FONT_OPTIONS.find((f) => f.id === id)?.family ?? FONT_OPTIONS[0].family;
 }
@@ -161,7 +170,7 @@ export function FontPicker({
                   }}
                 >
                   <span style={{ fontFamily: f.family, fontSize: 15, lineHeight: 1.2, opacity: missing.has(f.id) ? 0.35 : 1 }}>{f.label}</span>
-                  <span style={{ fontSize: 10, opacity: 0.45, flexShrink: 0 }}>{missing.has(f.id) ? "not installed" : f.group}</span>
+                  <span style={{ fontSize: 10, opacity: 0.45, flexShrink: 0 }}>{missing.has(f.id) ? "not installed" : [f.group, priceOf(f)].filter(Boolean).join(" · ")}</span>
                 </button>
               );
             })}
