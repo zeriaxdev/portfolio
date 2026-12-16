@@ -294,7 +294,8 @@
   .cv-skills > div + div { margin-block-start: 0.3lh; }
   .cv-skills dd { display: flex; flex-wrap: wrap; gap: 0.15em 0.9em; }
   .cv-skill { display: inline-flex; align-items: center; gap: 0.35em; white-space: nowrap; }
-  .cv-skill svg { width: 0.75em; height: 0.75em; fill: currentColor; }
+  .cv-skill svg { width: 0.9em; height: 0.9em; fill: currentColor; }
+  .cv-contact .mark { color: var(--fg-muted); }
   @media (max-width: 40rem) {
     .cv-row { flex-direction: column; gap: 0; }
     .cv-row > :last-child { text-align: start; }

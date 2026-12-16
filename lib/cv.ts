@@ -21,7 +21,7 @@ export const cv = {
       points: [
         "Redesigned the landing page (live since autumn 2026) and the pricing page",
         "Redesigned the app shell, settings and the AI agent inside the product",
-        "Build the one-click templates for running AI and open-source apps",
+        "Built the one-click templates for running AI and open-source apps",
         "Ongoing UI/UX testing and code review",
       ],
     },

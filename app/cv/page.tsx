@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { siBun, siDocker, siFigma, siGit, siGnubash, siGo, siLinux, siNextdotjs, siNodedotjs, siPython, siReact, siRust, siSwift, siTypescript } from "simple-icons";
+import { orgMarks } from "@/components/Background";
+import { ContactMark } from "@/components/Marks";
 import PrintButton from "@/components/PrintButton";
 import { cv, type CvEntry } from "@/lib/cv";
 import { listed } from "@/lib/work";
@@ -20,7 +22,7 @@ function Entries({ items }: { items: CvEntry[] }) {
     <ul className="cv-entries">
       {items.map((e) => (
         <li key={e.org}>
-          <div className="cv-row"><span>{e.org}</span><span className="muted">{e.place}</span></div>
+          <div className="cv-row"><span>{orgMarks[e.org.split(" ")[0]]}{e.org}</span><span className="muted">{e.place}</span></div>
           <div className="cv-row muted"><span>{e.role}</span><span className="tabular">{e.dates}</span></div>
           {e.points && <ul className="cv-points">{e.points.map((p) => <li key={p}>{p}</li>)}</ul>}
         </li>
@@ -46,7 +48,7 @@ export default function CvPage() {
         <h1>{cv.name}</h1>
         <p className="muted">{cv.headline}</p>
         <p className="cv-contact">
-          {cv.contact.map((c) => <a key={c.label} className="t-link" href={c.href}>{c.value}</a>)}
+          {cv.contact.map((c) => <a key={c.label} className="t-link" href={c.href}><ContactMark icon={c.label.toLowerCase()} label="" />{c.value}</a>)}
         </p>
         <div className="cv-actions"><PrintButton /></div>
       </header>

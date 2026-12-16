@@ -60,7 +60,19 @@
   .t-org { color: inherit; font-weight: 500; text-decoration: none; }
   .t-org:hover { opacity: 0.7; }
   /* Extra info, not a link: a close dotted underline. */
-  .t-hint { text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 0.12em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); cursor: help; }
+  .t-hint { text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 0.12em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); cursor: default; }
+  .t-hint:focus-visible { outline: none; text-decoration-color: currentColor; }
+
+  /* Small tooltip above a .tip-host, on hover or focus (tap on phones). */
+  .tip-host { position: relative; }
+  .tip {
+    position: absolute; inset-inline-start: 50%; bottom: calc(100% + 0.35em); z-index: 5;
+    padding: 0.2em 0.6em; border-radius: 999px; white-space: nowrap; pointer-events: none;
+    background: var(--fg); color: var(--surface); font-size: var(--text-sm); line-height: 1.5;
+    opacity: 0; filter: blur(2px); transform: translate(-50%, 0.25em);
+    transition: opacity 0.2s, filter 0.2s, transform 0.3s cubic-bezier(.22,1,.36,1);
+  }
+  .tip-host:is(:hover, :focus-visible, :focus) .tip { opacity: 1; filter: none; transform: translate(-50%, 0); }
 
   .only-dark { display: none !important; }
   .dark .only-light { display: none !important; }

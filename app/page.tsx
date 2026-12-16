@@ -14,7 +14,7 @@ export default function Home() {
           <a className="t-org" href="https://dollardeploy.com" target="_blank" rel="noopener noreferrer">
             <DollarDeployMark />DollarDeploy
           </a>{" "}
-          in <span className="t-hint" title="Helsinki, Finland">Helsinki</span> <span className="muted">(<Clock />)</span>.
+          in <Clock />.
         </h1>
         <p className="page-lede">
           I also study electricity and automation alongside upper secondary school, and I’ve been writing code since 2021.
