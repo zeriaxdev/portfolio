@@ -25,7 +25,7 @@ export default function Rows({ items }: { items: RowItem[] }) {
       {items.map((item, i) => {
         const body = (
           <>
-            <span className="row-name">{item.mark}{item.name}</span>
+            <span className="row-name">{item.mark}{item.name}<span className="row-base" aria-hidden /></span>
             <span className="row-note">{item.note}</span>
             <span className="row-meta">
               <span>{item.meta}</span>

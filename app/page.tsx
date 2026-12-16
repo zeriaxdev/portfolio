@@ -1,18 +1,17 @@
 import Link from "next/link";
-import Rows, { DollarDeployMark, Mark } from "@/components/Rows";
+import Rows, { DollarDeployMark } from "@/components/Rows";
 import { experience } from "@/lib/projects";
 import { contact, listed, projectHref } from "@/lib/work";
 
 const marks: Record<string, React.ReactNode> = {
   DollarDeploy: <DollarDeployMark />,
-  Vexatec: <Mark label="Vexatec">V</Mark>,
 };
 
 export default function Home() {
   return (
     <>
       <header className="page-head">
-        <p>Product designer at DollarDeploy and electrical engineering student in Helsinki.</p>
+        <p>Product designer at DollarDeploy and vocational student of electricity and automation in Helsinki.</p>
         <p className="page-lede">I design interfaces and build the tools behind them.</p>
       </header>
 

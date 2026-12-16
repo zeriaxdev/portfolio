@@ -12,8 +12,19 @@ export type FontOption = {
 export const FONT_OPTIONS: FontOption[] = [
   { id: "suisse", label: "Suisse Int'l (default)", family: `"Suisse Int'l", "Suisse Int'l Trial", "SuisseIntl", ui-sans-serif, system-ui, sans-serif`, group: "Core" },
   { id: "inter", label: "Inter Tight", family: '"Inter Arrows", var(--font-inter-tight), "Inter Tight", ui-sans-serif, system-ui, sans-serif', group: "Core" },
-  { id: "sohne", label: "Söhne (trial)", family: '"Sohne Trial", "Söhne", ui-sans-serif, system-ui, sans-serif', group: "Core" },
+  { id: "sohne", label: "Söhne (trial)", family: '"Sohne Trial", "Söhne", "Test Söhne", ui-sans-serif, system-ui, sans-serif', group: "Core" },
   { id: "system", label: "System UI", family: 'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif', group: "Core" },
+  { id: "euclid-circular", label: "Euclid Circular", family: '"Euclid Circular A", "Euclid Circular B", "Euclid Circular A Trial", "Euclid Circular B Trial", ui-sans-serif, system-ui, sans-serif', group: "Shortlist" },
+  { id: "favorit", label: "Favorit", family: '"ABC Favorit", "ABC Favorit Unlicensed Trial", ui-sans-serif, system-ui, sans-serif', group: "Shortlist" },
+  { id: "whyte", label: "Whyte", family: '"ABC Whyte", "ABC Whyte Unlicensed Trial", ui-sans-serif, system-ui, sans-serif', group: "Shortlist" },
+  { id: "diatype", label: "Diatype", family: '"ABC Diatype", "ABC Diatype Unlicensed Trial", ui-sans-serif, system-ui, sans-serif', group: "Shortlist" },
+  { id: "neue-montreal", label: "Neue Montreal", family: '"PP Neue Montreal", "PPNeueMontreal", ui-sans-serif, system-ui, sans-serif', group: "Shortlist" },
+  { id: "monument-grotesk", label: "Monument Grotesk", family: '"ABC Monument Grotesk", "ABC Monument Grotesk Unlicensed Trial", ui-sans-serif, system-ui, sans-serif', group: "Shortlist" },
+  { id: "founders-grotesk", label: "Founders Grotesk", family: '"Founders Grotesk", "Test Founders Grotesk", ui-sans-serif, system-ui, sans-serif', group: "Shortlist" },
+  { id: "untitled-sans", label: "Untitled Sans", family: '"Untitled Sans", "Test Untitled Sans", ui-sans-serif, system-ui, sans-serif', group: "Shortlist" },
+  { id: "roobert", label: "Roobert", family: '"Roobert", "Roobert TRIAL", ui-sans-serif, system-ui, sans-serif', group: "Shortlist" },
+  { id: "matter", label: "Matter", family: '"Matter", "Matter TRIAL", ui-sans-serif, system-ui, sans-serif', group: "Shortlist" },
+  { id: "season", label: "Season", family: '"Season Sans", "Season Mix", "Season Sans TRIAL", "Season Mix TRIAL", ui-sans-serif, system-ui, sans-serif', group: "Shortlist" },
   { id: "britti-sans", label: "Britti Sans", family: '"Britti Sans Trial", "Britti Sans", ui-sans-serif, system-ui, sans-serif', group: "Trials" },
   { id: "gt-america", label: "GT America", family: '"GT America Trial", ui-sans-serif, system-ui, sans-serif', group: "GT Trials" },
   { id: "gt-walsheim", label: "GT Walsheim", family: '"GT Walsheim Trial", ui-sans-serif, system-ui, sans-serif', group: "GT Trials" },
@@ -30,6 +41,24 @@ export const FONT_OPTIONS: FontOption[] = [
   { id: "gt-super", label: "GT Super", family: '"GT Super Trial", ui-serif, Georgia, serif', group: "GT Trials" },
 ];
 
+/** True when at least one quoted family in the stack actually renders (installed or @font-face). */
+async function renders(family: string) {
+  const names = [...family.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+  if (names.length === 0 || family.includes("var(")) return true;
+  await Promise.all(names.map((n) => document.fonts.load(`16px "${n}"`).catch(() => [])));
+  const c = document.createElement("canvas").getContext("2d");
+  if (!c) return true;
+  const probe = "Hamburgefonstiv 0123";
+  return names.some((n) =>
+    ["monospace", "serif"].some((fb) => {
+      c.font = `40px ${fb}`;
+      const base = c.measureText(probe).width;
+      c.font = `40px "${n}", ${fb}`;
+      return c.measureText(probe).width !== base;
+    })
+  );
+}
+
 export function fontFamilyForId(id: string) {
   return FONT_OPTIONS.find((f) => f.id === id)?.family ?? FONT_OPTIONS[0].family;
 }
@@ -45,6 +74,16 @@ export function FontPicker({
   const [q, setQ] = useState("");
   const ref = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const [missing, setMissing] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    if (!open) return;
+    let live = true;
+    Promise.all(FONT_OPTIONS.map(async (f) => [f.id, await renders(f.family)] as const)).then((r) => {
+      if (live) setMissing(new Set(r.filter(([, ok]) => !ok).map(([id]) => id)));
+    });
+    return () => { live = false; };
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -116,14 +155,14 @@ export function FontPicker({
                     background: active ? "rgba(0,0,0,0.06)" : "transparent", color: "#111",
                   }}
                 >
-                  <span style={{ fontFamily: f.family, fontSize: 15, lineHeight: 1.2 }}>{f.label}</span>
-                  <span style={{ fontSize: 10, opacity: 0.45, flexShrink: 0 }}>{f.group}</span>
+                  <span style={{ fontFamily: f.family, fontSize: 15, lineHeight: 1.2, opacity: missing.has(f.id) ? 0.35 : 1 }}>{f.label}</span>
+                  <span style={{ fontSize: 10, opacity: 0.45, flexShrink: 0 }}>{missing.has(f.id) ? "not installed" : f.group}</span>
                 </button>
               );
             })}
           </div>
           <div style={{ padding: "8px 10px", borderTop: "1px solid rgba(0,0,0,0.08)", fontSize: 10, opacity: 0.55 }}>
-            Preview renders in the actual font. Trials are local-only.
+            Greyed fonts aren’t installed: put the trial .otf in ~/Library/Fonts. Trials stay local-only.
           </div>
         </div>
       )}

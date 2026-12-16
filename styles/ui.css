@@ -43,36 +43,20 @@
     align-items: start; /* one font, one line-height: same as baseline, minus the empty-cell bug */
     color: inherit;
     text-decoration: none;
-    transition: opacity 220ms ease; /* a90: ~0.48 opacity, 220ms, both ways */
+    transition: opacity 240ms ease; /* a90: ~0.48 opacity, ≈240ms ease, both ways */
   }
   .row-name { display: block; white-space: nowrap; }
   .row-note { color: var(--fg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .row-meta { display: grid; justify-items: end; color: var(--fg-muted); font-variant-numeric: tabular-nums; }
   .row-meta > * { grid-area: 1 / 1; }
   .row-act { opacity: 0; color: var(--fg); filter: blur(2px); translate: 0 3px; }
+  .row-base { display: inline-block; width: 0; height: 0; } /* baseline probe for RowDot */
 
-  /* The dot is inline, so it rides the text's baseline instead of the line box:
-     5px, centred 0.75em before the name and 0.34em above the baseline
-     (between x-height and cap height), measured off a90 at 2x. Net width 0. */
-  a.row .row-name::before {
-    content: "";
-    display: inline-block;
-    width: 5px;
-    height: 5px;
-    margin-inline: calc(-0.75em - 2.5px) calc(0.75em - 2.5px);
-    vertical-align: calc(0.34em - 2.5px);
-    border-radius: 50%;
-    background: currentColor;
-    opacity: 0;
-    scale: 0.6;
-  }
+  /* Exit: everything eases back, quicker than it came in. */
+  .row-meta > :first-child { transition: opacity 140ms ease, filter 140ms ease, translate 140ms ease; }
+  .row-act { transition: opacity 120ms ease, filter 120ms ease, translate 120ms ease; }
 
-  /* Enter animates; leaving snaps, so moving between rows never shows two dots. */
-  a.row:is(:hover, :focus-visible) .row-name::before {
-    opacity: 1;
-    scale: 1;
-    transition: opacity 170ms ease-out, scale 170ms ease-out;
-  }
+  /* Enter, measured off a90: the date blurs up and out, then the action blurs in. */
   a.row:is(:hover, :focus-visible) .row-meta > :first-child {
     opacity: 0;
     filter: blur(2px);
@@ -90,6 +74,21 @@
     .site-main:has(a.row:hover) .row:not(:hover) { opacity: 0.45; }
   }
   .site-main:has(a.row:focus-visible) .row:not(:focus-visible) { opacity: 0.45; }
+
+  /* The one dot. RowDot moves it; it sits at the row baseline it measures. */
+  .site-main { position: relative; }
+  .row-dot {
+    position: absolute;
+    top: -2.5px;
+    left: -2.5px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--fg);
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
 
   /* Company mark: an inline tile centred on the cap height, so it sits like a glyph. */
   .mark {

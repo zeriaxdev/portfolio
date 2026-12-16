@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import PageHead from "@/components/PageHead";
-import Rows, { DollarDeployMark, Mark } from "@/components/Rows";
+import Rows, { DollarDeployMark } from "@/components/Rows";
 import { experience, groups } from "@/lib/projects";
 import { listed, projectHref } from "@/lib/work";
 
@@ -11,7 +11,6 @@ export const metadata: Metadata = {
 
 const marks: Record<string, React.ReactNode> = {
   DollarDeploy: <DollarDeployMark />,
-  Vexatec: <Mark label="Vexatec">V</Mark>,
 };
 
 export default function Portfolio() {

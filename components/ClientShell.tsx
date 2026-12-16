@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import CornerNav from "@/components/CornerNav";
 import CommandPalette from "@/components/CommandPalette";
 import Footer from "@/components/Footer";
+import RowDot from "@/components/RowDot";
 
 // Dev-only design tool: loaded on demand, so dialkit never ships to production.
 const DesignTweaker =
@@ -22,6 +23,7 @@ export default function ClientShell({ children }: { children: React.ReactNode })
         <CommandPalette />
         <main key={pathname} className="site-main">
           {children}
+          <RowDot />
         </main>
         <Footer />
         <DesignTweaker />

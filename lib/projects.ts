@@ -319,7 +319,6 @@ export function getProject(slug: string) {
 /** Work experience, newest first. Kept apart from projects. */
 export const experience: { company: string; role: string; years: string; href?: string }[] = [
   { company: "DollarDeploy", role: "Junior product designer", years: "2025–now", href: "/portfolio/dollardeploy" },
-  { company: "Vexatec", role: "Electrical and automation trainee", years: "2026" },
 ];
 
 export const groups: { id: Group; label: string }[] = [
