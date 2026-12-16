@@ -19,10 +19,11 @@ export const cv = {
       dates: "Mar 2025 – now",
       place: "Part-time, hybrid",
       points: [
-        "Redesigned the landing page (live since autumn 2026) and the pricing page",
-        "Redesigned the app shell, settings and the AI agent inside the product",
-        "Built the one-click templates for running AI and open-source apps",
-        "Ongoing UI/UX testing and code review",
+        "Designed and built the landing, pricing, agents and integrations pages, and the blog covers",
+        "Redesigned the app shell, dashboard, settings, app and server pages, and the AI agent chat",
+        "Built the settings component kit and Ladle stories the rest of the app reuses",
+        "Added one-click templates (Gitea, ntfy, Stirling PDF, vLLM and more) and the Vultr provider",
+        "1,000+ commits to the product since June 2025, plus UI/UX testing and code review",
       ],
     },
     {

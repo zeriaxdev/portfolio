@@ -153,13 +153,43 @@ export const projects: Project[] = [
     href: "https://dollardeploy.com",
     tags: ["Next.js", "TypeScript", "Design"],
     overview:
-      "Where I work, part-time since March 2025. DollarDeploy takes an app from a Git repo to a server you own — it provisions the box, configures HTTPS and redeploys on every push. I redesigned the landing and pricing pages, and inside the product the app shell, settings and the AI agent. I also build the one-click templates for running AI and open-source apps on it.",
+      "Where I work, part-time since March 2025. DollarDeploy takes an app from a Git repo to a server you own: it provisions the server, sets up HTTPS and redeploys on every push. I design in the codebase, so the designs ship as I draw them: over a thousand commits to the product since June 2025, across the marketing site, nearly every screen of the app, and the AI agent.",
     highlights: [
-      "Landing redesign, live since autumn 2026: dithering and a pixel serif instead of a generic AI-product look",
-      "Pricing cards whose dither lights up in each plan’s colour as you reach for its button",
-      "Redesigns of the app shell, settings and the AI agent inside the product",
-      "Templates for running AI and open-source apps in one click",
-      "Continuous UI/UX testing and code review",
+      "Rebuilt the landing twice, the second time around what the product does instead of its price",
+      "A settings kit (rows, sections, tables, search) that the rest of the app now borrows",
+      "The AI agent’s chat, where approvals show the actual diff before anything changes",
+    ],
+    sections: [
+      {
+        title: "In the product",
+        rows: [
+          { name: "Settings", note: "Kit, search, members, API keys, themes", meta: "143 commits" },
+          { name: "AI agent", note: "Approvals with diffs, repo chips, search", meta: "106 commits" },
+          { name: "App pages", note: "Overview, builds, health, file browser", meta: "101 commits" },
+          { name: "Servers", note: "Setup wizard, Health, Services, Inspection", meta: "58 commits" },
+          { name: "Dashboard", note: "First-run setup card, overview, empty states", meta: "15 commits" },
+          { name: "App shell", note: "Floating core, resizable rail, dark surfaces" },
+        ],
+      },
+      {
+        title: "Marketing",
+        rows: [
+          { name: "Landing", note: "Ops AI demo, agents, dithered line art", meta: "108 commits" },
+          { name: "Pricing", note: "Bill slider, rolling prices, plan cards", meta: "21 commits" },
+          { name: "Agents page", note: "MCP, CLI and API as a tutorial" },
+          { name: "Blog and social", note: "Dithered covers and share cards" },
+          { name: "Integrations", note: "Redesigned in the landing style" },
+        ],
+      },
+      {
+        title: "Platform",
+        rows: [
+          { name: "Templates", note: "Gitea, ntfy, Stirling PDF, vLLM, cobalt", meta: "98 commits" },
+          { name: "Providers", note: "Vultr integration and Bun support for apps" },
+          { name: "Design system", note: "Ladle stories, greys, dialogs, toasts" },
+          { name: "Fixes", note: "Task permissions, deletion protection" },
+        ],
+      },
     ],
   },
   {
