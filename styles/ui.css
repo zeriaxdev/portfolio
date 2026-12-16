@@ -291,14 +291,32 @@
   .palette-input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--fg); font: inherit; font-size: 16px; /* no iOS zoom */ }
   .palette-input:focus { outline: none; }
   .palette-esc, .palette-foot kbd { font: inherit; font-size: 0.8em; padding: 0.05em 0.4em; border-radius: 5px; border: var(--hair) solid var(--rule); background: var(--surface-raised); color: var(--fg-muted); }
-  .palette-list { max-height: min(24rem, 55vh); overflow-y: auto; margin: 0; padding: 0.3rem; list-style: none; background: var(--surface); border: var(--hair) solid var(--rule); border-top: var(--hair) solid var(--rule); border-radius: 0 0 12.8px 12.8px; scroll-padding-block: 2rem; }
+  .palette-list {
+    max-height: min(24rem, 55vh); overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 0.3rem;
+    list-style: none; border: var(--hair) solid var(--rule); border-radius: 0 0 12.8px 12.8px; scroll-padding-block: 2rem;
+    /* Thin scrollbar that sits inside the card. */
+    scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--fg) 18%, transparent) transparent;
+    /* Scroll shadows: covers that scroll with the content hide soft shades
+       fixed to the edges, so a shade shows only where there's more to see. */
+    --shade: rgb(0 0 0 / 0.1);
+    background:
+      linear-gradient(var(--surface) 30%, transparent) top / 100% 2.5rem no-repeat local,
+      linear-gradient(transparent, var(--surface) 70%) bottom / 100% 2.5rem no-repeat local,
+      radial-gradient(farthest-side at 50% 0, var(--shade), transparent) top / 100% 0.75rem no-repeat scroll,
+      radial-gradient(farthest-side at 50% 100%, var(--shade), transparent) bottom / 100% 0.75rem no-repeat scroll,
+      var(--surface);
+  }
   .palette-group { padding: 0.6rem 0.6rem 0.25rem; color: var(--fg-muted); font-size: 0.85em; }
   .palette-item {
     display: flex; width: 100%; align-items: center; gap: 0.65em; padding: 0.5rem 0.6rem; border: 0; border-radius: 8px;
     background: transparent; color: var(--fg); font: inherit; text-align: start; cursor: pointer;
   }
   .palette-item.is-active { background: var(--surface-raised); }
-  .palette-icon { display: inline-flex; color: var(--fg-muted); }
+  .dark .palette-list { --shade: rgb(0 0 0 / 0.75); }
+  .palette-icon { display: inline-flex; align-items: center; justify-content: center; width: 1em; height: 1em; color: var(--fg-muted); }
+  .palette-icon .mark { height: 0.9em; margin: 0; vertical-align: 0; }
+  .palette-logo { display: inline-flex; width: 1.05em; height: 1.05em; }
+  .palette-logo img { width: 100%; height: 100%; border-radius: 22%; }
   .palette-item.is-active .palette-icon { color: var(--fg); }
   .palette-label { flex-shrink: 0; }
   .palette-hint { flex: 1; min-width: 0; text-align: end; color: var(--fg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

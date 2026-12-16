@@ -2,15 +2,29 @@
 
 import { Dialog } from "@base-ui-components/react/dialog";
 import {
-  IconArrowUpRight, IconBrandGithub, IconCheck, IconCopy, IconFileText, IconFolder, IconHome, IconMoon, IconPencil, IconSearch, IconSun,
+  IconApp, IconBolt, IconBox, IconCheck, IconCopy, IconExtensions, IconFileText, IconFolder, IconHome, IconMoon, IconPencil,
+  IconSearch, IconServer, IconSun, IconTerminal, IconWrench,
 } from "@pierre/icons";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
+import { isValidElement, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from "react";
 import { useTheme } from "next-themes";
+import { ContactMark } from "@/components/Marks";
 import { contact, listed, projectHref } from "@/lib/work";
 
 type Icon = ComponentType<{ size?: string | number }>;
-type Action = { group: string; label: string; hint?: string; icon: Icon; keep?: boolean; run: () => void };
+type Action = { group: string; label: string; hint?: string; icon: Icon | ReactNode; keep?: boolean; run: () => void };
+
+/** A glyph per kind of project, so the Work group scans. */
+const KIND_ICON: Record<string, Icon> = {
+  API: IconServer, Bot: IconBolt, CLI: IconTerminal, Dotfiles: IconWrench, Extension: IconExtensions,
+  Mod: IconBox, Tooling: IconWrench, macOS: IconApp, Work: IconFolder,
+};
+
+function renderIcon(icon: Action["icon"]) {
+  if (isValidElement(icon)) return icon;
+  const I = icon as Icon;
+  return <I size="1em" />;
+}
 
 /** ⌘K. Pages, a few actions, every project, and the contact links. */
 export default function CommandPalette() {
@@ -42,9 +56,14 @@ export default function CommandPalette() {
           setTimeout(() => setOpen(false), 700);
         },
       },
-      ...listed.map((p) => ({ group: "Work", label: p.name, hint: p.note, icon: IconFolder, run: go(projectHref(p) ?? "/portfolio") })),
+      ...listed.map((p) => ({
+        group: "Work", label: p.name, hint: p.note, run: go(projectHref(p) ?? "/portfolio"),
+        icon: p.logo
+          ? <span className="palette-logo">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={p.logo.light} alt="" className="only-light" />{/* eslint-disable-next-line @next/next/no-img-element */}<img src={p.logo.dark} alt="" className="only-dark" /></span>
+          : KIND_ICON[p.kind] ?? IconFolder,
+      })),
       ...contact.filter((c) => c.icon !== "email").map((c) => ({
-        group: "Elsewhere", label: c.label, hint: c.handle, icon: c.icon === "github" ? IconBrandGithub : IconArrowUpRight, run: go(c.href),
+        group: "Elsewhere", label: c.label, hint: c.handle, icon: <ContactMark icon={c.icon} label="" />, run: go(c.href),
       })),
     ];
   }, [router, resolvedTheme, setTheme]);
@@ -138,7 +157,7 @@ export default function CommandPalette() {
                   onMouseMove={() => setActive(i)}
                   onClick={() => commit(i)}
                 >
-                  <span className="palette-icon">{a.label === "Copy email" && copied ? <IconCheck size="1em" /> : <a.icon size="1em" />}</span>
+                  <span className="palette-icon">{a.label === "Copy email" && copied ? <IconCheck size="1em" /> : renderIcon(a.icon)}</span>
                   <span className="palette-label">{a.label === "Copy email" && copied ? "Copied" : a.label}</span>
                   {a.hint && <span className="palette-hint">{a.hint}</span>}
                 </button>
