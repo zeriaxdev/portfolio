@@ -150,15 +150,15 @@
   /* ── Code panel, from the Paper design: an outer card, a header, a framed body.
      Dark values are the design's; light mirrors them. ── */
   .code, .box {
-    --c-outer: #f4f4f4; --c-inner: #ffffff; --c-border: rgb(0 0 0 / 0.08);
+    --c-outer: #f7f7f7; --c-inner: #ffffff; --c-border: rgb(0 0 0 / 0.08);
     --c-head: #171717; --c-text: #6b6b6b; --c-strong: #171717; --c-num: #a4a4a4; --c-pill: rgb(0 0 0 / 0.04);
-    --c-key: #c4432c; --c-str: #3a5bd6; --c-add: #12974a; --c-del: #c4432c;
+    --c-key: #c2553f; --c-str: #4a62cf; --c-add: #12974a; --c-del: #c2553f;
     --c-add-bar: #22c373; --c-del-bar: #ee3533;
     margin: 0;
     padding: 4px;
     border-radius: 16px;
     background: var(--c-outer);
-    box-shadow: 0 1px 2px #0000000a, 0 8px 24px -12px #0000002e;
+    border: 1px solid var(--c-border);
     letter-spacing: 0;
   }
   .dark :is(.code, .box) {
@@ -167,21 +167,21 @@
     --c-key: #fd978c; --c-str: #9bb4fe; --c-add: #19db69; --c-del: #fd978c;
   }
   .code-head {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 40px; padding: 6px 12px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 32px; padding: 4px 6px 9px 10px;
     font-family: ui-monospace, "SF Mono", var(--font-geist-mono), monospace; font-size: 12px; line-height: 16px; color: var(--c-head);
   }
-  .code-icon { flex-shrink: 0; width: 14px; height: 14px; fill: currentColor; opacity: 0.85; }
+  .code-icon { flex-shrink: 0; color: var(--c-num); }
   .code-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: pre; }
   .code-stats { display: flex; gap: 8px; margin-inline-start: auto; }
   .code-stats .add { color: var(--c-add); }
   .code-stats .del { color: var(--c-del); }
   .code-copy {
-    margin-inline-start: auto; padding: 2px 8px; border: 0; border-radius: 6px; background: transparent;
-    color: var(--c-num); font: inherit; cursor: pointer; transition: color 0.2s, background-color 0.2s;
+    display: grid; place-items: center; width: 26px; height: 26px; margin-inline-start: auto; padding: 0; border: 0; border-radius: 7px;
+    background: transparent; color: var(--c-num); cursor: pointer; transition: color 0.2s, background-color 0.2s;
   }
   .code-stats + .code-copy { margin-inline-start: 4px; }
   .code-copy:hover { color: var(--c-head); background: var(--c-pill); }
-  .code-frame { overflow: hidden; border-radius: 12.8px; background: var(--c-inner); box-shadow: inset 0 0 0 1px var(--c-border); }
+  .code-frame { overflow: hidden; border-radius: 12.8px; background: var(--c-inner); }
   .code-pill { margin: 8px 8px 0; padding: 4px 10px; border-radius: 8.4px; background: var(--c-pill); color: var(--c-num); font-size: 11px; line-height: 21px; }
   .code-body {
     margin: 0; padding: 8px 0; overflow-x: auto; scrollbar-width: none;

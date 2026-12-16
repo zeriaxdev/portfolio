@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import { IconCheck, IconCopy } from "@pierre/icons";
 import CodeFrame from "@/components/CodeFrame";
 import { Console } from "@/components/work/parts";
 import { consoles } from "@/lib/work";
@@ -37,7 +38,7 @@ export function Pre({ children, ...props }: PreProps) {
       add={diff ? Number(props["data-add"]) : undefined}
       del={diff ? Number(props["data-del"]) : undefined}
       unchanged={props["data-unchanged"] ? Number(props["data-unchanged"]) : undefined}
-      actions={<button type="button" className="code-copy" onClick={() => copy(text())}>{copied ? "Copied" : "Copy"}</button>}
+      actions={<button type="button" className="code-copy" onClick={() => copy(text())} aria-label={copied ? "Copied" : "Copy code"}>{copied ? <IconCheck size={14} /> : <IconCopy size={14} />}</button>}
     >
       <pre ref={ref} className="code-body" {...(diff ? { "data-diff": "" } : {})}>{children}</pre>
     </CodeFrame>
