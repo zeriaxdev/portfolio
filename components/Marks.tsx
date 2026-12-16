@@ -10,20 +10,19 @@ export function Mark({ children, label, h = 0.75, va }: { children: ReactNode; l
   return <span className="mark" role="img" aria-label={label} style={style}>{children}</span>;
 }
 
-/* DollarDeploy. Its ink centroid sits 12% above and right of the box centre
-   (the heavy top-right arm), so a box-centred logo looks high. The viewBox is
-   re-centred vertically half-way to the centroid, the usual optical compromise;
-   horizontally it stays flush left so it lines up with the names below it.
-   Numbers: box centre y 70.0, ink centroid y 56.7 → centre on 63.3. */
-const DD_VIEWBOX = { box: "-0.714 15.48 112.297 109.054", optical: "-0.714 2.15 112.297 122.38", centroid: "-0.714 -11.19 112.297 135.72" };
-const DD_INK = 0.7; // ink height in em: a touch under cap height, the mark is denser than letters
+/* DollarDeploy, set like a capital letter. The mark is an arrow pointing down,
+   so it behaves like a "V": tight viewBox, ink exactly cap height, the tip
+   sitting on the baseline with a hair of overshoot, as pointed letters do.
+   (Centring it in the line instead left it floating 2.4px above the baseline
+   and 3px short of the caps; measured on Suisse at 20px.) */
+const DD_VIEWBOX = "-0.714 15.48 112.297 109.054";
+const DD_CAP = 0.725; // Suisse Int'l cap height / em; Inter is 0.727
+const DD_OVERSHOOT = -0.012; // em below the baseline for the tip
 
-export function DollarDeployMark({ centring = "optical" }: { centring?: keyof typeof DD_VIEWBOX }) {
-  const vb = DD_VIEWBOX[centring];
-  const h = (DD_INK * Number(vb.split(" ")[3])) / 109.054;
+export function DollarDeployMark() {
   return (
-    <Mark label="DollarDeploy" h={h}>
-      <svg viewBox={vb} aria-hidden>
+    <Mark label="DollarDeploy" h={DD_CAP} va={DD_OVERSHOOT}>
+      <svg viewBox={DD_VIEWBOX} aria-hidden>
         <path d="M21.646 15.4802H111.583V102.82L89.2233 81.1056V37.1945H44.0062L21.646 15.4802Z" fill="currentColor" />
         <path d="M44.0064 37.1943L89.2235 81.1055V124.534L-0.713867 37.1943H44.0064Z" fill="currentColor" />
       </svg>
@@ -93,12 +92,15 @@ export function Startup100Mark() {
   );
 }
 
-/* Omnia: their box logo, an open square over a band with the wordmark. */
+/* Omnia: their box logo (open square over a wordmark band) where there's room,
+   their O at text size, where the wordmark would be a grey smudge. */
+const OMNIA_O = "M27.2489 59.0954C27.2489 76.7347 42.2957 91.9179 59.8877 91.9179C78.0037 91.9179 92.6762 76.958 92.6762 58.6488C92.6762 40.042 78.0786 25.1565 59.6631 25.1565C41.4722 25.1565 27.2489 40.1164 27.2489 59.0954ZM120 58.5744C120 90.7271 92.9008 117 59.5883 117C26.7998 117 0 90.3549 0 57.6068C0 26.645 27.6232 0 59.9626 0C92.9008 0 120 26.4962 120 58.5744Z";
 const OMNIA_WORD = "M16.6579 20.1969C16.6579 22.2831 18.4281 24.0789 20.4976 24.0789C22.629 24.0789 24.355 22.3096 24.355 20.144C24.355 17.9433 22.6377 16.1827 20.4712 16.1827C18.3312 16.1827 16.6579 17.9521 16.6579 20.1969ZM27.5696 20.1352C27.5696 23.938 24.3814 27.0456 20.4625 27.0456C16.6051 27.0456 13.4522 23.894 13.4522 20.0208C13.4522 16.3587 16.7019 13.2073 20.5065 13.2073C24.3814 13.2073 27.5696 16.3412 27.5696 20.1352Z M34.7558 13.5593H37.6708L41.4137 20.0207L45.139 13.5593H48.0541V26.6934H44.8396V20.0823L42.5146 24.1493H40.2865L37.9703 20.0823V26.6934H34.7558V13.5593Z M56.3866 13.5593H59.0462L64.7178 20.945V13.5593H67.9235V26.6934H65.2639L59.5922 19.3077V26.6934H56.3866V13.5593Z M79.4681 13.5593H76.2537V26.6934H79.4681V13.5593Z M92.7142 17.0101L91.3579 21.0066H94.0792L92.7142 17.0101ZM90.3275 23.9732L89.4028 26.6934H86.0122L90.9176 13.5593H94.5019L99.4077 26.6934H95.9991L95.0744 23.9732H90.3275Z";
 export function OmniaMark() {
   return (
     <Mark label="Omnia">
-      <svg viewBox="0 0 114 126" fill="none" aria-hidden>
+      <svg className="mark-small" viewBox="0 0 120 117" fill="currentColor" aria-hidden><path d={OMNIA_O} /></svg>
+      <svg className="mark-large" viewBox="0 0 114 126" fill="none" aria-hidden>
         <rect x="1.5" y="1.5" width="111" height="123" stroke="currentColor" strokeWidth="3" />
         <path d="M1.5 85H112.5" stroke="currentColor" strokeWidth="3" />
         <path d={OMNIA_WORD} transform="translate(0 85)" fill="currentColor" />

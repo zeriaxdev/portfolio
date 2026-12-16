@@ -78,11 +78,9 @@ export default function Dev() {
       </section>
 
       <section className="section">
-        <h2 className="section-label">Logo centring, at 3×: box, optical (used), ink centroid</h2>
+        <h2 className="section-label">Logo set as a capital, at 3×: cap line and baseline</h2>
         <div className="dev-marks">
-          {(["box", "optical", "centroid"] as const).map((c) => (
-            <p key={c}><span className="dev-capline" /><DollarDeployMark centring={c} />Dx</p>
-          ))}
+          <p><span className="dev-capline" /><DollarDeployMark />DVx</p>
         </div>
       </section>
 
