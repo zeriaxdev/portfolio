@@ -11,7 +11,7 @@ export type FontOption = {
 
 export const FONT_OPTIONS: FontOption[] = [
   { id: "suisse", label: "Suisse Int'l (default)", family: `"Suisse Int'l", "Suisse Int'l Trial", "SuisseIntl", ui-sans-serif, system-ui, sans-serif`, group: "Core" },
-  { id: "inter", label: "Inter Tight", family: '"Inter Arrows", var(--font-inter-tight), "Inter Tight", ui-sans-serif, system-ui, sans-serif', group: "Core" },
+  { id: "inter", label: "Inter (production fallback)", family: '"Inter Arrows", var(--font-inter), ui-sans-serif, system-ui, sans-serif', group: "Core" },
   { id: "sohne", label: "Söhne (trial)", family: '"Sohne Trial", "Söhne", "Test Söhne", ui-sans-serif, system-ui, sans-serif', group: "Core" },
   { id: "system", label: "System UI", family: 'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif', group: "Core" },
   { id: "euclid-circular", label: "Euclid Circular", family: '"Euclid Circular A", "Euclid Circular B", "Euclid Circular A Trial", "Euclid Circular B Trial", ui-sans-serif, system-ui, sans-serif', group: "Shortlist" },

@@ -73,3 +73,16 @@ export function ContactMark({ icon, label }: { icon: string; label: string }) {
   const brands: Record<string, { path: string }> = { bluesky: siBluesky, linkedin };
   return brands[icon] ? <BrandMark icon={brands[icon]} label={label} /> : <GlyphMark char="@" label={label} />;
 }
+
+/** A logo file drawn in the text colour (CSS mask), for marks we only have as SVG files. */
+export function FileMark({ src, label, ratio = 1 }: { src: string; label: string; ratio?: number }) {
+  return (
+    <Mark label={label}>
+      <span className="mark-mask" style={{ maskImage: `url(${src})`, WebkitMaskImage: `url(${src})`, aspectRatio: String(ratio) } as CSSProperties} />
+    </Mark>
+  );
+}
+
+export function Startup100Mark() {
+  return <FileMark src="/marks/startup100.svg" label="Startup100" ratio={74 / 81} />;
+}

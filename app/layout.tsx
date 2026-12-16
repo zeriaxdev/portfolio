@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Inter_Tight, Newsreader } from "next/font/google";
+import { Geist_Mono, Inter, Newsreader } from "next/font/google";
 import ClientShell from "@/components/ClientShell";
 import "./globals.css";
 
-const interTight = Inter_Tight({
-  variable: "--font-inter-tight",
+// Fallback for Suisse: same x-height and cap height; Inter Tight ran ~7% narrower.
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
@@ -48,7 +49,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${interTight.variable} ${geistMono.variable} ${newsreader.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${geistMono.variable} ${newsreader.variable}`} suppressHydrationWarning>
       <head>
         {/* Profile verification for accounts no longer listed on the page. */}
         <link rel="me" href="https://mementomori.social/@zeriax" />

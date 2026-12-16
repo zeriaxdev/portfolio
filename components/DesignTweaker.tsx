@@ -67,9 +67,13 @@ export default function DesignTweaker() {
     applyFont(font, values.scope as FontScope);
     try { localStorage.setItem("zeriax-font", font); } catch {}
     const root = document.documentElement;
-    root.style.setProperty("--text-base", `${values.bodySize}rem`);
-    root.style.setProperty("--leading", `${values.leading}`);
-    root.style.setProperty("--tracking", `${values.tracking}em`);
+    // Only override a token once its dial moves, so the responsive defaults
+    // (17px on phones, 20px on desktop) stay in charge otherwise.
+    const set = (name: string, value: number, def: number, unit: string) =>
+      value === def ? root.style.removeProperty(name) : root.style.setProperty(name, `${value}${unit}`);
+    set("--text-base", values.bodySize, 1.25, "rem");
+    set("--leading", values.leading, 1.3, "");
+    set("--tracking", values.tracking, 0, "em");
   }, [font, values.scope, values.bodySize, values.leading, values.tracking]);
 
   return (

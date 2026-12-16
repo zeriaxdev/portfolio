@@ -11,7 +11,7 @@
 
 /* Expose tokens to Tailwind so `text-fg-muted`, `bg-surface` etc. work. */
 @theme inline {
-  --font-sans: var(--font-sans-override, "Suisse Int'l", "Suisse Int'l Trial", "Inter Arrows", var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif);
+  --font-sans: var(--font-sans-override, "Suisse Int'l", "Suisse Int'l Trial", "Inter Arrows", var(--font-inter), ui-sans-serif, system-ui, sans-serif);
   --font-mono: var(--font-mono-override, "Suisse Int'l Mono", "Suisse Int'l Mono Trial", var(--font-geist-mono), ui-monospace, monospace);
 
   --color-surface: var(--surface);

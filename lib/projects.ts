@@ -319,7 +319,12 @@ export function getProject(slug: string) {
 /** Work experience, newest first. Kept apart from projects. */
 export const experience: { company: string; role: string; years: string; href?: string; home?: boolean }[] = [
   { company: "DollarDeploy", role: "Product design & customer solutions", years: "2025–now", href: "/portfolio/dollardeploy", home: true },
-  { company: "Startup100", role: "Database and office management", years: "2022" },
+  { company: "Startup100", role: "Database and office management", years: "2022", href: "https://startup100.net" },
+];
+
+/** Education, shown on the Work page. */
+export const education: { school: string; course: string; years: string; href: string }[] = [
+  { school: "Omnia", course: "Electricity & automation, with upper secondary", years: "2024–2027", href: "https://www.omnia.fi" },
 ];
 
 export const groups: { id: Group; label: string }[] = [
