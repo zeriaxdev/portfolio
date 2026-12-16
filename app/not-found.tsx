@@ -5,10 +5,8 @@ import ScrambledText from "@/components/other/ScrambledText";
 
 export default function NotFound() {
   return (
-    <section className="span-all">
+    <section>
       <PageHead
-        label="404 / Not found"
-        seed="not-found"
         title={
           <ScrambledText radius={30} duration={3} speed={0.5} scrambleChars=".:">
             page not found
@@ -21,9 +19,7 @@ export default function NotFound() {
           </ScrambledText>
         }
       >
-        <div className="actions">
-          <Link href="/" className="quiet-btn">Back home</Link>
-        </div>
+        <p className="section-more"><Link href="/" className="t-link">Back home</Link></p>
       </PageHead>
     </section>
   );

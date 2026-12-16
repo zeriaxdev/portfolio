@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import BarThumb from "@/components/BarThumb";
 import type { Console as C } from "@/lib/work";
 
 /** A terminal window of real output, titled with its project. */
@@ -39,20 +38,9 @@ export function A({ href, children, className }: { href: string; children: React
 /** design.how's caption row: a name on the left, a few muted words on the right. */
 export function Row({ name, href, note, as: H = "h3" }: { name: string; href: string; note: string; as?: "h2" | "h3" }) {
   return (
-    <div className="work-row">
-      <H className="work-row-name"><A href={href} className="t-link">{name}</A></H>
-      <p className="work-row-note">{note}</p>
+    <div className="caption">
+      <H><A href={href} className="t-link">{name}</A></H>
+      <p className="muted">{note}</p>
     </div>
-  );
-}
-
-/** One line of the work list: bar thumbnail, name, stack in mono. */
-export function SpecRow({ slug, name, href, stack }: { slug: string; name: string; href: string; stack: string[] }) {
-  return (
-    <li className="spec-row">
-      <BarThumb slug={slug} />
-      <h3 className="spec-name"><A href={href} className="t-link">{name}</A></h3>
-      <p className="t-label spec-stack">{stack.join(" · ")}</p>
-    </li>
   );
 }

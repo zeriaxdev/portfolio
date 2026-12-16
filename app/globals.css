@@ -1,22 +1,11 @@
-/* ═══════════════════════════════════════════════════════════════════════════
-   Entry point only. Nothing is defined here — open the file you need:
-
-     styles/tokens.css       colours, type scale, spacing   ← start here
-     styles/typography.css   .t-display / .t-body / ...
-     styles/components.css   .btn / .list-row / .section / ...
-     styles/base.css         element defaults
-     styles/prose.css        MDX + syntax highlighting
-     styles/site.css         page compositions
-   ═══════════════════════════════════════════════════════════════════════ */
+/* Entry point. tokens → base → ui; prose styles MDX articles. */
 
 @import "tailwindcss";
 
 @import "../styles/tokens.css";
 @import "../styles/base.css";
-@import "../styles/typography.css";
-@import "../styles/components.css";
+@import "../styles/ui.css";
 @import "../styles/prose.css";
-@import "../styles/site.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 

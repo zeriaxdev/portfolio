@@ -55,11 +55,12 @@ export default function DesignTweaker() {
         options: ["site", "headings", "body"] as FontScope[],
         default: "site" as FontScope,
       },
-      bodySize: [1.0625, 0.95, 1.5, 0.01],
-      headingTracking: [-0.015, -0.06, 0.02, 0.001],
-      leadSize: [1.25, 1, 2.2, 0.01],
+      // Defaults mirror styles/tokens.css (20px / 1.3 / -0.008em).
+      bodySize: [1.25, 0.95, 1.6, 0.01],
+      leading: [1.3, 1.1, 1.7, 0.01],
+      tracking: [-0.008, -0.04, 0.02, 0.001],
     },
-    { id: "zeriax-design-v4", persist: true, defaultCollapsed: true }
+    { id: "zeriax-design-v5", persist: true, defaultCollapsed: true }
   );
 
   useEffect(() => {
@@ -67,9 +68,9 @@ export default function DesignTweaker() {
     try { localStorage.setItem("zeriax-font", font); } catch {}
     const root = document.documentElement;
     root.style.setProperty("--text-base", `${values.bodySize}rem`);
-    root.style.setProperty("--heading-tracking", `${values.headingTracking}em`);
-    root.style.setProperty("--text-lg", `${values.leadSize}rem`);
-  }, [font, values.scope, values.bodySize, values.headingTracking, values.leadSize]);
+    root.style.setProperty("--leading", `${values.leading}`);
+    root.style.setProperty("--tracking", `${values.tracking}em`);
+  }, [font, values.scope, values.bodySize, values.leading, values.tracking]);
 
   return (
     <>

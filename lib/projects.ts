@@ -1,19 +1,19 @@
+export type Group = "design" | "tools" | "archive";
+
 export interface Project {
   slug: string;
   name: string;
+  /** One line for list rows. Keep it under ~45 characters. */
+  note: string;
+  /** Right-hand meta in rows: what kind of thing it is. */
+  kind: string;
+  group: Group;
   description: string;
-  /** Outbound link: repo, crate or site. */
-  href: string;
+  /** Outbound link: repo, crate or site. Omitted for private repos. */
+  href?: string;
   tags: string[];
-  archived?: boolean;
   featured?: boolean;
-  /**
-   * Screenshot in /public/work. Rows render without one until a real file is
-   * dropped in — no placeholder art.
-   */
-  image?: string;
-  /** Required whenever `image` is set. */
-  imageAlt?: string;
+  image?: { src: string; w: number; h: number; alt: string };
   /** Drafted from the repo README. A project without one has no detail page. */
   overview?: string;
   highlights?: string[];
@@ -21,18 +21,118 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "wiki-refresh",
+    name: "Wiki Refresh",
+    note: "A calmer Wikipedia, as a browser extension",
+    kind: "Extension",
+    group: "design",
+    featured: true,
+    description: "A browser extension that restyles Wikipedia for reading.",
+    tags: ["TypeScript", "Chrome", "Firefox"],
+    image: {
+      src: "/work/wiki-refresh-article.webp",
+      w: 2880,
+      h: 1612,
+      alt: "A Wikipedia article with Wiki Refresh: Contents on the left, the article in the middle, Tools on the right.",
+    },
+    overview:
+      "Wikipedia is one of the most read sites in the world and still lays an article out like a 2010 wiki. Wiki Refresh restyles it for reading: a centred column at a comfortable measure, quiet type, and the notices, infoboxes, tables and navboxes turned into soft cards with matching corners. It works on Chrome and Firefox, and one switch turns it off.",
+    highlights: [
+      "Four themes: Default, Paper, Dark and Night. The dark ones switch on Wikipedia’s own night mode, so tables and templates follow",
+      "Sans, serif or mono, seven text sizes, five line spacings and three column widths",
+      "A Contents sidebar that keeps up: a dot slides to where you are, with a preview on hover",
+      "A topic map of the articles around the one you’re reading, and six related ones as cards at the end",
+      "Citations, short links, QR, PDF and Wikidata in one Tools column on wide screens",
+    ],
+  },
+  {
+    slug: "wilma-refresh",
+    name: "Wilma Refresh",
+    note: "Finland’s school portal, readable and dark",
+    kind: "Extension",
+    group: "design",
+    featured: true,
+    description: "A readable Wilma with a real dark mode. Browser extension.",
+    tags: ["TypeScript", "Design system"],
+    overview:
+      "Wilma is the portal every Finnish student and parent uses for schedules, grades and messages, and it has never had a dark mode. Wilma Refresh is a browser extension with a token-based design system that restyles the pages Wilma already has. Structure, navigation and labels stay exactly where people expect them.",
+    highlights: [
+      "One set of design tokens drives every page, in light and a real dark mode",
+      "A contrast test runs on every token pair, so no combination ships unreadable",
+      "A local proxy of Wilma with the styles live-reloading, for designing against real pages",
+      "Chrome and Firefox builds, released by CI from semver tags",
+    ],
+  },
+  {
+    slug: "metalport",
+    name: "metalport",
+    note: "Windows Unity games on Apple Silicon",
+    kind: "Tooling",
+    group: "tools",
+    featured: true,
+    description: "Run Windows-only Unity games natively on Apple Silicon with Metal.",
+    href: "https://github.com/zeriaxdev/metalport",
+    tags: ["Python", "Metal", "Unity"],
+    overview:
+      "metalport takes the Windows copy of a Unity game you own, wraps its data in Unity’s own Mac player, and translates its shaders from Direct3D 11 to Metal, once, on your Mac. No Rosetta, no Wine, no CrossOver: the game runs natively, with the Steam overlay, invites and mods. The repository holds tooling only, never game files.",
+    highlights: [
+      "DX11-to-Metal shader translation at build time",
+      "R.E.P.O. playable, with Steam online hosting and mods",
+      "Lethal Company, ULTRAKILL and Outer Wilds running, with their gaps tracked per game",
+      "Built-in and URP pipelines supported; HDRP experimental",
+    ],
+  },
+  {
+    slug: "tcv-mods",
+    name: "tcv-mods",
+    note: "Multiplayer mods for The Choicer Voicer",
+    kind: "Mod",
+    group: "tools",
+    featured: true,
+    description: "Online multiplayer, an in-game pack browser and video saving for The Choicer Voicer.",
+    href: "https://github.com/zeriaxdev/tcv-mods",
+    tags: ["GDScript", "Python", "Godot"],
+    image: {
+      src: "/work/tcv-mods-packs.jpg",
+      w: 2000,
+      h: 1126,
+      alt: "The Community Packs browser inside The Choicer Voicer, listing downloadable dub packs.",
+    },
+    overview:
+      "Mods for The Choicer Voicer, a small party game I love. Everything fits into the game’s own menus, buttons and fonts, so it feels like part of the game rather than bolted on. The installer builds a modded copy and never touches the original; on a Mac it builds a native app from the Windows download.",
+    highlights: [
+      "Community Packs: search, download and remove GameBanana packs from the main menu",
+      "Online multiplayer for Gameshow and Dub Mode, with packs shared across the lobby",
+      "Save a dub as an MP4 with your voice mixed in",
+      "Caption translations that sit under the pack’s original line",
+      "Also published on GameBanana",
+    ],
+  },
+  {
+    slug: "buckshot-roulette-mac",
+    name: "buckshot-roulette-mac",
+    note: "A native Mac build from your Steam copy",
+    kind: "macOS",
+    group: "tools",
+    description: "Unofficial native macOS build of Buckshot Roulette from your own Steam copy.",
+    href: "https://github.com/zeriaxdev/buckshot-roulette-mac",
+    tags: ["C", "Godot", "macOS"],
+  },
+  {
     slug: "dollardeploy",
     name: "DollarDeploy",
+    note: "Landing, pricing and the app, at work",
+    kind: "Work",
+    group: "design",
     description:
       "Product design at work: landing, pricing, app shell, settings and the AI agent.",
     href: "https://dollardeploy.com",
     tags: ["Next.js", "TypeScript", "Design"],
-    featured: true,
     overview:
       "Where I work, part-time since March 2025. DollarDeploy takes an app from a Git repo to a server you own — it provisions the box, configures HTTPS and redeploys on every push. I redesigned the landing and pricing pages, and inside the product the app shell, settings and the AI agent. I also build the one-click templates for running AI and open-source apps on it.",
     highlights: [
       "Landing redesign, live since autumn 2026: dithering and a pixel serif instead of a generic AI-product look",
-      "Pricing cards whose dither lights up in each plan's colour as you reach for its button",
+      "Pricing cards whose dither lights up in each plan’s colour as you reach for its button",
       "Redesigns of the app shell, settings and the AI agent inside the product",
       "Templates for running AI and open-source apps in one click",
       "Continuous UI/UX testing and code review",
@@ -41,11 +141,13 @@ export const projects: Project[] = [
   {
     slug: "archrice",
     name: "archrice",
+    note: "My Arch and bspwm dotfiles",
+    kind: "Dotfiles",
+    group: "archive",
     description:
       "My dotfiles — the Arch, bspwm and polybar setup I lived in for years.",
     href: "https://github.com/zeriaxdev/archrice",
     tags: ["Shell", "Linux", "bspwm"],
-    featured: true,
     overview:
       "My dotfiles from the years I spent in the Linux rabbit hole. bspwm tiles the windows, sxhkd catches the hotkeys, polybar draws the bar, rofi launches things and kitty is the terminal, with picom compositing over the top and zsh underneath. Entirely non-proprietary.",
     highlights: [
@@ -53,17 +155,20 @@ export const projects: Project[] = [
       "kitty as the terminal — icat for inline images, pfetch for system info",
       "cava for audio visualisation, picom for compositing, betterlockscreen for the lock screen",
       "brillo and pamixer for backlight and volume; setxkbmap set up for fi/ru",
-      "Nerd Fonts required for polybar's glyphs",
+      "Nerd Fonts required for polybar’s glyphs",
     ],
   },
   {
     slug: "k-ruoka-scraper",
     name: "k-ruoka-scraper",
+    note: "Grocery prices as an API and MCP",
+    kind: "API",
+    group: "tools",
+    featured: true,
     description:
       "K-Ruoka grocery scraper: REST API, CLI and MCP server, with Redis-backed price tracking.",
     href: "https://github.com/zeriaxdev/k-ruoka-scraper",
     tags: ["TypeScript", "Bun", "Redis", "MCP"],
-    featured: true,
     overview:
       "Product search and price tracking for K-Ruoka. It scrapes the K-Ruoka API, serves the result as a REST API, and accumulates price history over time in Redis. Built on Bun, and also exposed as a CLI and an MCP server.",
     highlights: [
@@ -71,21 +176,23 @@ export const projects: Project[] = [
       "Track and untrack individual products; history accrues in Redis as prices move",
       "Basket comparison — POST a list of items and get the whole basket priced against a store",
       "Every price-bearing endpoint takes a storeId, falling back to KRUOKA_STORE_ID",
-      "Health check reports Redis status alongside the API's own",
+      "Health check reports Redis status alongside the API’s own",
     ],
   },
   {
     slug: "zenith",
     name: "zenith",
+    note: "Native Minecraft launcher in Rust",
+    kind: "macOS",
+    group: "tools",
     description:
       "Lightweight native macOS Minecraft launcher, written in Rust with GPUI.",
     href: "https://github.com/zeriaxdev/zenith",
     tags: ["Rust", "GPUI", "macOS"],
-    featured: true,
     overview:
       "A native Minecraft launcher for macOS in Rust, built on GPUI — the GPU-accelerated UI framework behind Zed. Early and actively built: Vanilla, Fabric and Quilt launch today, with Forge/NeoForge and Modrinth modpacks on the roadmap.",
     highlights: [
-      "Reads Mojang's real version manifest rather than a hardcoded list",
+      "Reads Mojang’s real version manifest rather than a hardcoded list",
       "Downloads the client jar, libraries (respecting OS/arch rules), natives and assets, in parallel",
       "Builds the java classpath and arguments for both modern and legacy version formats",
       "Mod loaders through their own meta APIs, with inheritsFrom merging",
@@ -96,24 +203,29 @@ export const projects: Project[] = [
   {
     slug: "mcmove",
     name: "mcmove",
+    note: "Minecraft mods to a server over SFTP",
+    kind: "CLI",
+    group: "tools",
     description:
       "Moves worlds, mods and configs from a local Minecraft instance to a Pelican/Pterodactyl server over SFTP.",
     href: "https://github.com/zeriaxdev/mcmove",
     tags: ["Rust", "SFTP", "CLI"],
-    featured: true,
     overview:
-      "Getting a single-player or Modrinth instance onto a hosted game server normally means a slow web file manager, or copying as root and then fixing ownership by hand. mcmove goes over the panel's SFTP from your machine instead, so files land owned by the server user by construction — no root, no chown.",
+      "Getting a single-player or Modrinth instance onto a hosted game server normally means a slow web file manager, or copying as root and then fixing ownership by hand. mcmove goes over the panel’s SFTP from your machine instead, so files land owned by the server user by construction — no root, no chown.",
     highlights: [
       "Mods are patched, not wiped — it diffs your local instance against the server and only adds, updates or removes what actually changed",
       "Mods you added directly on the server are never touched",
-      "Client-only mods (shaders, minimaps, texture packs) are detected and kept off the server so it doesn't crash",
+      "Client-only mods (shaders, minimaps, texture packs) are detected and kept off the server so it doesn’t crash",
       "Keeps level-name in server.properties in sync, so the world actually loads",
-      "Can back up the server's current files before overwriting; remembers the instance path per server",
+      "Can back up the server’s current files before overwriting; remembers the instance path per server",
     ],
   },
   {
     slug: "mac-schoolmenu",
     name: "mac-schoolmenu",
+    note: "School lunch in the macOS menu bar",
+    kind: "macOS",
+    group: "tools",
     description:
       "macOS menu-bar app for Finnish school and canteen lunch menus.",
     href: "https://github.com/zeriaxdev/mac-schoolmenu",
@@ -121,7 +233,7 @@ export const projects: Project[] = [
     overview:
       "A menu-bar app for Finnish school and canteen lunch menus. Icon-only in the bar; click for today and tomorrow inline, with the rest of the week in submenus. Nothing is bundled — the first launch opens the picker.",
     highlights: [
-      "Two sources: Jamix's public kitchen directory, and any wilma-foodmenu instance",
+      "Two sources: Jamix’s public kitchen directory, and any wilma-foodmenu instance",
       "Paste a Jamix web link straight in and it reads the customer, kitchen and menu type out of the URL",
       "Three Swift files, no dependencies, no package manager — macOS 13+",
       "Refetched when opened, cached for 30 minutes",
@@ -132,6 +244,9 @@ export const projects: Project[] = [
   {
     slug: "solidtime-cli",
     name: "solidtime-cli",
+    note: "Time tracking from the terminal",
+    kind: "CLI",
+    group: "tools",
     description:
       "Track time and report hours with solidtime from your terminal.",
     href: "https://github.com/zeriaxdev/solidtime-cli",
@@ -149,12 +264,15 @@ export const projects: Project[] = [
   {
     slug: "menu-api",
     name: "menu-api",
+    note: "School lunches as one JSON shape",
+    kind: "API",
+    group: "tools",
     description:
       "Unified daily menu API for Finnish schools and institutions.",
     href: "https://github.com/zeriaxdev/menu-api",
     tags: ["TypeScript", "Node", "API"],
     overview:
-      "Finnish institutions publish their lunch menus as HTML, PDF, iCal and assorted proprietary APIs, none of which agree on anything. This is the middleware that aggregates them and serves one unified JSON shape. It's what backs the non-Jamix schools in mac-schoolmenu.",
+      "Finnish institutions publish their lunch menus as HTML, PDF, iCal and assorted proprietary APIs, none of which agree on anything. This is the middleware that aggregates them and serves one unified JSON shape. It’s what backs the non-Jamix schools in mac-schoolmenu.",
     highlights: [
       "One JSON shape across every provider, whatever the source format",
       "Providers discoverable over a /menus endpoint",
@@ -163,6 +281,9 @@ export const projects: Project[] = [
   {
     slug: "peek",
     name: "peek",
+    note: "Private, offline new-tab page",
+    kind: "Extension",
+    group: "tools",
     description: "Fast, private, offline Chrome new-tab dashboard. GPL-2.",
     href: "https://github.com/zeriaxdev/peek",
     tags: ["TypeScript", "Chrome"],
@@ -170,23 +291,39 @@ export const projects: Project[] = [
   {
     slug: "maykbot-ts",
     name: "maykbot-ts",
+    note: "Discord bot for my old school",
+    kind: "Bot",
+    group: "archive",
     description:
       "Discord bot for Maunulan Yhteiskoulu. HSL/Covid/menu/YLE/weather data.",
     href: "https://github.com/libreMayk/maykbot-ts",
     tags: ["Discord.js", "TypeScript"],
-    archived: true,
   },
   {
     slug: "ruoka-rs",
     name: "ruoka-rs",
+    note: "School menu CLI in Rust",
+    kind: "CLI",
+    group: "archive",
     description:
       "CLI tool to fetch the mayk.fi menu effectively. Blazingly fast!",
     href: "https://crates.io/crates/ruoka-rs",
     tags: ["Rust"],
-    archived: true,
   },
 ];
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
 }
+
+/** Work experience, newest first. Kept apart from projects. */
+export const experience: { company: string; role: string; years: string; href?: string }[] = [
+  { company: "DollarDeploy", role: "Junior product designer", years: "2025–now", href: "/portfolio/dollardeploy" },
+  { company: "Vexatec", role: "Electrical and automation trainee", years: "2026" },
+];
+
+export const groups: { id: Group; label: string }[] = [
+  { id: "design", label: "Design" },
+  { id: "tools", label: "Tools" },
+  { id: "archive", label: "Archive" },
+];

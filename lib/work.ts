@@ -1,3 +1,5 @@
+import { projects } from "@/lib/projects";
+
 /* What the site shows of projects beyond lib/projects.ts: real output and
    captures, plus the DollarDeploy case. Nothing here is mocked up. */
 
@@ -83,18 +85,8 @@ export const projectConsole: Partial<Record<string, keyof typeof consoles>> = {
 /** Projects kept in the data but not shown on the site. */
 export const hidden = new Set(["peek", "zenith"]);
 
-/** A few words per project for list rows, design.how style. */
-export const notes: Record<string, string> = {
-  dollardeploy: "Landing, pricing and the app, at work",
-  "solidtime-cli": "Time tracking CLI in Go",
-  mcmove: "Minecraft mods to servers over SFTP",
-  "k-ruoka-scraper": "Grocery prices as an API and MCP",
-  "menu-api": "Finnish school lunches as one JSON shape",
-  "mac-schoolmenu": "School lunch in the macOS menu bar",
-  archrice: "My Arch and bspwm dotfiles",
-  "maykbot-ts": "School Discord bot, archived",
-  "ruoka-rs": "School menu CLI in Rust, archived",
-};
+/** Projects shown in lists. DollarDeploy lives under Experience instead. */
+export const listed = projects.filter((p) => !hidden.has(p.slug) && p.slug !== "dollardeploy");
 
 export type Side = { src: string; label: string; alt: string };
 
@@ -122,3 +114,20 @@ export const pricingMotion = {
   label:
     "Screen recording of the DollarDeploy pricing cards: as the pointer moves across each plan's button, that card's dithered background shifts to the plan's colour.",
 };
+
+/** Detail page when there is drafted copy, else the outbound link. */
+export const projectHref = (p: (typeof projects)[number]) => (p.overview ? `/portfolio/${p.slug}` : p.href);
+
+/** Ways to reach me. The home page shows the first four. */
+export const contact: { label: string; handle: string; href: string; rel?: string }[] = [
+  { label: "Email", handle: "contact@zeriax.com", href: "mailto:contact@zeriax.com" },
+  { label: "LinkedIn", handle: "egor-gaynutdinov", href: "https://www.linkedin.com/in/egor-gaynutdinov/" },
+  { label: "GitHub", handle: "zeriaxdev", href: "https://github.com/zeriaxdev" },
+  { label: "PGP", handle: "F915 0CF8", href: "/pgpkey.txt" },
+  { label: "X", handle: "@zeriaxdev", href: "https://x.com/zeriaxdev" },
+  { label: "Bluesky", handle: "@zeriax.com", href: "https://bsky.app/profile/zeriax.com" },
+  { label: "Mastodon", handle: "@zeriax@mementomori.social", href: "https://mementomori.social/@zeriax", rel: "me" },
+  { label: "Matrix", handle: "@egorrg:matrix.org", href: "https://matrix.to/#/@egorrg:matrix.org", rel: "me" },
+  { label: "Discord", handle: "zeriax_", href: "https://discord.com/users/902605066303848458" },
+  { label: "SSH", handle: "Public keys", href: "/sshkey.txt" },
+];

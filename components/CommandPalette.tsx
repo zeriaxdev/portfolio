@@ -4,7 +4,7 @@ import { Dialog } from "@base-ui-components/react/dialog";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useTheme } from "next-themes";
-import { projects } from "@/lib/projects";
+import { listed, projectHref } from "@/lib/work";
 
 type Action = { label: string; hint: string; run: () => void };
 
@@ -35,10 +35,10 @@ export default function CommandPalette() {
         hint: "contact@zeriax.com",
         run: () => navigator.clipboard?.writeText("contact@zeriax.com"),
       },
-      ...projects.map((p) => ({
+      ...listed.map((p) => ({
         label: p.name,
         hint: p.overview ? "project" : "repo",
-        run: go(p.overview ? `/portfolio/${p.slug}` : p.href),
+        run: go(projectHref(p) ?? "/portfolio"),
       })),
     ];
   }, [router, resolvedTheme, setTheme]);

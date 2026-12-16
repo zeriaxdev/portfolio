@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHead from "@/components/PageHead";
@@ -26,59 +27,52 @@ function sourceLabel(href: string) {
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const project = getProject(slug);
-  // Projects without drafted copy have nothing to show beyond the list row.
   if (!project?.overview || hidden.has(project.slug)) notFound();
 
   const key = projectConsole[project.slug];
   const isDD = project.slug === "dollardeploy";
 
   return (
-    <div className="span-all">
-      <PageHead label="Work" title={project.name} lede={project.description} seed={project.slug} />
-      <div className="col">
-        <Link href="/portfolio" className="back"><span aria-hidden>←</span> Work</Link>
-      </div>
+    <>
+      <Link href="/portfolio" className="back"><span aria-hidden>←</span> Work</Link>
+      <PageHead title={project.name} lede={project.note} />
 
       {isDD && (
-        <div className="col-wide project-media">
-          <figure className="work-fig">
-            <div className="frame frame-wide">
-              <Compare before={ddCase.before} after={ddCase.after} w={2000} h={1250} />
-            </div>
+        <>
+          <figure className="project-media">
+            <Compare before={ddCase.before} after={ddCase.after} w={2000} h={1250} />
             <Row name="Landing" href={ddCase.landing} note={ddCase.landingNote} />
           </figure>
-          <figure className="work-fig">
-            <div className="frame frame-wide">
-              <Motion {...pricingMotion} />
-            </div>
+          <figure className="project-media">
+            <Motion {...pricingMotion} />
             <Row name="Pricing" href={ddCase.pricing} note={ddCase.pricingNote} />
           </figure>
+        </>
+      )}
+
+      {project.image && (
+        <figure className="project-media">
+          <Image className="project-shot" src={project.image.src} alt={project.image.alt} width={project.image.w} height={project.image.h} sizes="(max-width: 48rem) 100vw, 44rem" priority />
+        </figure>
+      )}
+
+      {key && (
+        <div className="project-media">
+          <Console console={consoles[key]} />
         </div>
       )}
 
-      <div className="col">
-        {key && (
-          <div className="frame project-media">
-            <Console console={consoles[key]} />
-          </div>
-        )}
+      <p className="project-text">{project.overview}</p>
 
-        <div className="project-text">
-          <p>{project.overview}</p>
-        </div>
+      {project.highlights && project.highlights.length > 0 && (
+        <ul className="project-list">
+          {project.highlights.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+      )}
 
-        {project.highlights && project.highlights.length > 0 && (
-          <ul className="project-list">
-            {project.highlights.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        )}
-
-        <div className="project-foot">
-          <A href={project.href} className="quiet-btn">{sourceLabel(project.href)}</A>
-        </div>
-      </div>
-    </div>
+      {project.href && (
+        <p className="project-foot"><A href={project.href} className="t-link">{sourceLabel(project.href)}</A></p>
+      )}
+    </>
   );
 }

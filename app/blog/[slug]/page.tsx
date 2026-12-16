@@ -63,7 +63,7 @@ export default async function BlogPostPage({
   }
 
   return (
-    <section className="span-all">
+    <section>
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -84,9 +84,7 @@ export default async function BlogPostPage({
         }}
       />
       <PageHead
-        label="Blog"
         title={post.title}
-        seed={post.slug}
         lede={
           <>
             <time dateTime={post.date}>
@@ -96,7 +94,7 @@ export default async function BlogPostPage({
           </>
         }
       />
-      <article className="col col-prose">
+      <article>
         <MDXRemote
           source={post.content}
           options={{
