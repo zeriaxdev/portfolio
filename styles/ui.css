@@ -161,6 +161,7 @@
     --c-outer: #f7f7f7; --c-inner: #ffffff; --c-border: rgb(0 0 0 / 0.08);
     --c-head: #171717; --c-text: #6b6b6b; --c-strong: #171717; --c-num: #a4a4a4; --c-pill: rgb(0 0 0 / 0.04);
     --c-key: #c2553f; --c-str: #4a62cf; --c-add: #12974a; --c-del: #c2553f;
+    --c-lit: #8a52c7; --c-type: #1f7a87; --c-attr: #a0651a; --c-comment: #767676;
     --c-add-bar: #22c373; --c-del-bar: #ee3533;
     margin: 0;
     padding: 4px;
@@ -173,6 +174,7 @@
     --c-outer: #171717; --c-inner: #0d0d0d; --c-border: rgb(255 255 255 / 0.1);
     --c-head: #fafafa; --c-text: #a4a4a4; --c-strong: #fafafa; --c-num: #a4a4a4; --c-pill: rgb(250 250 250 / 0.04);
     --c-key: #fd978c; --c-str: #9bb4fe; --c-add: #19db69; --c-del: #fd978c;
+    --c-lit: #cfa8ff; --c-type: #7fd3dd; --c-attr: #f2c27b; --c-comment: #7d7d7d;
   }
   .code-head {
     display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 32px; padding: 4px 6px 9px 10px;
@@ -215,10 +217,21 @@
   .line.hl { background: color-mix(in srgb, var(--c-str) 9%, transparent); box-shadow: inset 2px 0 var(--c-str); }
   .line.hl .lc { color: var(--c-strong); }
   /* Console tones and highlight.js share the design's two colours. */
-  .tone-f, .hljs-attr, .hljs-property, .hljs-attribute, .hljs-keyword, .hljs-selector-tag { color: var(--c-key); }
-  .tone-s, .tone-n, .tone-b, .hljs-string, .hljs-number, .hljs-literal, .hljs-built_in, .hljs-regexp { color: var(--c-str); }
-  .tone-c, .tone-k, .hljs-title, .hljs-name, .hljs-tag { color: var(--c-strong); }
+  /* Highlighting: few hues, each one job. Keywords rust, strings blue, numbers
+     and literals violet, types teal, attributes amber, names in full ink,
+     punctuation stays the body grey, comments recede. */
+  .tone-f, .hljs-keyword, .hljs-selector-tag, .hljs-doctag { color: var(--c-key); }
+  .tone-s, .hljs-string, .hljs-template-tag, .hljs-template-variable, .hljs-subst { color: var(--c-str); }
+  .tone-n, .hljs-number, .hljs-literal, .hljs-symbol, .hljs-regexp, .hljs-bullet { color: var(--c-lit); }
+  .tone-b, .hljs-built_in, .hljs-type, .hljs-title.class_, .hljs-title.class_.inherited__ { color: var(--c-type); }
+  .hljs-attr, .hljs-attribute, .hljs-property, .hljs-params, .hljs-selector-attr, .hljs-selector-class, .hljs-selector-id { color: var(--c-attr); }
+  .tone-c, .tone-k, .hljs-title, .hljs-title.function_, .hljs-name, .hljs-tag, .hljs-variable, .hljs-section { color: var(--c-strong); }
   .tone-p, .tone-d, .hljs-comment, .hljs-quote, .hljs-meta { color: var(--c-num); }
+  .hljs-comment, .hljs-quote { color: var(--c-comment); font-style: italic; }
+  .hljs-addition { color: var(--c-add); }
+  .hljs-deletion { color: var(--c-del); }
+  .hljs-emphasis { font-style: italic; }
+  .hljs-strong { font-weight: 600; }
   .hljs { background: none; color: inherit; }
 
   /* ── Before/after slider ── */
