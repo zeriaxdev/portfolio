@@ -6,7 +6,6 @@ import PageHead from "@/components/PageHead";
 import { Compare, Motion } from "@/components/work/client";
 import { Console, Row } from "@/components/work/parts";
 import Rows from "@/components/Rows";
-import { AppMark } from "@/components/Marks";
 import { repoStats } from "@/lib/github";
 import { projects, getProject } from "@/lib/projects";
 import { consoles, ddCase, hidden, pricingMotion, projectConsole } from "@/lib/work";
@@ -47,7 +46,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <Link href="/portfolio" className="back"><span aria-hidden>←</span> Work</Link>
-      <PageHead title={<>{project.logo && <AppMark light={project.logo.light} dark={project.logo.dark} label="" />}{project.name}</>} lede={project.note} />
+      <PageHead
+        title={project.name}
+        lede={project.note}
+        logo={project.logo && (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={project.logo.light} alt="" className="only-light" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={project.logo.dark} alt="" className="only-dark" />
+          </>
+        )}
+      />
 
       {isDD && (
         <>
