@@ -14,12 +14,12 @@ const geistMono = Geist_Mono({
 });
 
 const siteDescription =
-  "zeriax — software engineer building web apps, CLI tools, and Discord bots. Self-hosting and free software enthusiast.";
+  "Egor Gaynutdinov (zeriax): product designer at DollarDeploy in Helsinki, and side projects.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://zeriax.com"),
   title: {
-    default: "zeriax",
+    default: "Egor Gaynutdinov · zeriax",
     template: "%s · zeriax",
   },
   description: siteDescription,
@@ -43,6 +43,9 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Profile verification for accounts no longer listed on the page. */}
+        <link rel="me" href="https://mementomori.social/@zeriax" />
+        <link rel="me" href="https://matrix.to/#/@egorrg:matrix.org" />
         {/* Trial fonts are local-only (gitignored folders, test licences). Never linked in production. */}
         {process.env.NEXT_PUBLIC_TRIAL_FONTS === "1" && (
           <>

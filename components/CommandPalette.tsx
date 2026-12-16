@@ -23,7 +23,7 @@ export default function CommandPalette() {
     return [
       { label: "Home", hint: "page", run: go("/") },
       { label: "Portfolio", hint: "page", run: go("/portfolio") },
-      { label: "Blog", hint: "page", run: go("/blog") },
+      ...(process.env.NODE_ENV === "development" ? [{ label: "Writing", hint: "page", run: go("/blog") }] : []),
       { label: "Socials", hint: "page", run: go("/socials") },
       {
         label: `Switch to ${resolvedTheme === "dark" ? "light" : "dark"}`,

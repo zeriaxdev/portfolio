@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import PageHead from "@/components/PageHead";
+import { ContactMark } from "@/components/Marks";
 import Rows from "@/components/Rows";
 import { contact } from "@/lib/work";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Ways to reach zeriax: email, LinkedIn, GitHub, Bluesky, Mastodon, Matrix and more.",
+  description: "Email, LinkedIn, GitHub, X and Bluesky for Egor Gaynutdinov (zeriax).",
 };
 
 export default function Contact() {
   return (
     <>
       <PageHead title="Contact" lede="Email is best." />
-      <Rows variant="contact" items={contact.map((c) => ({ name: c.label, note: c.handle, href: c.href, rel: c.rel }))} />
+      <Rows variant="contact" items={contact.map((c) => ({ name: c.label, mark: <ContactMark icon={c.icon} label="" />, note: c.handle, href: c.href }))} />
     </>
   );
 }

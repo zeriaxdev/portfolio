@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import PageHead from "@/components/PageHead";
-import Rows, { DollarDeployMark } from "@/components/Rows";
+import { DollarDeployMark } from "@/components/Marks";
+import Rows from "@/components/Rows";
 import { Console } from "@/components/work/parts";
 import { consoles } from "@/lib/work";
 
@@ -74,6 +75,15 @@ export default function Dev() {
         <p className="small">Small 15. Footer and captions.</p>
         <p className="t-mono">Mono 13. Console and code.</p>
         <p>Inline <a className="t-link" href="#">links get a 1px underline</a> at 0.16em.</p>
+      </section>
+
+      <section className="section">
+        <h2 className="section-label">Logo centring, at 3×: box, optical (used), ink centroid</h2>
+        <div className="dev-marks">
+          {(["box", "optical", "centroid"] as const).map((c) => (
+            <p key={c}><span className="dev-capline" /><DollarDeployMark centring={c} />Dx</p>
+          ))}
+        </div>
       </section>
 
       <section className="section">

@@ -18,7 +18,7 @@ function action(href: string) {
   return "Visit ↗";
 }
 
-/** The site's one list: name, muted note, meta. Hover dims the rest of the page. */
+/** The site's one list: name, muted note, meta. Hover dims the rest of the list. */
 export default function Rows({ items, variant }: { items: RowItem[]; variant?: "contact" }) {
   const contact = variant === "contact";
   return (
@@ -49,23 +49,6 @@ export default function Rows({ items, variant }: { items: RowItem[]; variant?: "
           </li>
         );
       })}
-      <li className="row-dot" aria-hidden />
     </ul>
-  );
-}
-
-/** A 1em company tile. `children` is an inline SVG drawn in currentColor, or a letter. */
-export function Mark({ children, label }: { children: ReactNode; label: string }) {
-  return <span className="mark" role="img" aria-label={label}>{children}</span>;
-}
-
-export function DollarDeployMark() {
-  return (
-    <Mark label="DollarDeploy">
-      <svg viewBox="-0.7 15.5 112.3 109" aria-hidden>
-        <path d="M21.6 15.5h90v87.3L89.2 81.1V37.2H44Z" fill="currentColor" />
-        <path d="M44 37.2l45.2 43.9v43.4L-.7 37.2Z" fill="currentColor" />
-      </svg>
-    </Mark>
   );
 }

@@ -118,16 +118,12 @@ export const pricingMotion = {
 /** Detail page when there is drafted copy, else the outbound link. */
 export const projectHref = (p: (typeof projects)[number]) => (p.overview ? `/portfolio/${p.slug}` : p.href);
 
-/** Ways to reach me. The home page shows the first four. */
-export const contact: { label: string; handle: string; href: string; rel?: string }[] = [
-  { label: "Email", handle: "contact@zeriax.com", href: "mailto:contact@zeriax.com" },
-  { label: "LinkedIn", handle: "egor-gaynutdinov", href: "https://www.linkedin.com/in/egor-gaynutdinov/" },
-  { label: "GitHub", handle: "zeriaxdev", href: "https://github.com/zeriaxdev" },
-  { label: "PGP", handle: "F915 0CF8", href: "/pgpkey.txt" },
-  { label: "X", handle: "@zeriaxdev", href: "https://x.com/zeriaxdev" },
-  { label: "Bluesky", handle: "@zeriax.com", href: "https://bsky.app/profile/zeriax.com" },
-  { label: "Mastodon", handle: "@zeriax@mementomori.social", href: "https://mementomori.social/@zeriax", rel: "me" },
-  { label: "Matrix", handle: "@egorrg:matrix.org", href: "https://matrix.to/#/@egorrg:matrix.org", rel: "me" },
-  { label: "Discord", handle: "zeriax_", href: "https://discord.com/users/902605066303848458" },
-  { label: "SSH", handle: "Public keys", href: "/sshkey.txt" },
+/** Ways to reach me. `icon` keys map to marks in components/Marks.tsx. */
+export const contact: { label: string; handle: string; href: string; icon: string }[] = [
+  { label: "Email", handle: "contact@zeriax.com", href: "mailto:contact@zeriax.com", icon: "email" },
+  { label: "LinkedIn", handle: "egor-gaynutdinov", href: "https://www.linkedin.com/in/egor-gaynutdinov/", icon: "linkedin" },
+  { label: "GitHub", handle: "zeriaxdev", href: "https://github.com/zeriaxdev", icon: "github" },
+  { label: "X", handle: "@zeriaxdev", href: "https://x.com/zeriaxdev", icon: "x" },
+  { label: "Bluesky", handle: "@zeriax.com", href: "https://bsky.app/profile/zeriax.com", icon: "bluesky" },
+  { label: "PGP", handle: "F915 0CF8", href: "/pgpkey.txt", icon: "pgp" },
 ];

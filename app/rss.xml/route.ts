@@ -3,6 +3,8 @@ import { getBlogPosts } from "@/lib/blog";
 const BASE_URL = "https://zeriax.com";
 
 export async function GET() {
+  // Writing is dev-only until there are real posts.
+  if (process.env.NODE_ENV === "production") return new Response("Not found", { status: 404 });
   const posts = getBlogPosts();
 
   const items = posts

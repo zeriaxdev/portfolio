@@ -1,6 +1,8 @@
 export type Group = "design" | "tools" | "archive";
 
 export interface Project {
+  /** App icon for rows and the page title, per theme. */
+  logo?: { light: string; dark: string };
   slug: string;
   name: string;
   /** One line for list rows. Keep it under ~45 characters. */
@@ -21,49 +23,6 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    slug: "wiki-refresh",
-    name: "Wiki Refresh",
-    note: "A calmer Wikipedia, as a browser extension",
-    kind: "Extension",
-    group: "design",
-    featured: true,
-    description: "A browser extension that restyles Wikipedia for reading.",
-    tags: ["TypeScript", "Chrome", "Firefox"],
-    image: {
-      src: "/work/wiki-refresh-article.webp",
-      w: 2880,
-      h: 1612,
-      alt: "A Wikipedia article with Wiki Refresh: Contents on the left, the article in the middle, Tools on the right.",
-    },
-    overview:
-      "Wikipedia is one of the most read sites in the world and still lays an article out like a 2010 wiki. Wiki Refresh restyles it for reading: a centred column at a comfortable measure, quiet type, and the notices, infoboxes, tables and navboxes turned into soft cards with matching corners. It works on Chrome and Firefox, and one switch turns it off.",
-    highlights: [
-      "Four themes: Default, Paper, Dark and Night. The dark ones switch on Wikipedia’s own night mode, so tables and templates follow",
-      "Sans, serif or mono, seven text sizes, five line spacings and three column widths",
-      "A Contents sidebar that keeps up: a dot slides to where you are, with a preview on hover",
-      "A topic map of the articles around the one you’re reading, and six related ones as cards at the end",
-      "Citations, short links, QR, PDF and Wikidata in one Tools column on wide screens",
-    ],
-  },
-  {
-    slug: "wilma-refresh",
-    name: "Wilma Refresh",
-    note: "Finland’s school portal, readable and dark",
-    kind: "Extension",
-    group: "design",
-    featured: true,
-    description: "A readable Wilma with a real dark mode. Browser extension.",
-    tags: ["TypeScript", "Design system"],
-    overview:
-      "Wilma is the portal every Finnish student and parent uses for schedules, grades and messages, and it has never had a dark mode. Wilma Refresh is a browser extension with a token-based design system that restyles the pages Wilma already has. Structure, navigation and labels stay exactly where people expect them.",
-    highlights: [
-      "One set of design tokens drives every page, in light and a real dark mode",
-      "A contrast test runs on every token pair, so no combination ships unreadable",
-      "A local proxy of Wilma with the styles live-reloading, for designing against real pages",
-      "Chrome and Firefox builds, released by CI from semver tags",
-    ],
-  },
-  {
     slug: "metalport",
     name: "metalport",
     note: "Windows Unity games on Apple Silicon",
@@ -80,6 +39,47 @@ export const projects: Project[] = [
       "R.E.P.O. playable, with Steam online hosting and mods",
       "Lethal Company, ULTRAKILL and Outer Wilds running, with their gaps tracked per game",
       "Built-in and URP pipelines supported; HDRP experimental",
+    ],
+  },
+  {
+    slug: "wiki-refresh",
+    name: "Wiki Refresh",
+    note: "Wikipedia, a little quieter",
+    kind: "Extension",
+    group: "design",
+    featured: true,
+    logo: { light: "/work/wiki-refresh-mark-light.svg", dark: "/work/wiki-refresh-mark-dark.svg" },
+    description: "A side project: a browser extension that makes Wikipedia a little quieter to read.",
+    tags: ["TypeScript", "Chrome", "Firefox"],
+    image: {
+      src: "/work/wiki-refresh-article.webp",
+      w: 2880,
+      h: 1612,
+      alt: "A Wikipedia article with Wiki Refresh: Contents on the left, the article in the middle, Tools on the right.",
+    },
+    overview:
+      "A fun side project. I read a lot of Wikipedia and wanted it a bit quieter, so I made an extension that restyles it: softer type, rounder cards, a Contents sidebar that follows along. The look leans heavily on Juxtopposed’s Wikipedia redesign on Figma Community (CC BY 4.0), which I kept coming back to, and a few layout ideas, like the fixed Contents with a dot on the current section, come from Modern for Wikipedia. One switch turns it all off.",
+    highlights: [
+      "Four themes: Default, Paper, Dark and Night. The dark ones use Wikipedia’s own night mode, so tables and templates follow",
+      "Sans, serif or mono, seven text sizes, five line spacings and three column widths",
+      "A topic map of the articles around the one you’re reading, and related reads at the end",
+      "Citations, short links, QR, PDF and Wikidata in one Tools column",
+    ],
+  },
+  {
+    slug: "wilma-refresh",
+    name: "Wilma Refresh",
+    note: "A dark mode for Wilma",
+    kind: "Extension",
+    group: "design",
+    description: "A browser extension that gives Wilma, the Finnish school portal, a dark mode and calmer styles.",
+    tags: ["TypeScript", "Design system"],
+    overview:
+      "Wilma is the school portal I open every day, and I wanted a dark mode. This extension restyles the pages Wilma already has from one set of design tokens. Menus, labels and layout stay where they were, so nothing has to be relearned.",
+    highlights: [
+      "Light and dark from the same tokens",
+      "A test checks the contrast of every token pair",
+      "Developed against a local proxy of Wilma with live-reloading styles",
     ],
   },
   {
@@ -291,7 +291,7 @@ export const projects: Project[] = [
   {
     slug: "maykbot-ts",
     name: "maykbot-ts",
-    note: "Discord bot for my old school",
+    note: "My first real project, from 2021",
     kind: "Bot",
     group: "archive",
     description:
@@ -318,7 +318,7 @@ export function getProject(slug: string) {
 
 /** Work experience, newest first. Kept apart from projects. */
 export const experience: { company: string; role: string; years: string; href?: string }[] = [
-  { company: "DollarDeploy", role: "Junior product designer", years: "2025–now", href: "/portfolio/dollardeploy" },
+  { company: "DollarDeploy", role: "Product design & customer solutions", years: "2025–now", href: "/portfolio/dollardeploy" },
 ];
 
 export const groups: { id: Group; label: string }[] = [
