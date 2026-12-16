@@ -49,11 +49,20 @@ export const cv = {
     },
     { org: "Maunulan yhteiskoulu", role: "Lower secondary, mathematics-oriented", dates: "Aug 2021 – Jun 2024" },
   ] satisfies CvEntry[],
+  /** `icon` is a Simple Icons key; entries without one are plain text. */
   skills: [
-    { label: "Design", value: "Figma, UI/UX, design systems" },
-    { label: "Code", value: "TypeScript, React, Next.js, Node and Bun; also Rust, Go, Swift, Python" },
-    { label: "Tools", value: "Git, Linux, Docker, Bash" },
-    { label: "Languages", value: "Russian (native), English (C1), Finnish (C1)" },
-    { label: "Certificates", value: "Electrical safety, occupational safety, fire safety, first aid" },
-  ],
+    { label: "Design", items: [{ name: "Figma", icon: "figma" }, { name: "UI/UX" }, { name: "Design systems" }] },
+    {
+      label: "Code",
+      items: [
+        { name: "TypeScript", icon: "typescript" }, { name: "React", icon: "react" }, { name: "Next.js", icon: "nextdotjs" },
+        { name: "Node", icon: "nodedotjs" }, { name: "Bun", icon: "bun" }, { name: "Rust", icon: "rust" },
+        { name: "Go", icon: "go" }, { name: "Swift", icon: "swift" }, { name: "Python", icon: "python" },
+      ],
+    },
+    { label: "Tools", items: [{ name: "Git", icon: "git" }, { name: "Linux", icon: "linux" }, { name: "Docker", icon: "docker" }, { name: "Bash", icon: "gnubash" }] },
+    { label: "Languages", items: [{ name: "Russian (native)" }, { name: "English (C1)" }, { name: "Finnish (C1)" }] },
+    { label: "Certificates", items: [{ name: "Electrical safety" }, { name: "Occupational safety" }, { name: "Fire safety" }, { name: "First aid" }] },
+  ] as { label: string; items: { name: string; icon?: string }[] }[],
+
 };

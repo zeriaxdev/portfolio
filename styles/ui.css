@@ -264,35 +264,43 @@
   .palette-item.is-active .palette-hint { color: var(--surface); }
   .palette-empty { padding: 0.9rem 1rem; color: var(--fg-muted); font-size: var(--text-sm); }
 
-  /* ── CV: same rhythm as the site; prints to one A4 page ── */
-  .cv-contact { display: flex; flex-wrap: wrap; gap: 0 1em; margin-block-start: 0.5lh; }
+  /* ── CV: Harvard structure, the site's type. One size throughout; prints to A4. ── */
+  .cv-head { text-align: center; margin-block-end: 1.5lh; }
+  .cv-head h1 { font-size: 1.4em; line-height: 1.2; }
+  .cv-contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1em; margin-block-start: 0.4lh; }
   .cv-actions { margin-block-start: 1lh; }
-  .cv-list { list-style: none; padding: 0; }
-  .cv-list > li + li { margin-block-start: 0.5lh; }
-  /* One grid per entry: the line's cells and the points share the same columns. */
-  .cv-list > li { display: grid; grid-template-columns: 13em minmax(0, 1fr) max-content; column-gap: 1em; }
-  .cv-line { display: contents; }
-  .cv-points { grid-column: 2 / -1; list-style: none; padding: 0; margin-block-start: 0.2em; color: var(--fg-muted); }
-  .cv-points li::before { content: "–\00a0\00a0"; }
-  .cv-skills > div { display: grid; grid-template-columns: 9em minmax(0, 1fr); column-gap: 1em; }
+  .cv-section + .cv-section { margin-block-start: 1.4lh; }
+  .cv-heading { display: flex; align-items: center; gap: 0.6em; margin-block-end: 0.6lh; color: var(--fg-muted); }
+  .cv-heading::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+  .cv-entries { list-style: none; padding: 0; }
+  .cv-entries > li + li { margin-block-start: 0.7lh; }
+  .cv-row { display: flex; justify-content: space-between; gap: 1em; }
+  .cv-row > :last-child { flex-shrink: 0; text-align: end; }
+  .cv-points { list-style: none; padding: 0; margin-block-start: 0.15lh; }
+  .cv-points li { padding-inline-start: 1em; text-indent: -1em; }
+  .cv-points li::before { content: "–\00a0\00a0"; color: var(--fg-muted); }
+  .cv-skills > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); column-gap: 1em; }
+  .cv-skills > div + div { margin-block-start: 0.3lh; }
+  .cv-skills dd { display: flex; flex-wrap: wrap; gap: 0.15em 0.9em; }
+  .cv-skill { display: inline-flex; align-items: center; gap: 0.35em; white-space: nowrap; }
+  .cv-skill svg { width: 0.75em; height: 0.75em; fill: currentColor; }
   @media (max-width: 40rem) {
-    .cv-list > li, .cv-skills > div { grid-template-columns: 1fr; }
-    .cv-points { grid-column: 1; }
+    .cv-row { flex-direction: column; gap: 0; }
+    .cv-row > :last-child { text-align: start; }
+    .cv-skills > div { grid-template-columns: 1fr; }
   }
   @media print {
-    /* Zero page margin removes the browser's date/title/URL lines; padding gives the margin back. */
+    /* Zero page margin drops the browser's date/title/URL lines; padding puts the margin back. */
     @page { size: A4; margin: 0; }
-    body { padding: 14mm 16mm; }
-    body > :not(.shell), .shell > :not(main) { display: none !important; }
-    /* The PDF gets shared, so never embed a trial font in it. */
-    body { font-family: var(--font-inter-tight), system-ui, sans-serif !important; font-size: 9.5pt; letter-spacing: 0; background: #fff; color: #000; }
-    .site-nav, .site-footer, .cv-actions, .hover-dot { display: none !important; }
+    body { padding: 13mm 16mm; font-size: 9.5pt; line-height: 1.35; letter-spacing: 0; background: #fff; color: #000;
+      /* The PDF gets shared, so never embed a trial font in it. */
+      font-family: var(--font-inter-tight), system-ui, sans-serif !important; }
+    body > :not(.shell), .shell > :not(main), .cv-actions { display: none !important; }
+    .shell { display: block; min-height: 0; }
     .site-main { padding: 0; max-width: none; }
-    .cv { --fg-muted: #555; }
-    .cv-points { font-size: 1em !important; }
-    .cv .section + .section, .cv .page-head + .section { margin-block-start: 1.4lh; }
-    .cv .page-head { margin-block-end: 1lh; }
+    .cv { --fg-muted: #555; --rule: #ccc; }
     .cv a { text-decoration: none; }
+    .cv-section { break-inside: avoid; }
   }
 
   /* ── /dev specimen ── */
