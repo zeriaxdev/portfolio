@@ -62,6 +62,6 @@
   .dark .only-dark { display: block !important; }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition-duration: 0s !important; }
+    *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; }
   }
 }
