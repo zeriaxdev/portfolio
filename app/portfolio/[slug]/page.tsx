@@ -22,6 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return { title: project.name, description: project.description };
 }
 
+const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 const month = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { month: "short", year: "numeric" });
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -37,7 +38,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         { name: "Stars", mark: <ContactMark icon="star" label="" />, note: gh.stars > 0 ? String(gh.stars) : "None yet, be the first", href: `${project.href}/stargazers` },
         ...(gh.release ? [{ name: "Release", mark: <ContactMark icon="tag" label="" />, note: gh.release, href: `${project.href}/releases/latest` }] : []),
         ...(gh.languages.length ? [{ name: gh.languages.length > 1 ? "Languages" : "Language", mark: <ContactMark icon="code" label="" />, note: <Languages languages={gh.languages} /> }] : []),
-        { name: "Updated", mark: <ContactMark icon="commit" label="" />, note: month(gh.pushed), href: `${project.href}/commits` },
+        gh.latest
+          ? { name: "Latest", mark: <ContactMark icon="commit" label="" />, note: <>{gh.latest.message} <span className="muted">· {day(gh.latest.date)}</span></>, href: gh.latest.url }
+          : { name: "Updated", mark: <ContactMark icon="commit" label="" />, note: month(gh.pushed), href: `${project.href}/commits` },
       ]
     : project.href
       ? [{ name: "Site", note: new URL(project.href).hostname.replace(/^www\./, ""), href: project.href }]
@@ -92,6 +95,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           {project.highlights.map((item) => <li key={item}>{item}</li>)}
         </ul>
       )}
+
+      {project.sections?.map((sec) => (
+        <section key={sec.title} className="section project-section" aria-label={sec.title}>
+          <h2 className="section-label">{sec.title}</h2>
+          {sec.text && <p className="project-section-text">{sec.text}</p>}
+          {sec.rows && <Rows items={sec.rows} />}
+        </section>
+      ))}
 
       {facts.length > 0 && (
         <div className="project-foot">

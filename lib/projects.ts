@@ -19,6 +19,8 @@ export interface Project {
   /** Drafted from the repo README. A project without one has no detail page. */
   overview?: string;
   highlights?: string[];
+  /** Extra headed parts for projects with more to say: text, rows, or both. */
+  sections?: { title: string; text?: string; rows?: { name: string; note: string; meta?: string }[] }[];
 }
 
 export const projects: Project[] = [
@@ -33,12 +35,34 @@ export const projects: Project[] = [
     href: "https://github.com/zeriaxdev/metalport",
     tags: ["Python", "Metal", "Unity"],
     overview:
-      "metalport takes the Windows copy of a Unity game you own, wraps its data in Unity’s own Mac player, and translates its shaders from Direct3D 11 to Metal, once, on your Mac. No Rosetta, no Wine, no CrossOver: the game runs natively, with the Steam overlay, invites and mods. The repository holds tooling only, never game files.",
+      "metalport takes the Windows copy of a Unity game you own, puts its data into Unity’s own Mac player of the exact same version, and translates its Direct3D 11 shaders to Metal, once, on your Mac. The result is a native app: no Rosetta, no Wine, no CrossOver, with the Steam overlay, invites, Cloud saves and mods working.",
     highlights: [
-      "DX11-to-Metal shader translation at build time",
-      "R.E.P.O. playable, with Steam online hosting and mods",
-      "Lethal Company, ULTRAKILL and Outer Wilds running, with their gaps tracked per game",
-      "Built-in and URP pipelines supported; HDRP experimental",
+      "Shaders go through Unity’s own HLSLcc compiler with local patches, and the Metal programs are written back into the game’s shader objects",
+      "Windows-only plugins (Steam, voice, Discord) are swapped for Mac builds or stubs",
+      "One command checks a game, a second builds the app, with a log and JSON summary for every run",
+      "The repository holds tooling only: a test fails the build if any game, Unity or Valve file is ever committed",
+    ],
+    sections: [
+      {
+        title: "Games",
+        text: "Start with a Unity Mono game on the Built-in or URP pipeline. HDRP is experimental and IL2CPP is out of scope.",
+        rows: [
+          { name: "R.E.P.O.", note: "Local play, online hosting and mods", meta: "Playable" },
+          { name: "Outer Wilds", note: "Giant’s Deep renders black from far away", meta: "With issues" },
+          { name: "Lethal Company", note: "Hosts LAN games with mods", meta: "Experimental" },
+          { name: "ULTRAKILL", note: "Menu, tutorial and level 0-1", meta: "Experimental" },
+        ],
+      },
+      {
+        title: "What works",
+        rows: [
+          { name: "Shaders", note: "Vertex and pixel, D3D11 to Metal", meta: "Works" },
+          { name: "Steam", note: "Overlay, rich presence, Cloud saves", meta: "Works" },
+          { name: "Mods", note: "BepInEx 5, Thunderstore profiles", meta: "Works" },
+          { name: "Multiplayer", note: "Hosting works; joining a friend untested", meta: "Partial" },
+          { name: "Compute shaders", note: "Selected Unity 2021 and 2022 data", meta: "Partial" },
+        ],
+      },
     ],
   },
   {

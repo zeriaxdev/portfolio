@@ -50,6 +50,16 @@ export const consoles = {
       [["  update  ", "k"], ["Check Modrinth for newer mod versions…"]],
     ],
   },
+  // metalport's three commands, from its README.
+  metalport: {
+    label: "metalport",
+    kind: "shell",
+    lines: [
+      [["$ ", "p"], ["tools/metalport ", "c"], ["lookup ", "k"], ["\"Bopl Battle\"", "s"], ["          # Steam app ID and depot", "d"]],
+      [["$ ", "p"], ["tools/metalport ", "c"], ["check ", "k"], ["/path/to/Windows/game", "s"], ["   # go/no-go, builds nothing", "d"]],
+      [["$ ", "p"], ["tools/metalport ", "c"], ["port ", "k"], ["/path/to/Windows/game", "s"], ["    # builds ports/<Game>/<Game>.app", "d"]],
+    ],
+  },
   kruoka: {
     label: "k-ruoka-scraper",
     kind: "json",
@@ -81,6 +91,7 @@ export const consoles = {
 
 /** The console each project shows on /portfolio and on its own page. */
 export const projectConsole: Partial<Record<string, keyof typeof consoles>> = {
+  metalport: "metalport",
   "solidtime-cli": "solidtimeDelete",
   mcmove: "mcmove",
   "k-ruoka-scraper": "kruoka",
