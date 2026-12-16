@@ -149,7 +149,7 @@
 
   /* ── Code panel, from the Paper design: an outer card, a header, a framed body.
      Dark values are the design's; light mirrors them. ── */
-  .code {
+  .code, .box {
     --c-outer: #f4f4f4; --c-inner: #ffffff; --c-border: rgb(0 0 0 / 0.08);
     --c-head: #171717; --c-text: #6b6b6b; --c-strong: #171717; --c-num: #a4a4a4; --c-pill: rgb(0 0 0 / 0.04);
     --c-key: #c4432c; --c-str: #3a5bd6; --c-add: #12974a; --c-del: #c4432c;
@@ -161,7 +161,7 @@
     box-shadow: 0 1px 2px #0000000a, 0 8px 24px -12px #0000002e;
     letter-spacing: 0;
   }
-  .dark .code {
+  .dark :is(.code, .box) {
     --c-outer: #171717; --c-inner: #0d0d0d; --c-border: rgb(255 255 255 / 0.1);
     --c-head: #fafafa; --c-text: #a4a4a4; --c-strong: #fafafa; --c-num: #a4a4a4; --c-pill: rgb(250 250 250 / 0.04);
     --c-key: #fd978c; --c-str: #9bb4fe; --c-add: #19db69; --c-del: #fd978c;

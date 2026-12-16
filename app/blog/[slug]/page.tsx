@@ -7,7 +7,7 @@ import rehypeHighlight from "rehype-highlight";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import Link from "next/link";
-import { Definition, Demo, Kbd, Output, P, Pre, Prompt, Shortcuts, Table } from "@/components/MDXComponents";
+import { Definition, Demo, Kbd, Output, P, Pre, Prompt, Quote, Shortcuts, Table } from "@/components/MDXComponents";
 import CopyLink from "@/components/CopyLink";
 import PageHead from "@/components/PageHead";
 import Rows from "@/components/Rows";
@@ -134,7 +134,7 @@ export default async function BlogPostPage({
               ],
             },
           }}
-          components={{ pre: Pre, table: Table, p: P, Kbd, Shortcuts, Definition, Prompt, Demo, Output, Rows }}
+          components={{ pre: Pre, table: Table, p: P, Kbd, Shortcuts, Definition, Quote, Prompt, Demo, Output, Rows }}
         />
       </article>
       {next && (

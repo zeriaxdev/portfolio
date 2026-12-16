@@ -74,25 +74,44 @@
 
   .prose .code { margin-block: 1.5em; }
 
-  /* ── Panels: definition, prompt, demo. Theme-aware twins of the code panel. ── */
-  .panel { margin-block: 1.5em; padding: 6px; border-radius: 14px; background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--rule); }
-  .panel-head { display: flex; align-items: baseline; gap: 0.5em; padding: 0.7em 0.9em; border-radius: 10px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--rule); }
-  .panel-head + .panel-body { margin-block-start: 6px; }
-  .panel-body { padding: 1em 1.1em; border-radius: 10px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--rule); }
-  .panel-foot { display: flex; justify-content: center; margin-block-start: 6px; padding: 0.4em; }
-  .panel-foot .post-btn { background: var(--surface); color: var(--fg); box-shadow: inset 0 0 0 1px var(--rule), 0 1px 2px rgb(0 0 0 / 0.06); }
-  .panel-foot .post-btn:hover { box-shadow: inset 0 0 0 1px var(--fg-faint), 0 1px 2px rgb(0 0 0 / 0.06); }
+  /* ── Boxes: the code panel's card and frame, with the site's type. ── */
+  .box {
+    margin-block: 1.5em; padding: 4px; border-radius: 16px; background: var(--c-outer);
+    box-shadow: 0 1px 2px #0000000a, 0 8px 24px -12px #0000002e; color: var(--c-strong);
+  }
+  .box-frame { border-radius: 12.8px; background: var(--c-inner); box-shadow: inset 0 0 0 1px var(--c-border); padding: 1em 1.1em; }
+  .box-frame + .box-frame { margin-block-start: 4px; }
+  .box-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.75em; min-height: 40px; padding: 6px 12px; color: var(--c-num); font-size: var(--text-sm); }
+  .box-foot:only-of-type { justify-content: center; }
+  .serif { font-family: var(--font-serif), Georgia, serif; font-optical-sizing: auto; letter-spacing: 0; }
 
-  .definition .ipa { color: var(--fg-muted); }
-  .definition ol { list-style: none; padding: 0; margin: 0; counter-reset: def; }
-  .definition li { display: grid; grid-template-columns: 1.6em 1fr; counter-increment: def; }
-  .definition li + li { margin-block-start: 0.4em; }
-  .definition li::before { content: counter(def); color: var(--fg-muted); font-variant-numeric: tabular-nums; }
+  .definition .box-frame:first-child { display: flex; align-items: baseline; gap: 0.6em; }
+  .definition .word { font-size: 1.15em; }
+  .definition .ipa { color: var(--c-num); }
+  .definition ol { list-style: none; padding: 0; margin: 0; counter-reset: def; font-size: 1.05em; line-height: 1.55; }
+  .definition li { display: grid; grid-template-columns: 1.4em 1fr; counter-increment: def; }
+  .definition li + li { margin-block-start: 0.35em; }
+  .definition li::before { content: counter(def); color: var(--c-num); font-variant-numeric: tabular-nums; }
 
-  .prompt .panel-body { font-family: var(--font-mono-override, var(--font-mono)); font-size: 0.85em; line-height: 1.75; letter-spacing: 0; white-space: pre-wrap; }
+  .quote blockquote { margin: 0; padding: 0; border: 0; color: inherit; font-size: 1.35em; line-height: 1.3; text-wrap: pretty; }
+  .quote blockquote::before { content: "“"; margin-inline-start: -0.4em; color: var(--c-num); }
+  .quote blockquote::after { content: "”"; color: var(--c-num); }
+  .quote .by { color: var(--c-strong); }
 
-  .demo .panel-body { display: grid; place-items: center; min-height: 10rem; padding: 2em; }
-  .demo .panel-body > * { width: 100%; }
+  .prompt .box-frame { font-family: ui-monospace, "SF Mono", var(--font-geist-mono), monospace; font-size: 13px; line-height: 22px; color: var(--c-text); white-space: pre-wrap; }
+  .box-btn {
+    display: inline-flex; align-items: center; gap: 0.45em; height: 30px; padding-inline: 0.8em; border: 0; border-radius: 9px;
+    background: var(--c-inner); box-shadow: inset 0 0 0 1px var(--c-border), 0 1px 2px #0000000d;
+    color: var(--c-strong); font: inherit; font-size: var(--text-sm); cursor: pointer; transition: box-shadow 0.2s;
+  }
+  .box-btn:hover { box-shadow: inset 0 0 0 1px var(--c-num), 0 1px 2px #0000000d; }
+  .box-btn svg { width: 14px; height: 14px; }
+
+  .demo .box-frame {
+    display: grid; place-items: center; min-height: 11rem; padding: 2em 1.5em;
+    background-image: radial-gradient(var(--c-border) 1px, transparent 1px); background-size: 16px 16px; background-position: center;
+  }
+  .demo .box-frame > * { width: 100%; }
 
   /* Keyboard keys and shortcut lists. */
   .kbd {

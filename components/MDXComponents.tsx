@@ -46,8 +46,8 @@ export function Pre({ children, ...props }: PreProps) {
 
 export function Table({ children, ...props }: React.ComponentProps<"table">) {
   return (
-    <div className="panel" style={{ overflowX: "auto" }}>
-      <div className="panel-body" style={{ padding: 0 }}>
+    <div className="box">
+      <div className="box-frame" style={{ padding: 0, overflowX: "auto" }}>
         <table {...props}>{children}</table>
       </div>
     </div>
@@ -85,15 +85,32 @@ export function Shortcuts({ items }: { items: [string, string][] }) {
   );
 }
 
-/** A dictionary entry: <Definition word="com·mod·i·ty" ipa="/kəˈmɒdɪti/" senses={["…"]} /> */
+/** A dictionary entry, set in serif: <Definition word="com·mod·i·ty" ipa="/kəˈmɒdɪti/" senses={["…"]} /> */
 export function Definition({ word, ipa, senses }: { word: string; ipa?: string; senses: string[] }) {
   return (
-    <div className="panel definition">
-      <div className="panel-head">{word}{ipa && <span className="ipa">{ipa}</span>}</div>
-      <div className="panel-body">
-        <ol>{senses.map((s) => <li key={s}>{s}</li>)}</ol>
-      </div>
+    <div className="box definition serif">
+      <div className="box-frame"><span className="word">{word}</span>{ipa && <span className="ipa">{ipa}</span>}</div>
+      <div className="box-frame"><ol>{senses.map((s) => <li key={s}>{s}</li>)}</ol></div>
     </div>
+  );
+}
+
+/** A pull quote: <Quote by="Jony Ive" source="As Little Design as Possible">…</Quote> */
+export function Quote({ children, by, source }: { children: React.ReactNode; by: string; source?: string }) {
+  return (
+    <figure className="box quote">
+      <div className="box-frame"><blockquote className="serif">{children}</blockquote></div>
+      <figcaption className="box-foot"><span><span className="by">{by}</span>{source && <> · {source}</>}</span></figcaption>
+    </figure>
+  );
+}
+
+function CopyGlyph() {
+  return (
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden>
+      <rect x="5.5" y="5.5" width="8" height="8" rx="2" />
+      <path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5" />
+    </svg>
   );
 }
 
@@ -102,10 +119,11 @@ export function Prompt({ children, label = "Copy prompt" }: { children: React.Re
   const ref = useRef<HTMLDivElement>(null);
   const { copied, copy } = useCopy();
   return (
-    <div className="panel prompt">
-      <div ref={ref} className="panel-body">{children}</div>
-      <div className="panel-foot">
-        <button type="button" className="post-btn" onClick={() => copy(ref.current?.innerText)}>{copied ? "Copied" : label}</button>
+    <div className="box prompt">
+      <div ref={ref} className="box-frame">{children}</div>
+      <div className="box-foot">
+        <span>Prompt</span>
+        <button type="button" className="box-btn" onClick={() => copy(ref.current?.innerText)}><CopyGlyph />{copied ? "Copied" : label}</button>
       </div>
     </div>
   );
@@ -114,9 +132,9 @@ export function Prompt({ children, label = "Copy prompt" }: { children: React.Re
 /** A frame for live components: <Demo caption="…"><Rows … /></Demo> */
 export function Demo({ children, caption }: { children: React.ReactNode; caption?: string }) {
   return (
-    <figure className="panel demo">
-      <div className="panel-body">{children}</div>
-      {caption && <figcaption>{caption}</figcaption>}
+    <figure className="box demo">
+      <div className="box-frame">{children}</div>
+      {caption && <figcaption className="box-foot" style={{ justifyContent: "center" }}>{caption}</figcaption>}
     </figure>
   );
 }

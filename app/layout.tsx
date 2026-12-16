@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Inter_Tight } from "next/font/google";
+import { Geist_Mono, Inter_Tight, Newsreader } from "next/font/google";
 import ClientShell from "@/components/ClientShell";
 import "./globals.css";
 
 const interTight = Inter_Tight({
   variable: "--font-inter-tight",
   subsets: ["latin"],
+});
+
+// Serif for definitions and quotes only.
+const newsreader = Newsreader({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
 });
 
 const geistMono = Geist_Mono({
@@ -41,7 +48,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${interTight.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${interTight.variable} ${geistMono.variable} ${newsreader.variable}`} suppressHydrationWarning>
       <head>
         {/* Profile verification for accounts no longer listed on the page. */}
         <link rel="me" href="https://mementomori.social/@zeriax" />
