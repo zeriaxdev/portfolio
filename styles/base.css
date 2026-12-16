@@ -56,6 +56,11 @@
     transition: text-decoration-color var(--dur) var(--ease);
   }
   .t-link:hover { text-decoration-color: currentColor; }
+  /* A company name in running text: weight says "link", no underline. */
+  .t-org { color: inherit; font-weight: 500; text-decoration: none; }
+  .t-org:hover { opacity: 0.7; }
+  /* Extra info, not a link: a close dotted underline. */
+  .t-hint { text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 0.12em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); cursor: help; }
 
   .only-dark { display: none !important; }
   .dark .only-light { display: none !important; }

@@ -4,7 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHead from "@/components/PageHead";
 import { Compare, Motion } from "@/components/work/client";
-import { Console, Row } from "@/components/work/parts";
+import { ContactMark } from "@/components/Marks";
+import { Console, Languages, Row } from "@/components/work/parts";
 import Rows from "@/components/Rows";
 import { repoStats } from "@/lib/github";
 import { projects, getProject } from "@/lib/projects";
@@ -32,11 +33,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const gh = await repoStats(project.href);
   const facts = gh
     ? [
-        { name: "Source", note: `github.com/${gh.repo}`, href: project.href },
-        ...(gh.stars > 0 ? [{ name: "Stars", note: String(gh.stars) }] : []),
-        ...(gh.release ? [{ name: "Release", note: gh.release }] : []),
-        ...(gh.language ? [{ name: "Language", note: gh.language }] : []),
-        { name: "Updated", note: month(gh.pushed) },
+        { name: "Source", mark: <ContactMark icon="github" label="" />, note: gh.repo, href: project.href },
+        { name: "Stars", mark: <ContactMark icon="star" label="" />, note: gh.stars > 0 ? String(gh.stars) : "None yet, be the first", href: `${project.href}/stargazers` },
+        ...(gh.release ? [{ name: "Release", mark: <ContactMark icon="tag" label="" />, note: gh.release, href: `${project.href}/releases/latest` }] : []),
+        ...(gh.languages.length ? [{ name: gh.languages.length > 1 ? "Languages" : "Language", mark: <ContactMark icon="code" label="" />, note: <Languages languages={gh.languages} /> }] : []),
+        { name: "Updated", mark: <ContactMark icon="commit" label="" />, note: month(gh.pushed), href: `${project.href}/commits` },
       ]
     : project.href
       ? [{ name: "Site", note: new URL(project.href).hostname.replace(/^www\./, ""), href: project.href }]
@@ -45,7 +46,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <Link href="/portfolio" className="back"><span aria-hidden>←</span> Work</Link>
+      <div className="post-bar"><Link href="/portfolio" className="post-btn"><span aria-hidden>←</span> Work</Link></div>
       <PageHead
         title={project.name}
         lede={project.note}

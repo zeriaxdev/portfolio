@@ -317,8 +317,8 @@ export function getProject(slug: string) {
 }
 
 /** Work experience, newest first. Kept apart from projects. */
-export const experience: { company: string; role: string; years: string; href?: string; home?: boolean }[] = [
-  { company: "DollarDeploy", role: "Product design & customer solutions", years: "2025–now", href: "/portfolio/dollardeploy", home: true },
+export const experience: { company: string; role: string; years: string; href?: string }[] = [
+  { company: "DollarDeploy", role: "Product design & customer solutions", years: "2025–now", href: "/portfolio/dollardeploy" },
   { company: "Startup100", role: "Database and office management", years: "2022", href: "https://startup100.net" },
 ];
 

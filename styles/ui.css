@@ -121,7 +121,6 @@
   }
   .mark svg, .mark img { display: block; height: 100%; width: auto; }
   .mark .pi { width: 100%; height: 100%; } /* Pierre icons: fill the mark box */
-  .mark-mask { display: block; height: 100%; background: currentColor; mask-size: contain; mask-repeat: no-repeat; mask-position: center; -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; -webkit-mask-position: center; }
   .mark img { border-radius: 22%; }
   .mark-glyph { display: inline-block; min-width: 0.75em; margin-inline-end: 0.3em; text-align: center; }
   .rows-contact .mark, .rows-contact .mark-glyph { width: 0.8em; text-align: center; }
@@ -142,8 +141,11 @@
   .page-head.has-logo { display: grid; grid-template-columns: auto 1fr; column-gap: 0.75em; align-items: center; }
   .page-head.has-logo > .head-logo { grid-row: 1 / span 2; width: 2.6lh; height: 2.6lh; }
   .page-head.has-logo > .head-logo img { width: 100%; height: 100%; border-radius: 22%; }
-  .back { display: inline-block; margin-block-end: 1lh; color: var(--fg-muted); text-decoration: none; }
-  .back:hover { color: var(--fg); }
+  /* Language split on project pages, like GitHub's sidebar. */
+  .langs { display: grid; gap: 0.35em; }
+  .langs-bar { display: flex; gap: 2px; height: 6px; border-radius: 3px; overflow: hidden; margin-block-start: 0.55em; max-width: 18rem; }
+  .langs-list { display: flex; flex-wrap: wrap; column-gap: 0.9em; font-size: var(--text-sm); }
+  .langs-list i { display: inline-block; width: 0.5em; height: 0.5em; border-radius: 50%; margin-inline-end: 0.35em; vertical-align: 0.08em; }
   .project-media { margin-block-end: 2lh; }
   .project-shot { display: block; width: 100%; height: auto; border-radius: var(--radius-md); box-shadow: var(--object-ring); }
   .project-text { max-width: 36em; text-wrap: pretty; }

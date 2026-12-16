@@ -61,6 +61,7 @@ export default function RootLayout({
             <link rel="stylesheet" href="/fonts/suisse-trial/trial.css" />
             {/* eslint-disable-next-line @next/next/no-css-tags */}
             <link rel="stylesheet" href="/fonts/trials/trials.css" />
+            <link rel="stylesheet" href="/fonts/trials2/trials.css" />
             {/* eslint-disable-next-line @next/next/no-css-tags */}
             <link rel="stylesheet" href="/fonts/trial/trial.css" />
           </>

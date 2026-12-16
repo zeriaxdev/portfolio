@@ -1,8 +1,8 @@
 import Link from "next/link";
+import Background from "@/components/Background";
 import Clock from "@/components/Clock";
 import { ContactMark, DollarDeployMark } from "@/components/Marks";
 import Rows from "@/components/Rows";
-import { experience } from "@/lib/projects";
 import { contact, listed, projectHref } from "@/lib/work";
 
 export default function Home() {
@@ -11,28 +11,17 @@ export default function Home() {
       <header className="page-head">
         <h1>
           Egor Gaynutdinov, product designer at{" "}
-          <a className="t-link" href="https://dollardeploy.com" target="_blank" rel="noopener noreferrer">
+          <a className="t-org" href="https://dollardeploy.com" target="_blank" rel="noopener noreferrer">
             <DollarDeployMark />DollarDeploy
           </a>{" "}
-          in Helsinki <span className="muted">(<Clock />)</span>.
+          in <span className="t-hint" title="Helsinki, Finland">Helsinki</span> <span className="muted">(<Clock />)</span>.
         </h1>
         <p className="page-lede">
           I also study electricity and automation alongside upper secondary school, and I’ve been writing code since 2021.
         </p>
       </header>
 
-      <section className="section" aria-labelledby="experience">
-        <h2 id="experience" className="section-label">Experience</h2>
-        <Rows
-          items={experience.filter((e) => e.home).map((e) => ({
-            name: e.company,
-            mark: e.company === "DollarDeploy" ? <DollarDeployMark /> : undefined,
-            note: e.role,
-            meta: e.years,
-            href: e.href,
-          }))}
-        />
-      </section>
+      <Background />
 
       <section className="section" aria-labelledby="work">
         <h2 id="work" className="section-label">Selected work</h2>
