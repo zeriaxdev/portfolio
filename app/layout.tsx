@@ -3,8 +3,6 @@ import { Geist_Mono, Inter_Tight } from "next/font/google";
 import ClientShell from "@/components/ClientShell";
 import "./globals.css";
 
-// Inter Tight: the free stand-in for the neo-grotesk. A licensed Söhne
-// replaces it by loading /fonts/trial/trial.css locally (never committed).
 const interTight = Inter_Tight({
   variable: "--font-inter-tight",
   subsets: ["latin"],
@@ -45,21 +43,20 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* Trial fonts are local-only (gitignored folders, test licences). Never linked in production. */}
         {process.env.NEXT_PUBLIC_TRIAL_FONTS === "1" && (
           <>
+            {/* eslint-disable-next-line @next/next/no-css-tags */}
+            <link rel="stylesheet" href="/fonts/suisse-trial/trial.css" />
+            {/* eslint-disable-next-line @next/next/no-css-tags */}
+            <link rel="stylesheet" href="/fonts/trials/trials.css" />
             {/* eslint-disable-next-line @next/next/no-css-tags */}
             <link rel="stylesheet" href="/fonts/trial/trial.css" />
           </>
         )}
-        {process.env.NEXT_PUBLIC_SUISSE_TRIAL_FONTS === "1" && (
-          <>
-            {/* eslint-disable-next-line @next/next/no-css-tags */}
-            <link rel="stylesheet" href="/fonts/suisse-trial/trial.css" />
-          </>
-        )}
       </head>
       <body
-        className={`${interTight.variable} ${geistMono.variable} antialiased font-sans`}
+        className={`${interTight.variable} ${geistMono.variable} antialiased`}
       >
         <ClientShell>{children}</ClientShell>
       </body>

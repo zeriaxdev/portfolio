@@ -15,7 +15,7 @@ export default function PageHead({
 }) {
   return (
     <header className="page-head">
-      <p className="t-label page-label">{label}</p>
+      {label !== title && <p className="t-label page-label">{label}</p>}
       <h1 className="page-title">{title}</h1>
       {lede != null && (typeof lede === "string" ? <p className="page-lede">{lede}</p> : <div className="page-lede">{lede}</div>)}
       {children}

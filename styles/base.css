@@ -27,8 +27,9 @@
   body {
     background: var(--surface);
     color: var(--fg);
-    font-family: var(--font-body-override, var(--font-sans));
-    /* Root only — never per component. */
+    font-family: var(--font-body-override, var(--font-sans-override, var(--font-sans)));
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
