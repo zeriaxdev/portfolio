@@ -1,15 +1,47 @@
 import type { ReactNode } from "react";
-import { createFileTreeIconResolver } from "@pierre/trees";
+/* File icons, done the way DollarDeploy does them (components/app/AppFileTree.tsx):
+   Pierre's icons in a static sprite (public/file-icons, MIT, © The Pierre Computer
+   Company), a light and a dark symbol per icon, picked by file name, then extension. */
+const extensionIcons = new Map([
+  ["conf", "minimal/file-text-duo"],
+  ["css", "complete/lang-css-duo"],
+  ["go", "standard/lang-go"],
+  ["html", "standard/lang-html-duo"],
+  ["js", "complete/lang-javascript-duo"],
+  ["mjs", "complete/lang-javascript-duo"],
+  ["json", "standard/braces"],
+  ["jsx", "complete/react"],
+  ["md", "standard/lang-markdown"],
+  ["mdx", "standard/lang-markdown"],
+  ["py", "standard/lang-python"],
+  ["rs", "standard/lang-rust"],
+  ["sh", "complete/bash-duo"],
+  ["bash", "complete/bash-duo"],
+  ["ts", "complete/lang-typescript-duo"],
+  ["tsx", "complete/react"],
+  ["txt", "minimal/file-text-duo"],
+  ["yaml", "complete/yml"],
+  ["yml", "complete/yml"],
+]);
 
-// Pierre's resolver picks the icon for a file name (package.json → npm, next.config.ts → Next.js).
-const { resolveIcon } = createFileTreeIconResolver({ set: "complete", colored: true });
+const filenameIcons = new Map([
+  [".gitignore", "standard/git"],
+  ["dockerfile", "complete/docker"],
+  ["next.config.js", "complete/nextjs"],
+  ["next.config.ts", "complete/nextjs"],
+  ["package.json", "complete/npm"],
+  ["package-lock.json", "complete/npm"],
+]);
 
-/** A Pierre file icon from the sprite <PierreSprite /> puts on the page. */
 function FileIcon({ name, lang }: { name: string; lang?: string }) {
-  const icon = resolveIcon("file-tree-icon-file", /\.\w+$/.test(name) ? name : `file.${lang || "txt"}`);
+  const file = name.split("/").at(-1)?.toLowerCase() ?? "";
+  const extension = file.match(/\.([^.]+)$/)?.[1] ?? lang ?? "";
+  const icon = filenameIcons.get(file) ?? extensionIcons.get(extension) ?? "complete/file-duo";
+  const symbol = `/file-icons/sprite.svg#${icon.replace("/", "-")}`;
   return (
-    <svg className="code-icon" data-icon={icon.token} width={16} height={16} viewBox={icon.viewBox ?? "0 0 16 16"} aria-hidden>
-      <use href={`#${icon.name}`} />
+    <svg aria-hidden className="code-icon" width={16} height={16} viewBox="0 0 16 16">
+      <use href={`${symbol}-light`} className="only-light-use" />
+      <use href={symbol} className="only-dark-use" />
     </svg>
   );
 }
