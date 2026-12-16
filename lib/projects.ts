@@ -378,7 +378,7 @@ export const experience: { company: string; role: string; years: string; href?: 
 
 /** Education, shown on the Work page. */
 export const education: { school: string; course: string; years: string; href: string }[] = [
-  { school: "Omnia", course: "Electricity & automation, with upper secondary", years: "2024–2027", href: "https://www.omnia.fi" },
+  { school: "Omnia", course: "Electricity & automation, double degree", years: "2024–2027", href: "https://www.omnia.fi" },
 ];
 
 export const groups: { id: Group; label: string }[] = [
