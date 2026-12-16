@@ -131,17 +131,25 @@
   .mark img { border-radius: 22%; }
   .mark .mark-large { display: none; }
   .mark-glyph { display: inline-block; min-width: 0.75em; margin-inline-end: 0.3em; text-align: center; }
+  /* Rows with a logo (Experience, Education) are two lines at every width:
+     name and dates, then the role, with the logo spanning both, like a
+     company list. */
+  .row.has-mark {
+    position: relative; padding-inline-start: calc(1.6lh + 0.6em);
+    grid-template-columns: minmax(0, 1fr) max-content; column-gap: 1em;
+  }
+  .row.has-mark .row-note { grid-row: 2; grid-column: 1 / -1; white-space: normal; }
+  .row.has-mark .row-meta { grid-row: 1; grid-column: 2; }
+  .rows > li:has(.has-mark) + li { margin-block-start: 0.4lh; }
+  .row.has-mark .mark { position: absolute; inset-inline-start: 0; top: 0.2lh; width: 1.6lh; height: 1.6lh; margin: 0; }
+  .row.has-mark .mark > * { width: 100%; height: 100%; }
+  .row.has-mark .mark .mark-small { display: none; }
+  .row.has-mark .mark .mark-large { display: block; }
   .rows-contact .mark, .rows-contact .mark-glyph { width: 0.8em; text-align: center; }
   .rows-contact .mark svg { margin-inline: auto; }
 
   @media (max-width: 36rem) {
     .rows, .rows > li { display: block; }
-    /* Two-line rows on phones: a logo spans both lines, like a company list. */
-    .row.has-mark { position: relative; padding-inline-start: calc(1.6lh + 0.6em); }
-    .row.has-mark .mark { position: absolute; inset-inline-start: 0; top: 0.2lh; width: 1.6lh; height: 1.6lh; margin: 0; }
-    .row.has-mark .mark > * { width: 100%; height: 100%; }
-    .row.has-mark .mark .mark-small { display: none; }
-    .row.has-mark .mark .mark-large { display: block; }
     .row { grid-template-columns: minmax(0, 1fr) max-content; column-gap: 1em; }
     .row-note { grid-row: 2; grid-column: 1 / -1; white-space: normal; }
     .rows > li + li { margin-block-start: 0.4lh; }
