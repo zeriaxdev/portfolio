@@ -38,13 +38,14 @@ function applyFont(fontId: string, scope: FontScope) {
 }
 
 export default function DesignTweaker() {
-  const [font, setFont] = useState("suisse");
+  // null until the stored choice is read, so nothing saves the default over it.
+  const [stored, setFont] = useState<string | null>(null);
+  const font = stored ?? "suisse";
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("zeriax-font");
-      if (saved) setFont(saved);
-    } catch {}
+    let saved: string | null = null;
+    try { saved = localStorage.getItem("zeriax-font"); } catch {}
+    setFont(saved ?? "suisse");
   }, []);
 
   const values = useDialKit(
@@ -65,7 +66,7 @@ export default function DesignTweaker() {
 
   useEffect(() => {
     applyFont(font, values.scope as FontScope);
-    try { localStorage.setItem("zeriax-font", font); } catch {}
+    if (stored) try { localStorage.setItem("zeriax-font", stored); } catch {}
     const root = document.documentElement;
     // Only override a token once its dial moves, so the responsive defaults
     // (17px on phones, 20px on desktop) stay in charge otherwise.
@@ -74,7 +75,7 @@ export default function DesignTweaker() {
     set("--text-base", values.bodySize, 1.25, "rem");
     set("--leading", values.leading, 1.3, "");
     set("--tracking", values.tracking, 0, "em");
-  }, [font, values.scope, values.bodySize, values.leading, values.tracking]);
+  }, [font, stored, values.scope, values.bodySize, values.leading, values.tracking]);
 
   return (
     <>

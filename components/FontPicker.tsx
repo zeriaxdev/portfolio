@@ -28,7 +28,7 @@ export const FONT_OPTIONS: FontOption[] = [
   { id: "matter", label: "Matter", family: '"Matter Trial", ui-sans-serif, system-ui, sans-serif', group: "Displaay" },
   { id: "season", label: "Season Sans", family: '"Season Sans Trial", ui-sans-serif, system-ui, sans-serif', group: "Displaay" },
   { id: "roobert", label: "Roobert", family: '"Roobert Trial", ui-sans-serif, system-ui, sans-serif', group: "Displaay" },
-  { id: "neue-montreal", label: "Neue Montreal (download)", family: '"PP Neue Montreal", "PPNeueMontreal", ui-sans-serif, system-ui, sans-serif', group: "To download" },
+  { id: "neue-montreal", label: "Neue Montreal", family: '"Neue Montreal Trial", ui-sans-serif, system-ui, sans-serif', group: "Pangram" },
   { id: "euclid-circular", label: "Euclid Circular (download)", family: '"Euclid Circular A", "Euclid Circular A Trial", ui-sans-serif, system-ui, sans-serif', group: "To download" },
   { id: "britti-sans", label: "Britti Sans", family: '"Britti Sans Trial", "Britti Sans", ui-sans-serif, system-ui, sans-serif', group: "Trials" },
   { id: "gt-america", label: "GT America", family: '"GT America Trial", ui-sans-serif, system-ui, sans-serif', group: "GT Trials" },
