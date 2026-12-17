@@ -11,6 +11,7 @@ export const metadata: Metadata = pageMeta({
   title: "CV",
   description: "CV of Egor Gaynutdinov: product designer at DollarDeploy in Helsinki.",
   path: "/cv",
+  image: "/cv/opengraph-image",
 });
 
 const ICONS: Record<string, { path: string; hex: string }> = {

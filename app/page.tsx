@@ -1,9 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMeta } from "@/lib/meta";
 import Background from "@/components/Background";
 import Clock from "@/components/Clock";
 import { ContactMark, DollarDeployMark } from "@/components/Marks";
 import Rows from "@/components/Rows";
 import { contact, listed, projectHref } from "@/lib/work";
+
+export const metadata: Metadata = pageMeta({
+  title: "Egor Gaynutdinov",
+  description: "Egor Gaynutdinov (zeriax): product designer at DollarDeploy in Helsinki, and side projects.",
+  path: "/",
+});
 
 export default function Home() {
   return (

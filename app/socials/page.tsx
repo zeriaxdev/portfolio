@@ -9,6 +9,7 @@ export const metadata: Metadata = pageMeta({
   title: "Contact",
   description: "Email, LinkedIn, GitHub, X and Bluesky for Egor Gaynutdinov (zeriax).",
   path: "/socials",
+  image: "/socials/opengraph-image",
 });
 
 export default function Contact() {

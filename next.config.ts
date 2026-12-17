@@ -6,6 +6,10 @@ import { withEsqia } from "esqia/next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  // og:video files and their stills are named by content (scripts/og-video.mjs), so they never change.
+  async headers() {
+    return [{ source: "/og/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }];
+  },
   // Let the phone reach the dev server by the Mac's name (dev only).
   allowedDevOrigins: ["santaclara", "santaclara.local"],
 };

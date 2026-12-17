@@ -10,6 +10,7 @@ export const metadata: Metadata = pageMeta({
   title: "Work",
   description: "Product design at DollarDeploy, and smaller side projects by Egor Gaynutdinov.",
   path: "/portfolio",
+  image: "/portfolio/opengraph-image",
 });
 
 
