@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist_Mono, Inter, Newsreader } from "next/font/google";
 import ClientShell from "@/components/ClientShell";
 import DevEsqia from "@/components/DevEsqia";
+import { canEdit } from "@/lib/can-edit";
 import "./globals.css";
 
 // Fallback for Suisse: same x-height and cap height; Inter Tight ran ~7% narrower.
@@ -48,7 +49,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -75,8 +76,8 @@ export default function RootLayout({
           dropped every font to system-ui). */}
       <body className="antialiased">
         <ClientShell>{children}</ClientShell>
-        {/* Edit posts on the page in dev: ⌘⌥E. */}
-        <DevEsqia />
+        {/* Edit posts on the page in dev: ⌘⌥E. Not over Tailscale Funnel (lib/can-edit.ts). */}
+        {(await canEdit()) && <DevEsqia />}
       </body>
     </html>
   );

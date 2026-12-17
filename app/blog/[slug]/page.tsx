@@ -5,6 +5,7 @@ import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
 import CopyLink from "@/components/CopyLink";
 import PostSettings from "@/components/PostSettings";
+import { canEdit } from "@/lib/can-edit";
 import PageHead from "@/components/PageHead";
 import Toc from "@/components/Toc";
 
@@ -77,7 +78,7 @@ export default async function BlogPostPage({
       <div className="post-bar">
         <Link href="/blog" className="post-btn"><span aria-hidden>←</span> Writing</Link>
         <span className="post-bar-end">
-          {process.env.NODE_ENV === "development" && (
+          {(await canEdit()) && (
             <PostSettings slug={post.slug} meta={{ title: post.title, date: post.date, description: post.description, draft: post.draft }} />
           )}
           <CopyLink />

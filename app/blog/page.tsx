@@ -4,6 +4,7 @@ import NewPost from "@/components/NewPost";
 import PageHead from "@/components/PageHead";
 import Rows from "@/components/Rows";
 import { getBlogPosts } from "@/lib/blog";
+import { canEdit } from "@/lib/can-edit";
 
 export const metadata: Metadata = pageMeta({
   title: "Writing",
@@ -11,13 +12,13 @@ export const metadata: Metadata = pageMeta({
   path: "/blog",
 });
 
-export default function BlogPage() {
+export default async function BlogPage() {
   const posts = getBlogPosts();
   return (
     <>
       <div className="blog-head">
         <PageHead title="Writing" />
-        {process.env.NODE_ENV === "development" && <NewPost />}
+        {(await canEdit()) && <NewPost />}
       </div>
       {posts.length === 0 ? (
         <p className="project-section-text">Nothing here yet. Posts will show up here once they’re published.</p>

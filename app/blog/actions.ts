@@ -3,10 +3,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { canEdit } from "@/lib/can-edit";
 
 /** Dev only: create content/blog/<slug>.mdx with frontmatter and return the slug. */
 export async function createPost(title: string): Promise<{ slug?: string; error?: string }> {
-  if (process.env.NODE_ENV !== "development") return { error: "Posts are created in dev only." };
+  if (!(await canEdit())) return { error: "Posts are created in dev only." };
   const clean = title.trim().slice(0, 120);
   if (!clean) return { error: "Give it a title." };
   const base =
@@ -30,7 +31,7 @@ export type PostMeta = { title: string; date: string; description: string; draft
 
 /** Dev only: rewrite a post's frontmatter, keeping its body and any other fields. */
 export async function updatePost(slug: string, meta: PostMeta): Promise<{ error?: string }> {
-  if (process.env.NODE_ENV !== "development") return { error: "Posts are edited in dev only." };
+  if (!(await canEdit())) return { error: "Posts are edited in dev only." };
   const file = fileOf(slug);
   if (!fs.existsSync(file)) return { error: "That post is gone." };
   if (!meta.title.trim()) return { error: "Give it a title." };
@@ -47,7 +48,7 @@ export async function updatePost(slug: string, meta: PostMeta): Promise<{ error?
 
 /** Dev only: move a post to content/.trash (gitignored) instead of deleting it outright. */
 export async function trashPost(slug: string): Promise<{ error?: string }> {
-  if (process.env.NODE_ENV !== "development") return { error: "Posts are deleted in dev only." };
+  if (!(await canEdit())) return { error: "Posts are deleted in dev only." };
   const file = fileOf(slug);
   if (!fs.existsSync(file)) return { error: "That post is gone." };
   const trash = path.join(process.cwd(), "content/.trash");
