@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import PageHead from "@/components/PageHead";
 import { Compare, Motion } from "@/components/work/client";
 import { ContactMark } from "@/components/Marks";
+import Marquee from "@/components/Marquee";
 import { Console, Languages, Row } from "@/components/work/parts";
 import Rows, { type RowItem } from "@/components/Rows";
 import { repoStats } from "@/lib/github";
@@ -41,7 +42,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         gh.latest
           ? { name: "Latest", mark: <ContactMark icon="commit" label="" />, note: (
               <span className="commit">
-                <span className="commit-msg">{gh.latest.message}</span>
+                <Marquee className="commit-msg">{gh.latest.message}</Marquee>
                 {gh.latest.additions != null && gh.latest.deletions != null && (
                   <span className="diffstat" aria-label={`${gh.latest.additions} lines added, ${gh.latest.deletions} removed`}>
                     <span className="diffstat-add">+{gh.latest.additions}</span>

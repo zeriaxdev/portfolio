@@ -64,15 +64,6 @@ async function renders(family: string) {
   );
 }
 
-/* Rough licence cost for a personal site, from the foundries' own pages
-   (Dec 2026). "?" = not published or unconfirmed; ask the foundry. */
-const PRICE: Record<string, string> = {
-  suisse: "student 50 CHF?", inter: "free", system: "free", sohne: "Klim, $$$",
-  "neue-montreal": "free personal", "euclid-circular": "student 50 CHF?",
-  Dinamo: "student pack €55?", Klim: "paid, by pageviews", Displaay: "paid", Trials: "paid", "GT Trials": "paid",
-};
-const priceOf = (f: FontOption) => PRICE[f.id] ?? PRICE[f.group] ?? "";
-
 export function fontFamilyForId(id: string) {
   return FONT_OPTIONS.find((f) => f.id === id)?.family ?? FONT_OPTIONS[0].family;
 }
@@ -118,18 +109,20 @@ export function FontPicker({
   const current = FONT_OPTIONS.find((f) => f.id === value) ?? FONT_OPTIONS[0];
 
   return (
-    <div ref={ref} style={{ position: "fixed", left: 16, bottom: 16, zIndex: 9999, fontFamily: "ui-sans-serif, system-ui, sans-serif" }}>
+    <div ref={ref} /* Sits just right of Next's "N" badge (bottom-left), dressed like the other dev toolbars. */
+      style={{ position: "fixed", left: 68, bottom: 20, zIndex: 9999, fontFamily: "ui-sans-serif, system-ui, sans-serif" }}>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         style={{
-          background: "rgba(255,255,255,0.92)", color: "#111", border: "1px solid rgba(0,0,0,0.12)",
-          borderRadius: 10, padding: "8px 12px", fontSize: 12, lineHeight: 1.2, cursor: "pointer",
-          boxShadow: "0 4px 16px rgba(0,0,0,0.08)", backdropFilter: "blur(8px)", maxWidth: 260,
+          display: "flex", alignItems: "center", gap: 6, height: 36, padding: "0 14px",
+          background: "#1b1b1b", color: "#ededed", border: "1px solid rgba(255,255,255,0.1)",
+          borderRadius: 999, fontSize: 12.5, lineHeight: 1, cursor: "pointer",
+          boxShadow: "0 8px 24px rgba(0,0,0,0.25)", maxWidth: 280, whiteSpace: "nowrap",
         }}
         title="Font picker"
       >
-        <span style={{ opacity: 0.6 }}>Font: </span>
+        <span style={{ opacity: 0.5 }}>Aa</span>
         <span style={{ fontFamily: current.family }}>{current.label}</span>
       </button>
 
@@ -138,19 +131,20 @@ export function FontPicker({
           style={{
             position: "absolute", left: 0, bottom: "calc(100% + 8px)", width: 320, maxHeight: 420,
             overflow: "hidden", display: "flex", flexDirection: "column",
-            background: "rgba(255,255,255,0.96)", color: "#111", border: "1px solid rgba(0,0,0,0.12)",
-            borderRadius: 12, boxShadow: "0 12px 32px rgba(0,0,0,0.14)", backdropFilter: "blur(10px)",
+            background: "#1b1b1b", color: "#ededed", border: "1px solid rgba(255,255,255,0.1)",
+            borderRadius: 16, boxShadow: "0 16px 40px rgba(0,0,0,0.35)",
           }}
         >
-          <div style={{ padding: 10, borderBottom: "1px solid rgba(0,0,0,0.08)" }}>
+          <div style={{ padding: 8, borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
             <input
               ref={inputRef}
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="Search fonts..."
+              placeholder="Search fonts…"
+              autoComplete="off" data-1p-ignore data-lpignore="true" data-bwignore
               style={{
-                width: "100%", padding: "8px 10px", fontSize: 12, borderRadius: 8,
-                border: "1px solid rgba(0,0,0,0.14)", outline: "none", background: "#fff", color: "#111",
+                width: "100%", padding: "8px 10px", fontSize: 13, borderRadius: 10,
+                border: "1px solid rgba(255,255,255,0.08)", outline: "none", background: "#111", color: "#ededed",
               }}
             />
           </div>
@@ -166,16 +160,16 @@ export function FontPicker({
                   style={{
                     display: "flex", width: "100%", textAlign: "left", alignItems: "baseline", justifyContent: "space-between",
                     gap: 10, padding: "9px 10px", border: 0, borderRadius: 8, cursor: "pointer",
-                    background: active ? "rgba(0,0,0,0.06)" : "transparent", color: "#111",
+                    background: active ? "rgba(255,255,255,0.08)" : "transparent", color: "#ededed",
                   }}
                 >
                   <span style={{ fontFamily: f.family, fontSize: 15, lineHeight: 1.2, opacity: missing.has(f.id) ? 0.35 : 1 }}>{f.label}</span>
-                  <span style={{ fontSize: 10, opacity: 0.45, flexShrink: 0 }}>{missing.has(f.id) ? "not installed" : [f.group, priceOf(f)].filter(Boolean).join(" · ")}</span>
+                  <span style={{ fontSize: 10, opacity: 0.45, flexShrink: 0 }}>{missing.has(f.id) ? "not installed" : f.group}</span>
                 </button>
               );
             })}
           </div>
-          <div style={{ padding: "8px 10px", borderTop: "1px solid rgba(0,0,0,0.08)", fontSize: 10, opacity: 0.55 }}>
+          <div style={{ padding: "8px 10px", borderTop: "1px solid rgba(255,255,255,0.08)", fontSize: 10, opacity: 0.5 }}>
             Greyed fonts aren’t installed: put the trial .otf in ~/Library/Fonts. Trials stay local-only.
           </div>
         </div>

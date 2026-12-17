@@ -166,10 +166,35 @@
   .project-section { margin-block-start: 2.5lh; }
   .project-section-text { color: var(--fg-muted); margin-block-end: 0.75lh; max-width: 38em; }
 
-  /* Latest commit: message, a split +/- pill like a diff summary, date. */
+  /* Latest commit: the message fills the line up to a split +/- pill and the date. */
   .commit { display: flex; align-items: baseline; gap: 0.6em; min-width: 0; }
-  .commit-msg { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .commit-msg { flex: 1 1 auto; }
   .commit-date { flex-shrink: 0; font-size: var(--text-sm); }
+  /* The note's hover underline would run under the pill and date too: keep it on the message only. */
+  .rows-contact .row-note:has(.commit) { text-decoration: none; }
+  .rows-contact a.row:is(:hover, :focus-visible) .commit-msg .marquee-track { text-decoration: underline 1px currentColor; text-underline-offset: 0.17em; }
+
+  /* Marquee (components/Marquee.tsx): a too-long line fades at the end, then
+     glides to its end and back. The fades slide in and out with it. */
+  @property --fl { syntax: "<length>"; inherits: false; initial-value: 0px; }
+  @property --fr { syntax: "<length>"; inherits: false; initial-value: 0px; }
+  .marquee { display: block; min-width: 0; overflow: hidden; white-space: nowrap; }
+  .marquee-track { display: inline-block; }
+  .marquee[data-overflow] {
+    --fr: 1.5em;
+    mask-image: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .marquee[data-overflow] { animation: marquee-fade var(--t) ease-in-out 2s infinite alternate both; }
+    .marquee[data-overflow] .marquee-track { animation: marquee-move var(--t) ease-in-out 2s infinite alternate both; }
+  }
+  @keyframes marquee-move { to { transform: translateX(calc(-1 * var(--d))); } }
+  @keyframes marquee-fade {
+    0% { --fl: 0px; --fr: 1.5em; }
+    12% { --fl: 1.5em; }
+    88% { --fr: 1.5em; }
+    100% { --fl: 1.5em; --fr: 0px; }
+  }
   .diffstat { display: inline-flex; flex-shrink: 0; align-self: center; border-radius: 0.4em; overflow: hidden; font-size: var(--text-sm); font-variant-numeric: tabular-nums; line-height: 1.5; }
   .diffstat > span { padding-inline: 0.45em; }
   .diffstat-add { color: #12974a; background: rgb(18 151 74 / 0.12); }
