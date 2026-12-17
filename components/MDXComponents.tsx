@@ -18,11 +18,38 @@ function useCopy() {
 }
 
 type PreProps = React.ComponentProps<"pre"> & {
+  "data-box"?: string; "data-raw"?: string;
   "data-title"?: string; "data-diff"?: string; "data-add"?: string; "data-del"?: string; "data-unchanged"?: string;
 };
 
 /** Fenced code in the panel. ```ts title="next.config.ts" names it; ```diff shows +/− columns. */
+/** ```quote / ```definition / ```prompt blocks, written as code so Esqia can edit them.
+    quote: the text, then a last line "— Who · Where".
+    definition: "word /ipa/", then one meaning per line.
+    prompt: the text. */
+function CodeBox({ kind, raw }: { kind: string; raw: string }) {
+  const lines = raw.split("\n").map((l) => l.trim()).filter(Boolean);
+  if (kind === "definition") {
+    const [head = "", ...senses] = lines;
+    const m = /^(.*?)\s*(\/.*\/)?$/.exec(head);
+    return <Definition word={m?.[1] ?? head} ipa={m?.[2]} senses={senses.map((s) => s.replace(/^(\d+[.)]|[-–•])\s*/, ""))} />;
+  }
+  if (kind === "quote") {
+    const last = lines.at(-1) ?? "";
+    const credit = /^(—|–|--)\s*/.test(last) ? last.replace(/^(—|–|--)\s*/, "") : "";
+    const body = (credit ? lines.slice(0, -1) : lines).join(" ");
+    const [by, ...rest] = credit.split(/\s+·\s+|,\s+/);
+    return <Quote by={by} source={rest.join(", ") || undefined}>{body}</Quote>;
+  }
+  return <Prompt>{lines.join("\n")}</Prompt>;
+}
+
 export function Pre({ children, ...props }: PreProps) {
+  if (props["data-box"]) return <CodeBox kind={props["data-box"]} raw={props["data-raw"] ?? ""} />;
+  return <CodePre {...props}>{children}</CodePre>;
+}
+
+function CodePre({ children, ...props }: PreProps) {
   const ref = useRef<HTMLPreElement>(null);
   const { copied, copy } = useCopy();
   // The <code> element; tools like Esqia can add text nodes beside it in dev.

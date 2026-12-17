@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import NewPost from "@/components/NewPost";
 import PageHead from "@/components/PageHead";
 import Rows from "@/components/Rows";
 import { getBlogPosts } from "@/lib/blog";
@@ -13,6 +14,7 @@ export default function BlogPage() {
   return (
     <>
       <PageHead title="Writing" />
+      {process.env.NODE_ENV === "development" && <div className="post-bar"><NewPost /></div>}
       <Rows
         items={posts.map((post) => ({
           name: post.title,

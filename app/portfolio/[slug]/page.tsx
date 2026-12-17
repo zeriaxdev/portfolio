@@ -6,7 +6,7 @@ import PageHead from "@/components/PageHead";
 import { Compare, Motion } from "@/components/work/client";
 import { ContactMark } from "@/components/Marks";
 import { Console, Languages, Row } from "@/components/work/parts";
-import Rows from "@/components/Rows";
+import Rows, { type RowItem } from "@/components/Rows";
 import { repoStats } from "@/lib/github";
 import { projects, getProject } from "@/lib/projects";
 import { consoles, ddCase, hidden, pricingMotion, projectConsole } from "@/lib/work";
@@ -32,7 +32,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
   const key = projectConsole[project.slug];
   const gh = await repoStats(project.href);
-  const facts = gh
+  const facts: RowItem[] = gh
     ? [
         { name: "Source", mark: <ContactMark icon="github" label="" />, note: gh.repo, href: project.href },
         { name: "Stars", mark: <ContactMark icon="star" label="" />, note: gh.stars > 0 ? String(gh.stars) : "None yet, be the first", href: `${project.href}/stargazers` },
@@ -45,6 +45,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     : project.href
       ? [{ name: "Site", note: new URL(project.href).hostname.replace(/^www\./, ""), href: project.href }]
       : [];
+  for (const l of project.links ?? []) facts.push({ name: l.name, note: l.note, href: l.href, mark: l.icon ? <ContactMark icon={l.icon} label="" /> : undefined });
   const isDD = project.slug === "dollardeploy";
 
   return (

@@ -25,7 +25,7 @@ const withMDX = createMDX({
     ],
     rehypePlugins: [
       local("rehype-code-title.mjs"),
-      "rehype-highlight",
+      ["rehype-highlight", { plainText: ["quote", "definition", "prompt"] }],
       local("rehype-code-lines.mjs"),
       local("rehype-kbd.mjs"),
       "rehype-slug",
@@ -34,13 +34,21 @@ const withMDX = createMDX({
   },
 });
 
-// Esqia edits headings, paragraphs, lists and code on the page. Components are
-// blocks it can move but not edit, so they're offered as "/" snippets instead.
+// Esqia edits headings, paragraphs, lists and code on the page; components are
+// blocks it can only move. So the boxes are written as code blocks with a
+// special language (rendered as boxes by lib/mdx), shortcuts as a list, and
+// these "/" snippets insert them ready to edit. A code block's file name lives
+// in the fence (title="…"), which Esqia keeps but can't edit: pick the snippet
+// with the right name, or change it in the .mdx file.
+const fence = (lang: string, body: string, meta = "") => "```" + lang + (meta ? " " + meta : "") + "\n" + body + "\n```";
 const snippets = [
-  { name: "Definition", source: '<Definition word="word" ipa="/wɜːd/" senses={["First meaning.", "Second meaning."]} />' },
-  { name: "Quote", source: '<Quote by="Who" source="Where">The quote.</Quote>' },
-  { name: "Prompt", source: "<Prompt>The prompt to copy.</Prompt>" },
-  { name: "Shortcuts", source: '<Shortcuts items={[["Open the menu", "⌘ K"]]} />' },
+  { name: "Code: TypeScript file", source: fence("ts", "export const example = true;", 'title="example.ts"') },
+  { name: "Code: shell", source: fence("bash", "npm install") },
+  { name: "Code: diff", source: fence("diff", ' unchanged line\n-removed line\n+added line', 'title="file.ts"') },
+  { name: "Quote", source: fence("quote", "The quote.\n— Who · Where") },
+  { name: "Definition", source: fence("definition", "word /wɜːd/\nFirst meaning.\nSecond meaning.") },
+  { name: "Prompt", source: fence("prompt", "The prompt to copy.") },
+  { name: "Shortcuts", source: "- Open the menu `kbd:⌘ K`\n- Edit the page `kbd:⌘ ⌥ E`" },
   { name: "Output", source: '<Output name="mcmove" />' },
   { name: "Demo", source: '<Demo caption="What this shows">\n  <Rows items={[{ name: "Name", note: "Note", meta: "Meta" }]} />\n</Demo>' },
 ];

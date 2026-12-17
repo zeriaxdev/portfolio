@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { IconAt, IconBrandGithub, IconBrandTwitterX, IconCode, IconCommit, IconGlobe, IconKey, IconStar, IconTag } from "@pierre/icons";
+import { IconAt, IconBrandGithub, IconBrandTwitterX, IconCode, IconCommit, IconExtensions, IconGlobe, IconKey, IconStar, IconTag } from "@pierre/icons";
 import { siBluesky } from "simple-icons";
 
 /** An inline logo that sits in running text like a capital letter.
@@ -66,7 +66,7 @@ export function AppMark({ light, dark, label }: { light: string; dark: string; l
 export function ContactMark({ icon, label }: { icon: string; label: string }) {
   const pierre: Record<string, React.ComponentType<{ size?: string | number }>> = {
     email: IconAt, github: IconBrandGithub, x: IconBrandTwitterX, pgp: IconKey,
-    star: IconStar, tag: IconTag, site: IconGlobe, code: IconCode, commit: IconCommit,
+    star: IconStar, tag: IconTag, site: IconGlobe, extension: IconExtensions, code: IconCode, commit: IconCommit,
   };
   const P = pierre[icon];
   if (P) return <Mark label={label}><P size="1em" /></Mark>;

@@ -19,6 +19,8 @@ export interface Project {
   /** Drafted from the repo README. A project without one has no detail page. */
   overview?: string;
   highlights?: string[];
+  /** Extra fact rows for the page foot, e.g. a private repo or a store listing that isn't live yet. */
+  links?: { name: string; note: string; href?: string; icon?: string }[];
   /** Extra headed parts for projects with more to say: text, rows, or both. */
   sections?: { title: string; text?: string; rows?: { name: string; note: string; meta?: string }[] }[];
 }
@@ -88,6 +90,10 @@ export const projects: Project[] = [
       "Sans, serif or mono, seven text sizes, five line spacings and three column widths",
       "A topic map of the articles around the one you’re reading, and related reads at the end",
       "Citations, short links, QR, PDF and Wikidata in one Tools column",
+    ],
+    links: [
+      { name: "Chrome Web Store", note: "Coming soon", icon: "extension" },
+      { name: "Source", note: "Private for now", icon: "github" },
     ],
   },
   {
