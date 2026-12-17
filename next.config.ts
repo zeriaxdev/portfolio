@@ -27,10 +27,22 @@ const withMDX = createMDX({
       local("rehype-code-title.mjs"),
       "rehype-highlight",
       local("rehype-code-lines.mjs"),
+      local("rehype-kbd.mjs"),
       "rehype-slug",
       ["rehype-autolink-headings", { behavior: "wrap", properties: { className: ["heading-anchor"] } }],
     ],
   },
 });
 
-export default withDialKit(withEsqia(withMDX(nextConfig)));
+// Esqia edits headings, paragraphs, lists and code on the page. Components are
+// blocks it can move but not edit, so they're offered as "/" snippets instead.
+const snippets = [
+  { name: "Definition", source: '<Definition word="word" ipa="/wɜːd/" senses={["First meaning.", "Second meaning."]} />' },
+  { name: "Quote", source: '<Quote by="Who" source="Where">The quote.</Quote>' },
+  { name: "Prompt", source: "<Prompt>The prompt to copy.</Prompt>" },
+  { name: "Shortcuts", source: '<Shortcuts items={[["Open the menu", "⌘ K"]]} />' },
+  { name: "Output", source: '<Output name="mcmove" />' },
+  { name: "Demo", source: '<Demo caption="What this shows">\n  <Rows items={[{ name: "Name", note: "Note", meta: "Meta" }]} />\n</Demo>' },
+];
+
+export default withDialKit(withEsqia(withMDX(nextConfig), { snippets }));
