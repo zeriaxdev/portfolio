@@ -212,22 +212,67 @@ export const projects: Project[] = [
     tags: ["C", "Godot", "macOS"],
     overview:
       "Buckshot Roulette is Windows-only on Steam. This installer takes the copy you already own and builds a native Mac app from it on your own Mac: Metal graphics, the Steam overlay, invites, achievements and online lobbies with Windows players, no Wine or CrossOver. There are no game files in the download, and the game checks with Steam that you own it every time it starts.",
-    highlights: [
-      "One double-click installer: it fetches the Windows depot through Steam's console, ports the game to Godot 4.4 and signs the app on your Mac",
-      "An optional Play button in Steam, added to that one game's entry and nothing else",
-      "Updates itself from GitHub releases; your old app stays until the new one is built and checked",
-      "A practice table against three bots that never touches Steam or your saves",
-    ],
+    walkthrough: {
+      title: "What the installer does",
+      intro: "One double-click, about two minutes. Everyone builds their own copy from the game they already own, so nothing in the download is the game.",
+      diagram: {
+        label: "Install Buckshot Roulette.command",
+        lines: [
+          "own the game?     y",
+          "steam console  ►  download_depot",
+          "build tools    ►  Godot 4.4, GodotSteam",
+          "game data      ►  fixes + MAC page",
+          "Steam library  ►  Play button",
+          "~/Applications ►  Buckshot Roulette.app",
+        ],
+      },
+      steps: [
+        {
+          title: "Check you own it",
+          text: "The installer asks first, and the finished game asks Steam again every time it starts, quitting if your account doesn’t own Buckshot Roulette. A courtesy check, not DRM.",
+          lines: [0],
+          stat: { value: "0", label: "game files in the download" },
+        },
+        {
+          title: "Get the Windows build from Steam",
+          text: "The first time, it opens Steam’s console and shows one line to paste. Steam downloads the Windows depot to your own Mac.",
+          lines: [1],
+          stat: { value: "~800 MB", label: "Windows depot, from your Steam account" },
+        },
+        {
+          title: "Fetch the build tools",
+          text: "Godot 4.4 and the official GodotSteam plug-in, checked against their checksums and cached, so later builds skip this step.",
+          lines: [2],
+          stat: { value: "~250 MB", label: "once, the first time" },
+        },
+        {
+          title: "Build the Mac app",
+          text: "The game’s scenes, models, textures and audio stay as shipped. It adds Godot 4.4 fixes for a few scripts, the table’s rendering and scene-change crashes, plus a MAC page in Options with an FPS limit and Fill Screen.",
+          lines: [3],
+          stat: { value: "4.1 → 4.4", label: "Godot version, for a native Metal renderer" },
+        },
+        {
+          title: "Add a Play button to Steam",
+          text: "Optional. Steam lists the game as Windows-only, so it shows Install on a Mac; the installer adds a Mac launch option to this one game’s entry and touches nothing else.",
+          lines: [4],
+        },
+        {
+          title: "Play, and update later",
+          text: "The app lands in your Applications folder. Running the installer again checks GitHub for a newer version, and your old app stays until the new one is built and checked.",
+          lines: [5],
+        },
+      ],
+    },
     sections: [
       {
         title: "What the installer adds",
-        text: "The game's scenes, models, textures and audio stay exactly as shipped.",
+        text: "The game’s scenes, models, textures and audio stay exactly as shipped.",
         rows: [
           { name: "Steam", note: "The official GodotSteam plug-in", meta: "Overlay, lobbies" },
-          { name: "Ownership check", note: "Asks Steam you own the game, every start", meta: "Courtesy, not DRM" },
-          { name: "Godot 4.4 fixes", note: "Scripts, table rendering, scene-change crashes", meta: "Metal" },
-          { name: "MAC page", note: "FPS limit and counter, Fill Screen for 16:10", meta: "Options" },
-          { name: "Discord", note: "Shows you playing Buckshot Roulette", meta: "Status" },
+          { name: "Ownership check", note: "Asks Steam at every start", meta: "Not DRM" },
+          { name: "Godot 4.4 fixes", note: "Scripts, rendering, crashes", meta: "Metal" },
+          { name: "MAC page", note: "FPS limit, Fill Screen for 16:10", meta: "Options" },
+          { name: "Discord", note: "Shows you playing", meta: "Status" },
         ],
       },
     ],
