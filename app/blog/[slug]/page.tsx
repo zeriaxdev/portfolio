@@ -1,31 +1,10 @@
 import { getBlogPost, getBlogPosts } from "@/lib/blog";
-import { MDXRemote } from "next-mdx-remote/rsc";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import remarkGfm from "remark-gfm";
-import rehypeHighlight from "rehype-highlight";
-import rehypeSlug from "rehype-slug";
-import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import Link from "next/link";
-import { Definition, Demo, Kbd, Output, P, Pre, Prompt, Quote, Shortcuts, Table } from "@/components/MDXComponents";
 import CopyLink from "@/components/CopyLink";
 import PageHead from "@/components/PageHead";
-import Rows from "@/components/Rows";
 import Toc from "@/components/Toc";
-import { rehypeCodeLines } from "@/lib/code-lines";
-
-/** ```ts title="next.config.ts" → data-title on the <pre>, read by Pre for the panel header. */
-function rehypeCodeTitle() {
-  type Node = { tagName?: string; properties?: Record<string, unknown>; data?: { meta?: string }; children?: Node[] };
-  return (tree: Node) => {
-    const walk = (node: Node) => {
-      const title = node.tagName === "pre" ? node.children?.[0]?.data?.meta?.match(/title="([^"]+)"/)?.[1] : undefined;
-      if (title) node.properties = { ...node.properties, "data-title": title };
-      node.children?.forEach(walk);
-    };
-    walk(tree);
-  };
-}
 
 export async function generateStaticParams() {
   const posts = getBlogPosts();
@@ -80,6 +59,9 @@ export default async function BlogPostPage({
     notFound();
   }
 
+  // Compiled by @next/mdx (plugins in next.config.ts, components in mdx-components.tsx).
+  const { default: Post } = await import(`@/content/blog/${post.slug}.mdx`);
+
   const posts = getBlogPosts();
   const next = posts[posts.findIndex((p) => p.slug === post.slug) + 1];
 
@@ -118,24 +100,7 @@ export default async function BlogPostPage({
       />
       <Toc />
       <article className="prose">
-        <MDXRemote
-          source={post.content}
-          options={{
-            // Posts are our own files: allow props like items={[…]}; dangerous JS stays blocked.
-            blockJS: false,
-            mdxOptions: {
-              remarkPlugins: [remarkGfm],
-              rehypePlugins: [
-                rehypeCodeTitle,
-                rehypeHighlight,
-                rehypeCodeLines,
-                rehypeSlug,
-                [rehypeAutolinkHeadings, { behavior: "wrap", properties: { className: ["heading-anchor"] } }],
-              ],
-            },
-          }}
-          components={{ pre: Pre, table: Table, p: P, Kbd, Shortcuts, Definition, Quote, Prompt, Demo, Output, Rows }}
-        />
+        <Post />
       </article>
       {next && (
         <Link href={`/blog/${next.slug}`} className="post-next">

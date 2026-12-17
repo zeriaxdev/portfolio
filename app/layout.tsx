@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Inter, Newsreader } from "next/font/google";
 import ClientShell from "@/components/ClientShell";
+import DevEsqia from "@/components/DevEsqia";
 import "./globals.css";
 
 // Fallback for Suisse: same x-height and cap height; Inter Tight ran ~7% narrower.
@@ -72,6 +73,8 @@ export default function RootLayout({
           dropped every font to system-ui). */}
       <body className="antialiased">
         <ClientShell>{children}</ClientShell>
+        {/* Edit posts on the page in dev: ⌘⌥E. */}
+        <DevEsqia />
       </body>
     </html>
   );
