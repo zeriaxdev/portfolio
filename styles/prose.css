@@ -1,245 +1,187 @@
-/* MDX article styles and syntax highlighting.
-   Styles HTML you don't author, so it can't be utilities. Rarely edited. */
+/* Articles (MDX) and their components. Boxes use the nested-frame language of
+   the code panels (DollarDeploy-style): an outer frame, a header, an inner body. */
 
-@layer base {
-  html {
-    scrollbar-gutter: stable;
+@layer components {
+  /* ── Post shell ── */
+  .post-bar { display: flex; justify-content: space-between; align-items: center; margin-block-end: 2lh; }
+  .post-btn {
+    display: inline-flex; align-items: center; gap: 0.4em; height: 2em; padding-inline: 0.8em;
+    border: 0; border-radius: 999px; background: var(--surface-raised); color: var(--fg-muted);
+    font: inherit; font-size: var(--text-sm); text-decoration: none; cursor: pointer;
+    transition: color 0.2s, background-color 0.2s;
   }
+  .post-btn:hover { color: var(--fg); }
+  /* Writing index: the dev-only New post sits on the title line, quiet like the nav. */
+  .blog-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; }
+  .blog-head > .page-head { flex: 1; }
+  /* Bar: back on the left; settings and copy on the right; the settings panel
+     wraps below at full width. */
+  .post-bar { flex-wrap: wrap; gap: 0.75em 0.5em; }
+  .post-bar-end { display: contents; }
+  .post-bar-end > .post-btn:first-child:not(:only-child) { margin-inline-start: auto; }
+  .draft-tag { color: #b97d14; font-size: var(--text-sm); }
+  .dark .draft-tag { color: #e9b555; }
 
-  article {
-    font-size: var(--text-base);
-    line-height: 1.55;
-    color: var(--fg);
+  /* Dev-only post settings panel: the site's card, fields in rows. */
+  .post-settings {
+    order: 10; flex-basis: 100%; display: grid; gap: 0.6em; padding: 1em; border: var(--hair) solid var(--rule);
+    border-radius: 16px; background: var(--surface-raised); font-size: var(--text-sm);
   }
+  .post-settings label, .post-settings-row { display: grid; grid-template-columns: 7em minmax(0, 1fr); align-items: center; gap: 1em; }
+  .post-settings label > span, .post-settings-row > span { color: var(--fg-muted); }
+  .post-settings :is(input, textarea) {
+    width: 100%; padding: 0.45em 0.7em; border: var(--hair) solid var(--rule); border-radius: 10px;
+    background: var(--surface); color: var(--fg); font: inherit; font-size: 16px; resize: vertical;
+  }
+  .post-settings :is(input, textarea):focus { outline: none; border-color: var(--fg-muted); }
+  .segmented { display: inline-flex; justify-self: start; padding: 2px; border-radius: 999px; background: var(--surface); border: var(--hair) solid var(--rule); }
+  .segmented button { padding: 0.3em 0.9em; border: 0; border-radius: 999px; background: none; color: var(--fg-muted); font: inherit; cursor: pointer; }
+  .segmented button[aria-checked="true"] { background: var(--fg); color: var(--surface); }
+  .post-settings-note { color: var(--fg-muted); font-size: 0.9em; }
+  .post-settings-actions { display: flex; align-items: center; gap: 0.5em; }
+  .post-settings-actions button { padding: 0.4em 1em; border: 0; border-radius: 999px; font: inherit; cursor: pointer; }
+  .post-settings-actions .primary { background: var(--fg); color: var(--surface); }
+  .post-settings-actions .quiet { background: none; color: var(--fg-muted); }
+  .post-settings-actions .danger { background: none; color: #c2553f; padding-inline: 0; }
+  .post-settings-actions button:disabled { opacity: 0.5; cursor: default; }
 
-  article h1, article h2, article h3, article h4 {
-    margin: 2rem 0 1rem;
-    font-weight: 500;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
-    color: var(--fg);
+  .new-post { border: 0; padding: 0; background: none; color: var(--fg-muted); font: inherit; cursor: pointer; transition: color 0.2s; }
+  .new-post:hover { color: var(--fg); }
+  /* The form takes exactly the title line's height, so nothing below moves. */
+  .new-post-form { display: flex; align-items: center; gap: 0.4em; height: 1lh; }
+  .new-post-form input {
+    height: 100%; min-width: 12em; padding-inline: 0.75em; border: var(--hair) solid var(--rule); border-radius: 999px;
+    background: var(--surface); color: var(--fg); font: inherit; font-size: 16px; /* no iOS zoom */
   }
-  article h1 { font-size: var(--text-xl); line-height: 1.15; letter-spacing: -0.015em; }
-  article h2 { font-size: var(--text-lg); letter-spacing: -0.02em; }  /* = .section-title */
-  article h3 { font-size: var(--text-base); }
-  article h4 { font-size: var(--text-sm); }
-  article h2, article h3, article h4 {
-    @apply relative scroll-mt-20;
-  }
+  .new-post-form input:focus { outline: none; border-color: var(--fg-muted); }
+  .new-post-form button { height: 100%; padding-inline: 0.8em; border: 0; border-radius: 999px; font: inherit; font-size: var(--text-sm); cursor: pointer; }
+  .new-post-form .is-primary { background: var(--fg); color: var(--surface); }
+  .new-post-form .is-primary:disabled { opacity: 0.5; cursor: default; }
+  .new-post-form .is-quiet { padding-inline: 0.2em; background: none; color: var(--fg-muted); }
+  .new-post-form .is-quiet:hover { color: var(--fg); }
+  .post-next { display: block; margin-block-start: 3lh; padding-block-start: 1.5lh; border-top: var(--hair) solid var(--rule); text-align: end; text-decoration: none; color: var(--fg); }
+  .post-next span { display: block; color: var(--fg-muted); }
+  .post-next strong { font-weight: 400; }
+  .post-next:hover strong { text-decoration: underline 1px; text-underline-offset: 0.17em; }
 
-  /* Whole heading is the anchor — wrap behavior */
-  article h2 a.heading-anchor,
-  article h3 a.heading-anchor,
-  article h4 a.heading-anchor {
-    text-decoration: none;
-    color: inherit;
-    display: block;
-    position: relative;
+  /* ── Contents rail at the left edge. Components/Toc.tsx animates widths and the pill. ── */
+  .toc { position: fixed; top: 50%; left: 1.75rem; translate: 0 -50%; display: none; flex-direction: column; gap: 0; z-index: 20; padding: 8px 12px 8px 0; }
+  @media (min-width: 72rem) and (hover: hover) { .toc { display: flex; } }
+  .toc a { display: block; height: 10px; width: 28px; }
+  .toc-line {
+    display: block; width: 28px; height: 2px; margin-block-start: 4px; border-radius: 1px;
+    background: var(--fg-faint); transform-origin: left; transform: scaleX(0.3); transition: background-color 0.2s;
   }
-  article h2 a.heading-anchor::before,
-  article h3 a.heading-anchor::before,
-  article h4 a.heading-anchor::before {
-    position: absolute;
-    inset-inline-start: -1.1em;
-    top: 0;
-    content: "#";
-    font-weight: 400;
-    font-size: 1em;
-    line-height: inherit;
-    opacity: 0;
-    color: var(--fg-faint);
-    transition: opacity 0.15s ease;
-  }
-  article h2:hover a.heading-anchor::before,
-  article h3:hover a.heading-anchor::before,
-  article h4:hover a.heading-anchor::before {
-    opacity: 1;
-  }
-
-  article p {
-    @apply my-3;
-  }
-
-  article h2 a.heading-anchor,
-  article h3 a.heading-anchor,
-  article h4 a.heading-anchor {
-    text-decoration: none;
-  }
-
-  /* Lists */
-  article ul {
-    list-style-type: disc;
-    padding-inline-start: 1.25rem;
-    margin-bottom: 1rem;
-  }
-  article ol {
-    list-style-type: decimal;
-    padding-inline-start: 1.25rem;
-    margin-bottom: 1rem;
-  }
-  article ul li,
-  article ol li {
-    margin-bottom: 0.3rem;
-  }
-  article li::marker {
-    color: var(--fg-muted);
+  .toc a.is-on .toc-line { background: var(--fg); }
+  .toc-pill {
+    position: absolute; top: 0; left: 48px; padding: 0.35em 0.8em; border-radius: 12px; white-space: nowrap; pointer-events: none;
+    background: var(--surface-raised); box-shadow: inset 0 0 0 var(--hair) var(--rule), 0 8px 24px -12px #0000002e;
+    color: var(--fg); font-size: var(--text-sm); opacity: 0; transform-origin: left center;
   }
 
+  /* ── Prose ── */
+  .prose { line-height: 1.6; }
+  /* Block spacing. In dev, Esqia wraps each block in a display:contents div,
+     and inside its editor blocks sit in .tiptap, so space those too. */
+  .prose > * + *,
+  .prose > [data-esqia-file] + [data-esqia-file] > :first-child:not(h1, h2, h3, h4),
+  .prose .tiptap > * + *:not(h1, h2, h3, h4) { margin-block-start: 0.9em; }
 
-  /* Task list — checkbox only, no duplicate disc marker */
-  article li.task-list-item {
-    list-style: none;
-    padding-inline-start: 0;
+  /* Headings. The rule after h1/h2 is on the heading itself, not the anchor
+     link, so it also shows in Esqia's editor, which has no anchors. */
+  .prose :is(h1, h2, h3, h4) { margin-block: 2.2em 0.6em; font-weight: 500; line-height: 1.3; scroll-margin-top: 2rem; }
+  .prose :is(h1, h2) { display: flex; align-items: center; gap: 0.6em; }
+  .prose :is(h1, h2)::after { content: ""; flex: 1; height: var(--hair); background: var(--rule); }
+  .prose h1 { font-size: 1.2em; }
+  .prose h4 { color: var(--fg-muted); }
+  .prose :is(h1, h2, h3, h4) a.heading-anchor { position: relative; color: inherit; text-decoration: none; }
+  .prose :is(h1, h2, h3, h4) a.heading-anchor::before {
+    content: "#"; position: absolute; inset-inline-start: -1em; color: var(--fg-faint);
+    opacity: 0; transition: opacity 0.15s;
   }
-  article li.task-list-item input[type="checkbox"] {
-    width: 0.8em;
-    height: 0.8em;
-    margin-inline-end: 0.5em;
-    vertical-align: -0.05em;
-    flex-shrink: 0;
-    accent-color: var(--accent);
-    cursor: default;
-  }
+  @media (hover: hover) { .prose :is(h1, h2, h3, h4):hover a.heading-anchor::before { opacity: 1; } }
 
-  /* Code */
-  article code {
-    padding: 0.1rem 0.35rem;
-    background: var(--surface-raised);
-    border: 1px solid var(--rule);
-    font-family: var(--font-mono);
-    font-size: 0.9em;
-  }
-  article pre {
-    padding: 1rem;
-    margin-bottom: 1rem;
-    overflow-x: auto;
-    background: var(--surface-raised);
-    border: 1px solid var(--rule);
-  }
-  article pre code {
-    @apply p-0 bg-transparent border-none text-sm leading-relaxed rounded-none;
-  }
+  /* Esqia edits a code block inside a copy of the first panel on the page, so
+     its header would claim every block is that file. Hide the copied name and
+     icon while editing; the real ones come back when the page refreshes. */
+  .esqia-editor .code-head .code-icon, .esqia-editor .code-head .code-name { display: none; }
+  .esqia-editor .code-head::before { content: "Editing code · first line // file.ts names it"; color: var(--c-text, var(--fg-muted)); }
+  .prose a:not(.heading-anchor, .row, .post-btn, .brand-link) { color: inherit; text-decoration: underline 1px color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 0.17em; transition: text-decoration-color 0.2s; }
+  .prose a:not(.heading-anchor, .row, .post-btn, .brand-link):hover { text-decoration-color: currentColor; }
+  .prose :is(ul, ol):not(.rows, .shortcuts) { padding-inline-start: 1.2em; }
+  /* No bullet markers: items are separated by space alone. */
+  .prose ul:not(.rows, .shortcuts) { list-style: none; padding-inline-start: 0; }
+  .prose ul:not(.rows, .shortcuts) > li + li { margin-block-start: 0.35em; }
+  .prose ol { list-style: decimal; }
+  .prose :is(ul, ol):not(.rows) > li + li { margin-block-start: 0.3em; }
+  .prose .rows { line-height: var(--leading); }
+  .prose li::marker { color: var(--fg-muted); }
+  .prose li.task-list-item { list-style: none; }
+  .prose blockquote { padding-inline-start: 1em; border-inline-start: 2px solid var(--rule); color: var(--fg-muted); }
+  .prose hr { border: 0; border-top: var(--hair) solid var(--rule); margin-block: 2em; }
+  .prose img, .prose video { display: block; width: 100%; height: auto; border-radius: 14px; }
+  .prose figcaption:not(.code-head, .box-foot) { margin-block-start: 0.6em; color: var(--fg-muted); font-size: var(--text-sm); text-align: center; }
+  .prose table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+  .prose :is(th, td) { padding: 0.6em 0.8em; border-bottom: var(--hair) solid var(--rule); text-align: start; }
+  .prose th { color: var(--fg-muted); font-weight: 400; }
 
-  /* ─── Syntax highlighting ─────────────────────────────────────────────────
-     Light: github palette  |  Dark: github-dark palette
-  ─────────────────────────────────────────────────────────────────────────── */
-
-  .hljs {
-    background: transparent !important;
-    padding: 0 !important;
-    color: #24292e;
-  }
-  .dark .hljs { color: #e6edf3; }
-
-  .hljs-comment, .hljs-blockquote                              { color: #6a737d; }
-  .dark .hljs-comment, .dark .hljs-blockquote                  { color: #8b949e; }
-
-  .hljs-keyword, .hljs-selector-tag, .hljs-type,
-  .hljs-doctag, .hljs-template-tag, .hljs-template-variable   { color: #d73a49; }
-  .dark .hljs-keyword, .dark .hljs-selector-tag, .dark .hljs-type,
-  .dark .hljs-doctag, .dark .hljs-template-tag,
-  .dark .hljs-template-variable                                { color: #ff7b72; }
-
-  .hljs-string, .hljs-regexp                                   { color: #032f62; }
-  .dark .hljs-string, .dark .hljs-regexp                       { color: #a5d6ff; }
-
-  .hljs-number, .hljs-literal, .hljs-operator,
-  .hljs-attr, .hljs-attribute,
-  .hljs-selector-attr, .hljs-selector-class,
-  .hljs-selector-id, .hljs-meta                                { color: #005cc5; }
-  .dark .hljs-number, .dark .hljs-literal, .dark .hljs-operator,
-  .dark .hljs-attr, .dark .hljs-attribute,
-  .dark .hljs-selector-attr, .dark .hljs-selector-class,
-  .dark .hljs-selector-id, .dark .hljs-meta                    { color: #79c0ff; }
-
-  .hljs-variable                                               { color: #e36209; }
-  .dark .hljs-variable                                         { color: #ffa657; }
-  .hljs-variable.language_                                     { color: #d73a49; }
-  .dark .hljs-variable.language_                               { color: #ff7b72; }
-
-  .hljs-title, .hljs-title.class_,
-  .hljs-title.class_.inherited__, .hljs-title.function_        { color: #6f42c1; }
-  .dark .hljs-title, .dark .hljs-title.class_,
-  .dark .hljs-title.class_.inherited__,
-  .dark .hljs-title.function_                                  { color: #d2a8ff; }
-
-  .hljs-name, .hljs-tag, .hljs-selector-pseudo,
-  .hljs-selector-tag, .hljs-quote                              { color: #22863a; }
-  .dark .hljs-name, .dark .hljs-tag, .dark .hljs-selector-pseudo,
-  .dark .hljs-quote                                            { color: #7ee787; }
-
-  .hljs-built_in, .hljs-builtin-name, .hljs-symbol            { color: #e36209; }
-  .dark .hljs-built_in, .dark .hljs-builtin-name,
-  .dark .hljs-symbol                                           { color: #ffa657; }
-
-  .hljs-bullet                                                 { color: #735c0f; }
-  .dark .hljs-bullet                                           { color: #f2cc60; }
-  .hljs-section                                                { color: #005cc5; }
-  .dark .hljs-section                                          { color: #1f6feb; }
-
-  .hljs-subst, .hljs-params, .hljs-punctuation, .hljs-tag     { color: inherit; }
-  .dark .hljs-subst, .dark .hljs-params,
-  .dark .hljs-punctuation                                      { color: #e6edf3; }
-
-  .hljs-addition { color: #22863a; background-color: #f0fff4; }
-  .hljs-deletion  { color: #b31d28; background-color: #ffeef0; }
-  .dark .hljs-addition { color: #aff5b4; background-color: #033a16; }
-  .dark .hljs-deletion  { color: #ffdcd7; background-color: #67060c; }
-
-  .hljs-emphasis { font-style: italic; }
-  .hljs-strong   { font-weight: bold; }
-
-  /* ────────────────────────────────────────────────────────────────────────── */
-
-  article figure {
-    @apply my-8;
-  }
-  article figure img {
-    @apply my-0 w-full;
-  }
-  article figcaption {
-    margin-top: 0.625rem;
-    text-align: center;
-    font-size: var(--text-sm);
-    color: var(--fg-muted);
-  }
-  article figcaption strong {
-    @apply font-semibold text-neutral-600 dark:text-neutral-400;
-  }
-  article img {
-    @apply my-8;
-  }
-  article blockquote {
-    margin: 1.5rem 0;
-    padding-block: 0.125rem;
-    padding-inline-start: 1rem;
-    border-inline-start: 2px solid var(--rule);
-    color: var(--fg-muted);
-    font-style: italic;
-  }
-  article hr {
-    margin-block: 2rem;
-    border: 0;
-    border-top: 1px solid var(--rule);
-  }
-  article th {
-    padding: 0.75rem 1rem;
-    border-bottom: 1px solid var(--rule);
-    background: var(--surface-raised);
-    font-weight: 600;
-    color: var(--fg);
-    text-align: start;
-  }
-  article td {
-    padding: 0.75rem 1rem;
-    border-bottom: 1px solid var(--rule);
-    border-top: 0;
-  }
-  article tr:last-child td {
-    @apply border-b-0;
+  /* Inline code: a quiet pill. */
+  .prose :not(pre) > code {
+    padding: 0.1em 0.4em; border-radius: 6px;
+    background: var(--surface-raised); box-shadow: inset 0 0 0 var(--hair) var(--rule);
+    font-family: var(--font-mono-override, var(--font-mono)); font-size: 0.82em; letter-spacing: 0;
   }
 
-  input[type="checkbox"] {
-    @apply w-4 h-4 accent-neutral-900 dark:accent-neutral-100;
+  .prose .code { margin-block: 1.5em; }
+
+  /* ── Boxes: the code panel's card and frame, with the site's type. ── */
+  .box {
+    margin-block: 1.5em; padding: 4px; border-radius: 16px; background: var(--c-outer);
+    border: var(--hair) solid var(--c-border); color: var(--c-strong);
   }
+  .box-frame { border-radius: 12.8px; background: var(--c-inner); box-shadow: inset 0 0 0 var(--hair) var(--c-border); padding: 1em 1.1em; }
+  .box-frame + .box-frame { margin-block-start: 4px; }
+  .box-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.75em; min-height: 40px; padding: 6px 12px; color: var(--c-num); font-size: var(--text-sm); }
+  .box-foot:only-of-type { justify-content: center; }
+  .serif { font-family: var(--font-serif), Georgia, serif; font-optical-sizing: auto; letter-spacing: 0; }
+
+  .definition .box-frame:first-child { display: flex; align-items: baseline; gap: 0.6em; }
+  .definition .word { font-size: 1.15em; }
+  .definition .ipa { color: var(--c-num); }
+  .definition ol { list-style: none; padding: 0; margin: 0; counter-reset: def; font-size: 1.05em; line-height: 1.55; }
+  .definition li { display: grid; grid-template-columns: 1.4em 1fr; counter-increment: def; }
+  .definition li + li { margin-block-start: 0.35em; }
+  .definition li::before { content: counter(def); color: var(--c-num); font-variant-numeric: tabular-nums; }
+
+  .quote blockquote { margin: 0; padding: 0; border: 0; color: inherit; font-size: 1.35em; line-height: 1.3; text-wrap: pretty; }
+  .quote blockquote::before { content: "“"; margin-inline-start: -0.4em; color: var(--c-num); }
+  .quote blockquote::after { content: "”"; color: var(--c-num); }
+  .quote .by { color: var(--c-strong); }
+
+  .prompt .box-frame { font-family: ui-monospace, "SF Mono", var(--font-geist-mono), monospace; font-size: 13px; line-height: 22px; color: var(--c-text); white-space: pre-wrap; }
+  .box-btn {
+    display: inline-flex; align-items: center; gap: 0.45em; height: 30px; padding-inline: 0.8em; border: 0; border-radius: 9px;
+    background: var(--c-inner); box-shadow: inset 0 0 0 var(--hair) var(--c-border), 0 1px 2px #0000000d;
+    color: var(--c-strong); font: inherit; font-size: var(--text-sm); cursor: pointer; transition: box-shadow 0.2s;
+  }
+  .box-btn:hover { box-shadow: inset 0 0 0 var(--hair) var(--c-num), 0 1px 2px #0000000d; }
+  .box-btn svg { width: 14px; height: 14px; }
+
+  .demo .box-frame {
+    display: grid; place-items: center; min-height: 11rem; padding: 2em 1.5em;
+    background-image: radial-gradient(var(--c-border) 1px, transparent 1px); background-size: 16px 16px; background-position: center;
+  }
+  .demo .box-frame > * { width: 100%; }
+
+  /* Keyboard keys and shortcut lists. */
+  .kbd {
+    display: inline-grid; place-items: center; min-width: 1.7em; height: 1.7em; padding-inline: 0.35em;
+    border-radius: 6px; background: var(--surface-raised); box-shadow: inset 0 0 0 var(--hair) var(--rule), 0 var(--hair) 0 var(--rule);
+    font-family: var(--font-mono-override, var(--font-mono)); font-size: 0.72em; letter-spacing: 0; vertical-align: 0.15em;
+  }
+  .kbd + .kbd { margin-inline-start: 0.25em; }
+  .shortcuts { list-style: none; padding: 0; }
+  .shortcuts li { display: flex; align-items: center; gap: 0.8em; }
+  .shortcuts li::after { content: ""; order: 1; flex: 1; height: var(--hair); background: var(--rule); }
+  .shortcuts .keys { order: 2; }
 }

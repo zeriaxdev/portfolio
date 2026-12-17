@@ -1,0 +1,485 @@
+/* Shell, page head, the one row pattern, and the few media components. */
+
+@layer components {
+  /* ── Shell ── */
+  .shell { display: flex; min-height: 100svh; flex-direction: column; }
+  .site-nav, .site-main, .site-footer {
+    width: 100%;
+    max-width: calc(var(--page) + var(--gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .site-nav { display: flex; justify-content: space-between; gap: 1em; padding-block: 2rem 0; }
+  .site-nav-links { display: flex; gap: 1em; }
+  .site-nav a { color: var(--fg-muted); text-decoration: none; transition: color var(--dur) var(--ease); }
+  .site-nav a:hover, .site-nav a[aria-current="page"], .site-nav .site-nav-name { color: var(--fg); }
+  .site-main { flex: 1; padding-block: clamp(3rem, 9vw, 6rem) 0; }
+  .site-footer { display: flex; justify-content: space-between; gap: 1em; padding-block: 6rem 2.5rem; color: var(--fg-muted); }
+  .site-footer-links { display: flex; gap: 1em; }
+
+  /* ── Page head and sections: same size, colour carries the hierarchy ── */
+  .page-head { margin-block-end: 2lh; }
+  .page-head > * { text-wrap: balance; }
+  .page-lede { color: var(--fg-muted); text-wrap: pretty; max-width: 36em; }
+  .section + .section, .page-head + .section, .page-head + .rows-group, .rows-group + .section { margin-block-start: 2lh; }
+  .section-label { color: var(--fg-muted); margin-block-end: 0.5lh; }
+  .section-more { margin-block-start: 0.5lh; color: var(--fg-muted); }
+  /* "All work →": no underline; the arrow nudges on hover. */
+  .more-link { color: var(--fg-muted); text-decoration: none; transition: color 0.2s; }
+  .more-link span { display: inline-block; transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  .more-link:hover { color: var(--fg); }
+  .more-link:hover span { transform: translateX(0.2em); }
+
+  /* ── Rows. Values copied from a90.com's own CSS: dim to 0.42 over 0.25s per
+     list, one dot per list sliding on transform, a blur "roll" from meta to action. ── */
+  /* One grid per list, rows on subgrid: every note in a list starts on the same edge. */
+  .rows {
+    position: relative;
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    column-gap: 1em;
+  }
+  .rows > li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
+  /* Lists that should share columns (Experience + Education): one grid on the
+     wrapper, passed down through each section to its rows with subgrid. */
+  .rows-group { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; column-gap: 1em; }
+  .rows-group > .section { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+  .rows-group > .section > * { grid-column: 1 / -1; }
+  .rows-group .rows { grid-template-columns: subgrid; }
+  .row {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: start; /* one font, one line-height: same as baseline, minus the empty-cell bug */
+    color: inherit;
+    text-decoration: none;
+    transition: opacity 0.25s;
+  }
+  .row-name { display: block; white-space: nowrap; }
+  .row-note { color: var(--fg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row-meta { display: grid; justify-items: end; color: var(--fg-muted); font-variant-numeric: tabular-nums; }
+  .row-base { display: inline-block; width: 0; height: 0; } /* baseline probe for RowDot */
+
+  /* Roll: both directions share one slow ease-out, so nothing snaps. */
+  .row-meta > * {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s, filter 0.35s;
+  }
+  .row-act { opacity: 0; filter: blur(1.5px); color: var(--fg); transform: translateY(0.3em); }
+  a.row:focus-visible .row-meta > :first-child {
+    opacity: 0; filter: blur(1.5px); transform: translateY(-0.3em);
+    transition-duration: 0.45s, 0.22s, 0.22s; transition-delay: 60ms;
+  }
+  a.row:focus-visible .row-act { opacity: 1; filter: none; transform: none; transition-delay: 0.14s; }
+  @media (hover: hover) {
+    a.row:hover .row-meta > :first-child {
+      opacity: 0; filter: blur(1.5px); transform: translateY(-0.3em);
+      transition-duration: 0.45s, 0.22s, 0.22s; transition-delay: 60ms;
+    }
+    a.row:hover .row-act { opacity: 1; filter: none; transform: none; transition-delay: 0.14s; }
+    .rows:has(a.row:hover) .row:not(:hover) { opacity: 0.42; }
+    /* Everything else on the page steps back too, so one row is in focus. */
+    .site-main:has(a.row:hover) :is(.page-head, .section-label, .section-more, .project-text, .project-list, .rows:not(:has(a.row:hover)) .row) { opacity: 0.42; }
+  }
+  :is(.page-head, .section-label, .section-more, .project-text, .project-list) { transition: opacity 0.25s; }
+  .rows:has(a.row:focus-visible) .row:not(:focus-within) { opacity: 0.42; }
+  a.row:focus-visible { outline: none; }
+  @media (hover: none) {
+    a.row:active { opacity: 0.42; transition-duration: 0s; }
+  }
+
+  /* Contact lists: label muted, value in ink, hairline underline fades in. */
+  .rows-contact .row-name { color: var(--fg-muted); }
+  .rows-contact .row-note {
+    color: var(--fg);
+    text-decoration: underline 1px transparent;
+    text-underline-offset: 0.17em;
+    transition: text-decoration-color 0.2s;
+  }
+  .rows-contact a.row:is(:hover, :focus-visible) .row-note { text-decoration-color: currentColor; }
+
+  .wm-i { display: inline-block; } /* so clip-path has a box; RowDot clips its dot off */
+
+  /* The dot. RowDot parks it on the i of the wordmark and flies it to the hovered row. */
+  .hover-dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    width: 1px;
+    height: 1px;
+    background: var(--fg);
+    pointer-events: none;
+    transform-origin: 0 0;
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), border-radius 0.3s, opacity 0.2s;
+  }
+
+  /* Marks: logos and glyphs that sit in a line like letters (see components/Marks.tsx). */
+  .mark {
+    /* inline-flex around a replaced element: its baseline is the box's bottom
+       edge, so --va is exact, without overflow:hidden clipping icon edges. */
+    display: inline-flex;
+    height: var(--h, 0.75em);
+    margin-inline-end: 0.3em;
+    vertical-align: var(--va, 0);
+  }
+  .mark svg, .mark img { display: block; height: 100%; width: auto; overflow: visible; }
+  .mark .pi { height: 100%; width: auto; aspect-ratio: 1; } /* Pierre icons: square, full height */
+  .mark img { border-radius: 22%; }
+  .mark .mark-large { display: none; }
+  .mark-glyph { display: inline-block; min-width: 0.75em; margin-inline-end: 0.3em; text-align: center; }
+  /* Rows with a logo (Experience, Education) are two lines at every width:
+     name and dates, then the role, with the logo spanning both, like a
+     company list. */
+  .row.has-mark {
+    position: relative; padding-inline-start: calc(1.6lh + 0.6em);
+    grid-template-columns: minmax(0, 1fr) max-content; column-gap: 1em;
+  }
+  .row.has-mark .row-note { grid-row: 2; grid-column: 1 / -1; white-space: normal; }
+  .row.has-mark .row-meta { grid-row: 1; grid-column: 2; }
+  .rows > li:has(.has-mark) + li { margin-block-start: 0.4lh; }
+  /* Same gap, but no hole in the hover: each row's hit area reaches half-way
+     into the gap, so moving between rows never leaves them (the dot used to
+     fly home and the page un-dimmed for a frame). */
+  .row.has-mark::before { content: ""; position: absolute; inset: -0.2lh 0; }
+  .row.has-mark .mark { position: absolute; inset-inline-start: 0; top: 0.2lh; width: 1.6lh; height: 1.6lh; margin: 0; }
+  .row.has-mark .mark > * { width: 100%; height: 100%; }
+  .row.has-mark .mark .mark-small { display: none; }
+  .row.has-mark .mark .mark-large { display: block; }
+  .rows-contact .mark, .rows-contact .mark-glyph { width: 0.8em; text-align: center; }
+  .rows-contact .mark svg { margin-inline: auto; }
+
+  @media (max-width: 36rem) {
+    .rows, .rows > li { display: block; }
+    .row { grid-template-columns: minmax(0, 1fr) max-content; column-gap: 1em; }
+    .row-note { grid-row: 2; grid-column: 1 / -1; white-space: normal; }
+    .rows > li + li { margin-block-start: 0.4lh; }
+  }
+
+  /* ── Project page ── */
+  .page-head.has-logo { display: grid; grid-template-columns: auto 1fr; column-gap: 0.75em; align-items: center; }
+  .page-head.has-logo > .head-logo { grid-row: 1 / span 2; width: 2.6lh; height: 2.6lh; }
+  .page-head.has-logo > .head-logo img { width: 100%; height: 100%; border-radius: 22%; }
+  .project-section { margin-block-start: 2.5lh; }
+  .project-section-text { color: var(--fg-muted); margin-block-end: 0.75lh; max-width: 38em; }
+
+  /* Notices (components/Notice.tsx; > [!NOTE] in posts): a soft tint of the
+     notice colour, no border; the title (Pierre icon + word) in the colour,
+     the text in ink nudged slightly toward it. */
+  .notice {
+    --tone: var(--note);
+    margin-block: 1em; padding: 0.8em 1em; border-radius: 12px;
+    background: color-mix(in oklab, var(--tone) 9%, var(--surface));
+    color: color-mix(in oklab, var(--tone) 18%, var(--fg));
+  }
+  .notice > * + * { margin-block-start: 0.3em; }
+  .notice-title { display: flex; align-items: center; gap: 0.45em; color: var(--tone); font-weight: 500; }
+  .notice-title svg { flex-shrink: 0; }
+  .notice-ok { --tone: var(--ok); } .notice-new { --tone: var(--new); } .notice-warn { --tone: var(--warn); } .notice-bad { --tone: var(--bad); }
+
+  /* Status words (Playable, Partial, Experimental…) in their palette colour. */
+  .status { color: var(--tone, var(--fg-muted)); }
+  .status-ok { --tone: var(--ok); } .status-warn { --tone: var(--warn); } .status-new { --tone: var(--new); }
+  .status-bad { --tone: var(--bad); } .status-note { --tone: var(--note); } .status-cyan { --tone: var(--cyan); } .status-pink { --tone: var(--pink); }
+
+  /* Step-through (components/work/StepThrough.tsx): stages left, diagram right;
+     on phones the diagram comes first. */
+  .steps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.5em 2em; align-items: start; }
+  .steps-list { list-style: none; padding: 0; margin: 0; }
+  .steps-list > li + li { margin-block-start: 0.2em; }
+  .steps-tab {
+    display: flex; gap: 0.75em; width: 100%; padding: 0.15em 0; border: 0; background: none; text-align: start;
+    color: var(--fg-muted); font: inherit; cursor: pointer; transition: color 0.2s;
+  }
+  .steps-tab:hover, .steps-tab[aria-selected="true"] { color: var(--fg); }
+  .steps-n { font-variant-numeric: tabular-nums; color: var(--fg-muted); font-size: var(--text-sm); padding-block-start: 0.15em; }
+  .steps-text { margin: 0.25em 0 0.6em calc(var(--text-sm) * 1.4 + 0.75em); color: var(--fg-muted); font-size: var(--text-sm); animation: steps-in 0.35s cubic-bezier(.22,1,.36,1); }
+  .steps-visual { position: sticky; top: 2rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75em; min-width: 0; }
+  .steps-visual > * { min-width: 0; }
+  .steps-visual .line { transition: background-color 0.3s, box-shadow 0.3s; }
+  .steps-stat { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2em 0.6em; margin: 0; animation: steps-in 0.35s cubic-bezier(.22,1,.36,1); }
+  .steps-stat-value { white-space: nowrap; font-size: 1.6em; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .steps-stat-label { color: var(--fg-muted); font-size: var(--text-sm); }
+  .steps-nav { display: flex; align-items: center; gap: 0.75em; color: var(--fg-muted); font-size: var(--text-sm); }
+  .steps-nav button { width: 2em; height: 2em; border: var(--hair) solid var(--rule); border-radius: 999px; background: none; color: var(--fg); font: inherit; cursor: pointer; }
+  .steps-nav button:hover { background: var(--surface-raised); }
+  @keyframes steps-in { from { opacity: 0; transform: translateY(0.25em); filter: blur(2px); } }
+  @media (prefers-reduced-motion: reduce) { .steps-text, .steps-stat { animation: none; } }
+  @media (max-width: 48rem) {
+    .steps { grid-template-columns: minmax(0, 1fr); }
+    .steps-visual { position: static; order: -1; }
+  }
+
+  /* `code` in project text, same as in posts. */
+  .t-code { font-family: var(--font-mono); font-size: 0.85em; padding: 0.1em 0.35em; border-radius: 5px; background: var(--surface-raised); border: var(--hair) solid var(--rule); }
+
+  /* Latest commit: the message fills the line up to a split +/- pill and the date. */
+  .commit { display: flex; align-items: baseline; gap: 0.6em; min-width: 0; }
+  .commit-msg { flex: 1 1 auto; }
+  .commit-date { flex-shrink: 0; font-size: var(--text-sm); }
+  /* The note's hover underline would run under the pill and date too: keep it on the message only. */
+  .rows-contact .row-note:has(.commit) { text-decoration: none; }
+  .rows-contact a.row:is(:hover, :focus-visible) .commit-msg .marquee-track { text-decoration: underline 1px currentColor; text-underline-offset: 0.17em; }
+
+  /* Marquee (components/Marquee.tsx): a too-long line fades at the end, then
+     glides to its end and back. The fades slide in and out with it. */
+  @property --fl { syntax: "<length>"; inherits: false; initial-value: 0px; }
+  @property --fr { syntax: "<length>"; inherits: false; initial-value: 0px; }
+  .marquee { display: block; min-width: 0; overflow: hidden; white-space: nowrap; }
+  .marquee-track { display: inline-block; }
+  .marquee[data-overflow] {
+    --fr: 1.5em;
+    mask-image: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Steady speed with only a short soften at each end (not an ease over the whole run). */
+    .marquee[data-overflow] { --ease: linear(0, 0.006 3%, 0.024 6%, 0.05 9%, 0.08 12%, 0.92 88%, 0.95 91%, 0.976 94%, 0.994 97%, 1); }
+    .marquee[data-overflow] { animation: marquee-fade var(--t) var(--ease) 2s infinite alternate both; }
+    .marquee[data-overflow] .marquee-track { animation: marquee-move var(--t) var(--ease) 2s infinite alternate both; }
+  }
+  /* Hovering the row pauses it in place, so the line can be read and clicked. */
+  a.row:is(:hover, :focus-visible) .marquee,
+  a.row:is(:hover, :focus-visible) .marquee-track { animation-play-state: paused; }
+  @keyframes marquee-move { to { transform: translateX(calc(-1 * var(--d))); } }
+  @keyframes marquee-fade {
+    0% { --fl: 0px; --fr: 1.5em; }
+    12% { --fl: 1.5em; }
+    88% { --fr: 1.5em; }
+    100% { --fl: 1.5em; --fr: 0px; }
+  }
+  /* On the text baseline like the words beside it; even padding keeps the pill centred on them. */
+  .diffstat { display: inline-flex; flex-shrink: 0; align-self: baseline; align-items: baseline; border-radius: 0.4em; overflow: hidden; font-size: var(--text-sm); font-variant-numeric: tabular-nums; line-height: 1.3; }
+  .diffstat > span { padding: 0.1em 0.45em; }
+  .diffstat-add { color: #12974a; background: rgb(18 151 74 / 0.12); }
+  .diffstat-del { color: #c2553f; background: rgb(194 85 63 / 0.12); }
+  .dark .diffstat-add { color: #3ddc84; background: rgb(25 219 105 / 0.16); }
+  .dark .diffstat-del { color: #ff8a7a; background: rgb(253 151 140 / 0.14); }
+
+  /* Language split on project pages, like GitHub's sidebar. */
+  .langs { display: grid; gap: 0.35em; }
+  .langs-bar { display: flex; gap: 2px; height: 6px; border-radius: 3px; overflow: hidden; margin-block-start: 0.55em; max-width: 18rem; }
+  .langs-list { display: flex; flex-wrap: wrap; column-gap: 0.9em; font-size: var(--text-sm); }
+  .langs-list i { display: inline-block; width: 0.5em; height: 0.5em; border-radius: 2px; margin-inline-end: 0.35em; vertical-align: 0.08em; } /* square keys, matching the bar */
+  .project-media { margin-block-end: 2lh; }
+  .project-shot { display: block; width: 100%; height: auto; border-radius: var(--radius-md); box-shadow: var(--object-ring); }
+  .project-text { max-width: 36em; text-wrap: pretty; }
+  .project-list { list-style: none; padding: 0; margin-block-start: 1lh; color: var(--fg-muted); max-width: 36em; }
+  /* No markers: items are separated by space alone. */
+  .project-list li + li { margin-block-start: 0.35em; }
+
+  .project-foot { margin-block-start: 2lh; }
+  .caption { display: flex; justify-content: space-between; gap: 1em; margin-block-start: 0.5lh; }
+
+  /* ── Code panel, from the Paper design: an outer card, a header, a framed body.
+     Dark values are the design's; light mirrors them. ── */
+  .code, .box {
+    --c-outer: #f7f7f7; --c-inner: #ffffff; --c-border: rgb(0 0 0 / 0.08);
+    --c-head: #171717; --c-text: #6b6b6b; --c-strong: #171717; --c-num: #a4a4a4; --c-pill: rgb(0 0 0 / 0.04);
+    --c-key: #c2553f; --c-str: #4a62cf; --c-add: #12974a; --c-del: #c2553f;
+    --c-lit: #8a52c7; --c-type: #1f7a87; --c-attr: #a0651a; --c-comment: #767676;
+    --c-add-bar: #22c373; --c-del-bar: #ee3533;
+    margin: 0;
+    padding: 4px;
+    border-radius: 16px;
+    background: var(--c-outer);
+    border: var(--hair) solid var(--c-border);
+    letter-spacing: 0;
+  }
+  .dark :is(.code, .box) {
+    --c-outer: #171717; --c-inner: #0d0d0d; --c-border: rgb(255 255 255 / 0.1);
+    --c-head: #fafafa; --c-text: #a4a4a4; --c-strong: #fafafa; --c-num: #a4a4a4; --c-pill: rgb(250 250 250 / 0.04);
+    --c-key: #fd978c; --c-str: #9bb4fe; --c-add: #19db69; --c-del: #fd978c;
+    --c-lit: #cfa8ff; --c-type: #7fd3dd; --c-attr: #f2c27b; --c-comment: #7d7d7d;
+  }
+  .code-head {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 32px; padding: 4px 6px 9px 10px;
+    font-family: ui-monospace, "SF Mono", var(--font-geist-mono), monospace; font-size: 12px; line-height: 16px; color: var(--c-head);
+  }
+  .code-icon { flex-shrink: 0; }
+  .only-dark-use { display: none; }
+  .dark .only-light-use { display: none; }
+  .dark .only-dark-use { display: inline; }
+  .code-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: pre; }
+  .code-stats { display: flex; gap: 8px; margin-inline-start: auto; }
+  .code-stats .add { color: var(--c-add); }
+  .code-stats .del { color: var(--c-del); }
+  .code-copy {
+    display: grid; place-items: center; width: 26px; height: 26px; margin-inline-start: auto; padding: 0; border: 0; border-radius: 7px;
+    background: transparent; color: var(--c-num); cursor: pointer; transition: color 0.2s, background-color 0.2s;
+  }
+  .code-stats + .code-copy { margin-inline-start: 4px; }
+  .code-copy:hover { color: var(--c-head); background: var(--c-pill); }
+  .code-frame { overflow: hidden; border-radius: 12.8px; background: var(--c-inner); box-shadow: inset 0 0 0 var(--hair) var(--c-border); }
+  .code-pill { margin: 8px 8px 0; padding: 4px 10px; border-radius: 8.4px; background: var(--c-pill); color: var(--c-num); font-size: 11px; line-height: 21px; }
+  .code-body {
+    margin: 0; padding: 8px 0; overflow-x: auto; scrollbar-width: none;
+    /* System mono, as in the design: the trial Suisse Mono runs too wide at 12px. */
+    font-family: ui-monospace, "SF Mono", var(--font-geist-mono), monospace; font-size: 12px; line-height: 21px; color: var(--c-text);
+  }
+  .code-body::-webkit-scrollbar { display: none; }
+  .code-body code { display: block; min-width: max-content; background: none; padding: 0; }
+  .line { display: grid; grid-template-columns: 43px minmax(0, 1fr); }
+  .line:not(:has(.ln)) { grid-template-columns: minmax(0, 1fr); padding-inline-start: 14px; }
+  .code-body[data-diff] .line { grid-template-columns: 43px 43px 22px minmax(0, 1fr); }
+  .ln { padding-inline-end: 8px; text-align: end; color: var(--c-num); user-select: none; }
+  .sg { text-align: center; opacity: 0.7; user-select: none; }
+  .lc { padding-inline-end: 16px; white-space: pre; }
+  .line.add { background: color-mix(in srgb, var(--c-add-bar) 7%, transparent); box-shadow: inset 2px 0 var(--c-add-bar); }
+  .line.del { background: color-mix(in srgb, var(--c-del-bar) 7%, transparent); box-shadow: inset 2px 0 var(--c-del-bar); }
+  .line.add :is(.ln, .sg) { color: var(--c-add); }
+  .line.del :is(.ln, .sg) { color: var(--c-del); }
+  .line:is(.add, .del) .lc { color: var(--c-strong); }
+  .line.hl { background: color-mix(in srgb, var(--c-str) 9%, transparent); box-shadow: inset 2px 0 var(--c-str); }
+  .line.hl .lc { color: var(--c-strong); }
+  /* Console tones and highlight.js share the design's two colours. */
+  /* Highlighting: few hues, each one job. Keywords rust, strings blue, numbers
+     and literals violet, types teal, attributes amber, names in full ink,
+     punctuation stays the body grey, comments recede. */
+  .tone-f, .hljs-keyword, .hljs-selector-tag, .hljs-doctag { color: var(--c-key); }
+  .tone-s, .hljs-string, .hljs-template-tag, .hljs-template-variable, .hljs-subst { color: var(--c-str); }
+  .tone-n, .hljs-number, .hljs-literal, .hljs-symbol, .hljs-regexp, .hljs-bullet { color: var(--c-lit); }
+  .tone-b, .hljs-built_in, .hljs-type, .hljs-title.class_, .hljs-title.class_.inherited__ { color: var(--c-type); }
+  .hljs-attr, .hljs-attribute, .hljs-property, .hljs-params, .hljs-selector-attr, .hljs-selector-class, .hljs-selector-id { color: var(--c-attr); }
+  .tone-c, .tone-k, .hljs-title, .hljs-title.function_, .hljs-name, .hljs-tag, .hljs-variable, .hljs-section { color: var(--c-strong); }
+  .tone-p, .tone-d, .hljs-comment, .hljs-quote, .hljs-meta { color: var(--c-num); }
+  .hljs-comment, .hljs-quote { color: var(--c-comment); font-style: italic; }
+  .hljs-addition { color: var(--c-add); }
+  .hljs-deletion { color: var(--c-del); }
+  .hljs-emphasis { font-style: italic; }
+  .hljs-strong { font-weight: 600; }
+  .hljs { background: none; color: inherit; }
+
+  /* ── Before/after slider ── */
+  .compare { position: relative; overflow: hidden; border-radius: var(--radius-md); box-shadow: var(--object-ring); }
+  .compare-side img { display: block; width: 100%; height: auto; }
+  .compare-before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+  .compare-tag {
+    position: absolute; top: 10px; padding: 3px 7px; border-radius: var(--radius-sm);
+    background: rgb(255 255 255 / 0.88); color: #111; font-family: var(--font-mono); font-size: var(--text-xs); line-height: 1.3; pointer-events: none;
+  }
+  .compare-before .compare-tag { left: 10px; }
+  .compare-after .compare-tag { right: 10px; }
+  .compare-line { position: absolute; inset-block: 0; left: var(--pos); width: 2px; translate: -1px 0; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12); pointer-events: none; }
+  .compare-line::after {
+    content: ""; position: absolute; top: 50%; left: 50%; width: 30px; height: 30px; translate: -50% -50%; border-radius: 50%;
+    background: linear-gradient(#999, #999) calc(50% - 3px) 50% / 1.5px 10px no-repeat, linear-gradient(#999, #999) calc(50% + 3px) 50% / 1.5px 10px no-repeat, #fff;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
+  }
+  .compare-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+  .compare:has(.compare-range:focus-visible) .compare-line::after { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 48rem) {
+    .compare { display: flex; flex-direction: column-reverse; gap: 0.75rem; overflow: visible; box-shadow: none; }
+    .compare-side { position: relative; overflow: hidden; border-radius: var(--radius-md); box-shadow: var(--object-ring); }
+    .compare-before { position: relative; inset: auto; clip-path: none; }
+    .compare-after .compare-tag { right: auto; left: 10px; }
+    .compare-line, .compare-range { display: none; }
+  }
+
+  /* ── Screen recording with one quiet control ── */
+  .motion { position: relative; display: block; overflow: hidden; border-radius: var(--radius-md); box-shadow: var(--object-ring); }
+  .motion-video { display: block; width: 100%; height: auto; }
+  .motion-btn {
+    position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center; width: 28px; height: 28px;
+    border: 0; border-radius: 50%; background: rgb(0 0 0 / 0.5); color: #fff; cursor: pointer; opacity: 0.75;
+    transition: opacity var(--dur) var(--ease);
+  }
+  .motion-btn:hover, .motion-btn:focus-visible { opacity: 1; }
+
+  /* ── Command palette (⌘K): the site's rows in a floating card. ── */
+  .palette-backdrop { position: fixed; inset: 0; z-index: 100; background: rgb(0 0 0 / 0.18); backdrop-filter: blur(2px); transition: opacity 0.2s; }
+  .palette-backdrop[data-starting-style], .palette-backdrop[data-ending-style] { opacity: 0; }
+  .palette {
+    position: fixed; z-index: 101; top: 14vh; left: 50%; transform: translateX(-50%);
+    width: min(34rem, calc(100vw - 2rem)); padding: 4px; border-radius: 16px;
+    background: var(--surface-raised); border: var(--hair) solid var(--rule); box-shadow: 0 24px 48px -16px rgb(0 0 0 / 0.18);
+    font-size: var(--text-sm); transition: opacity 0.2s, transform 0.3s cubic-bezier(.22,1,.36,1), filter 0.2s;
+  }
+  .palette[data-starting-style], .palette[data-ending-style] { opacity: 0; filter: blur(2px); transform: translate(-50%, 6px) scale(0.98); }
+  .palette-search { display: flex; align-items: center; gap: 0.6em; padding: 0.75rem 0.9rem; color: var(--fg-muted); border-radius: 12.8px 12.8px 0 0; background: var(--surface); border: var(--hair) solid var(--rule); border-bottom: 0; }
+  .palette-input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--fg); font: inherit; font-size: 16px; /* no iOS zoom */ }
+  .palette-input:focus { outline: none; }
+  .palette-esc, .palette-foot kbd { font: inherit; font-size: 0.8em; padding: 0.05em 0.4em; border-radius: 5px; border: var(--hair) solid var(--rule); background: var(--surface-raised); color: var(--fg-muted); }
+  .palette-list {
+    max-height: min(24rem, 55vh); overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 0.3rem;
+    list-style: none; border: var(--hair) solid var(--rule); border-radius: 0 0 12.8px 12.8px; scroll-padding-block: 2rem;
+    /* Thin scrollbar that sits inside the card. */
+    scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--fg) 18%, transparent) transparent;
+    /* Scroll shadows: covers that scroll with the content hide soft shades
+       fixed to the edges, so a shade shows only where there's more to see. */
+    --shade: rgb(0 0 0 / 0.1);
+    background:
+      linear-gradient(var(--surface) 30%, transparent) top / 100% 2.5rem no-repeat local,
+      linear-gradient(transparent, var(--surface) 70%) bottom / 100% 2.5rem no-repeat local,
+      radial-gradient(farthest-side at 50% 0, var(--shade), transparent) top / 100% 0.75rem no-repeat scroll,
+      radial-gradient(farthest-side at 50% 100%, var(--shade), transparent) bottom / 100% 0.75rem no-repeat scroll,
+      var(--surface);
+  }
+  .palette-group { padding: 0.6rem 0.6rem 0.25rem; color: var(--fg-muted); font-size: 0.85em; }
+  .palette-item {
+    display: flex; width: 100%; align-items: center; gap: 0.65em; padding: 0.5rem 0.6rem; border: 0; border-radius: 8px;
+    background: transparent; color: var(--fg); font: inherit; text-align: start; cursor: pointer;
+  }
+  .palette-item.is-active { background: var(--surface-raised); }
+  .dark .palette-list { --shade: rgb(0 0 0 / 0.75); }
+  .palette-icon { display: inline-flex; align-items: center; justify-content: center; width: 1em; height: 1em; color: var(--fg-muted); }
+  .palette-icon .mark { height: 0.9em; margin: 0; vertical-align: 0; }
+  .palette-logo { display: inline-flex; width: 1.05em; height: 1.05em; }
+  .palette-logo img { width: 100%; height: 100%; border-radius: 22%; }
+  .palette-item.is-active .palette-icon { color: var(--fg); }
+  .palette-label { flex-shrink: 0; }
+  .palette-hint { flex: 1; min-width: 0; text-align: end; color: var(--fg-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .palette-empty { padding: 0.9rem 0.6rem; color: var(--fg-muted); }
+  .palette-foot { display: flex; gap: 1.2em; padding: 0.55rem 0.9rem 0.45rem; color: var(--fg-muted); font-size: 0.85em; }
+  .palette-foot span { display: inline-flex; align-items: center; gap: 0.3em; }
+  @media (hover: none) { .palette-foot, .palette-esc { display: none; } }
+
+  /* ── CV: Harvard structure, the site's type. One size throughout; prints to A4. ── */
+  .cv-head { text-align: center; margin-block-end: 1.5lh; }
+  .cv-head h1 { font-size: 1.4em; line-height: 1.2; }
+  .cv-contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1em; margin-block-start: 0.4lh; }
+  .cv-actions { margin-block-start: 1lh; }
+  .cv-section + .cv-section { margin-block-start: 1.4lh; }
+  .cv-heading { display: flex; align-items: center; gap: 0.6em; margin-block-end: 0.6lh; color: var(--fg-muted); }
+  .cv-heading::after { content: ""; flex: 1; height: var(--hair); background: var(--rule); }
+  .cv-entries { list-style: none; padding: 0; }
+  .cv-entries > li + li { margin-block-start: 0.7lh; }
+  .cv-row { display: flex; justify-content: space-between; gap: 1em; }
+  .cv-row > :last-child { flex-shrink: 0; text-align: end; }
+  .cv-points { list-style: none; padding: 0; margin-block-start: 0.15lh; }
+  .cv-points li + li { margin-block-start: 0.2lh; }
+  .cv-skills > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); column-gap: 1em; }
+  .cv-skills > div + div { margin-block-start: 0.3lh; }
+  .cv-skills dd { display: flex; flex-wrap: wrap; gap: 0.15em 0.9em; }
+  .cv-skill { display: inline-flex; align-items: center; gap: 0.35em; white-space: nowrap; }
+  .cv-skill svg { width: 0.9em; height: 0.9em; flex-shrink: 0; overflow: visible; fill: currentColor; }
+  .cv-contact .mark { color: var(--fg-muted); }
+  @media (max-width: 40rem) {
+    .cv-row { flex-direction: column; gap: 0; }
+    .cv-row > :last-child { text-align: start; }
+    .cv-skills > div { grid-template-columns: 1fr; }
+  }
+  @media print {
+    /* Zero page margin drops the browser's date/title/URL lines; padding puts the margin back. */
+    @page { size: A4; margin: 0; }
+    body { padding: 13mm 16mm; font-size: 9.5pt; line-height: 1.35; letter-spacing: 0; background: #fff; color: #000;
+      /* The PDF gets shared, so never embed a trial font in it. */
+      font-family: var(--font-inter), system-ui, sans-serif !important; }
+    body > :not(.shell), .shell > :not(main), .cv-actions { display: none !important; }
+    .shell { display: block; min-height: 0; }
+    .site-main { padding: 0; max-width: none; }
+    .cv { --fg-muted: #555; --rule: #ccc; }
+    .cv a { text-decoration: none; }
+    .cv-section { break-inside: avoid; }
+  }
+
+  /* ── /dev specimen ── */
+  .dev-swatch { display: grid; grid-template-columns: 1.25em 11em minmax(0, 1fr) max-content; gap: 0.75em; align-items: center; }
+  .dev-marks { display: flex; gap: 1em; font-size: 3em; line-height: 1.3; }
+  .dev-marks p { position: relative; padding-inline: 0.15em; box-shadow: var(--object-ring); }
+  /* Cap-height centre: 0.375em above the baseline, which sits 0.292em above the line box bottom in Suisse at 1.3. */
+  .dev-capline { position: absolute; inset-inline: 0; bottom: calc(0.292em + 0.375em); height: 1px; background: var(--signal); opacity: 0.6; }
+  .dev-chip { width: 1em; height: 1em; border-radius: 3px; box-shadow: var(--object-ring); }
+}

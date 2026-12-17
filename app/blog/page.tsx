@@ -1,32 +1,40 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { pageMeta } from "@/lib/meta";
+import NewPost from "@/components/NewPost";
+import PageHead from "@/components/PageHead";
+import Rows from "@/components/Rows";
 import { getBlogPosts } from "@/lib/blog";
+import { canEdit } from "@/lib/can-edit";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description: "Posts by zeriax.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Writing",
+  description: "Posts by Egor Gaynutdinov (zeriax).",
+  path: "/blog",
+});
 
-export default function BlogPage() {
+export default async function BlogPage() {
   const posts = getBlogPosts();
-
   return (
-    <div className="span-all">
-      <header className="page-head">
-        <h1 className="page-title">Blog</h1>
-      </header>
-      <ul className="rows col">
-        {posts.map((post) => (
-          <li key={post.slug}>
-            <Link href={`/blog/${post.slug}`} className="row-link">
-              <span className="row-main">{post.title}</span>
-              <time className="row-side" dateTime={post.date}>
-                {new Date(post.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+    <>
+      <div className="blog-head">
+        <PageHead title="Writing" />
+        {(await canEdit()) && <NewPost />}
+      </div>
+      {posts.length === 0 ? (
+        <p className="project-section-text">Nothing here yet. Posts will show up here once they’re published.</p>
+      ) : (
+        <Rows
+          items={posts.map((post) => ({
+            name: post.draft ? <>{post.title} <span className="draft-tag">Draft</span></> : post.title,
+            href: `/blog/${post.slug}`,
+            meta: (
+              <time dateTime={post.date}>
+                {new Date(post.date).toLocaleDateString("en-GB", { month: "short", year: "numeric" })}
               </time>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
+            ),
+          }))}
+        />
+      )}
+    </>
   );
 }

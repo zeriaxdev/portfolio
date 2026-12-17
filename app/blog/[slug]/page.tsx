@@ -1,12 +1,13 @@
 import { getBlogPost, getBlogPosts } from "@/lib/blog";
-import { MDXRemote } from "next-mdx-remote/rsc";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import remarkGfm from "remark-gfm";
-import rehypeHighlight from "rehype-highlight";
-import rehypeSlug from "rehype-slug";
-import rehypeAutolinkHeadings from "rehype-autolink-headings";
-import { Pre, Table, P } from "@/components/MDXComponents";
+import { pageMeta } from "@/lib/meta";
+import Link from "next/link";
+import CopyLink from "@/components/CopyLink";
+import PostSettings from "@/components/PostSettings";
+import { canEdit } from "@/lib/can-edit";
+import PageHead from "@/components/PageHead";
+import Toc from "@/components/Toc";
 
 export async function generateStaticParams() {
   const posts = getBlogPosts();
@@ -27,26 +28,15 @@ export async function generateMetadata({
     return;
   }
 
-  const description = post.content.replace(/[#*`>\[\]]/g, "").substring(0, 160);
-
-  return {
+  const description = post.description || post.content.replace(/[#*`>\[\]]/g, "").replace(/\s+/g, " ").trim().slice(0, 160);
+  return pageMeta({
     title: post.title,
     description,
-    openGraph: {
-      title: post.title,
-      description,
-      type: "article",
-      publishedTime: post.date,
-      url: `https://zeriax.com/blog/${post.slug}`,
-      images: [{ url: `/blog/${post.slug}/opengraph-image`, width: 1200, height: 630 }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: post.title,
-      description,
-      images: [`/blog/${post.slug}/opengraph-image`],
-    },
-  };
+    path: `/blog/${post.slug}`,
+    image: `/blog/${post.slug}/opengraph-image`,
+    type: "article",
+    publishedTime: post.date,
+  });
 }
 
 export default async function BlogPostPage({
@@ -61,8 +51,14 @@ export default async function BlogPostPage({
     notFound();
   }
 
+  // Compiled by @next/mdx (plugins in next.config.ts, components in mdx-components.tsx).
+  const { default: Post } = await import(`@/content/blog/${post.slug}.mdx`);
+
+  const posts = getBlogPosts();
+  const next = posts[posts.findIndex((p) => p.slug === post.slug) + 1];
+
   return (
-    <section className="span-all">
+    <section>
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -75,51 +71,40 @@ export default async function BlogPostPage({
             dateModified: post.date,
             description: post.content.substring(0, 160),
             url: `https://zeriax.com/blog/${post.slug}`,
-            author: {
-              "@type": "Person",
-              name: "zeriaxdev",
-            },
+            author: { "@type": "Person", name: "Egor Gaynutdinov" },
           }),
         }}
       />
-      <header className="page-head">
-        <h1 className="page-title">{post.title}</h1>
-        <p className="page-lede">
-          <time dateTime={post.date}>
-            {new Date(post.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
-          </time>
-          , {post.readingTime} min read
-        </p>
-      </header>
-      <article className="col">
-        <MDXRemote
-          source={post.content}
-          options={{
-            mdxOptions: {
-              remarkPlugins: [remarkGfm],
-              rehypePlugins: [
-                rehypeHighlight,
-                rehypeSlug,
-                [
-                  rehypeAutolinkHeadings,
-                  {
-                    behavior: "wrap",
-                    properties: {
-                      className: ["heading-anchor"],
-                      ariaLabel: "Link to section",
-                    },
-                  },
-                ],
-              ],
-            },
-          }}
-          components={{
-            pre: Pre,
-            table: Table,
-            p: P,
-          }}
-        />
+      <div className="post-bar">
+        <Link href="/blog" className="post-btn"><span aria-hidden>←</span> Writing</Link>
+        <span className="post-bar-end">
+          {(await canEdit()) && (
+            <PostSettings slug={post.slug} meta={{ title: post.title, date: post.date, description: post.description, draft: post.draft }} />
+          )}
+          <CopyLink />
+        </span>
+      </div>
+      <PageHead
+        title={post.title}
+        lede={
+          <>
+            <time dateTime={post.date}>
+              {new Date(post.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
+            </time>
+            , {post.readingTime} min read
+          </>
+        }
+      />
+      <Toc />
+      <article className="prose">
+        <Post />
       </article>
+      {next && (
+        <Link href={`/blog/${next.slug}`} className="post-next">
+          <span>Next</span>
+          <strong>{next.title}</strong>
+        </Link>
+      )}
     </section>
   );
 }

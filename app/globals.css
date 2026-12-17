@@ -1,29 +1,18 @@
-/* ═══════════════════════════════════════════════════════════════════════════
-   Entry point only. Nothing is defined here — open the file you need:
-
-     styles/tokens.css       colours, type scale, spacing   ← start here
-     styles/typography.css   .t-display / .t-body / ...
-     styles/components.css   .btn / .list-row / .section / ...
-     styles/base.css         element defaults
-     styles/prose.css        MDX + syntax highlighting
-     styles/site.css         page compositions: home, work, rows
-   ═══════════════════════════════════════════════════════════════════════ */
+/* Entry point. tokens → base → ui; prose styles MDX articles. */
 
 @import "tailwindcss";
 
 @import "../styles/tokens.css";
 @import "../styles/base.css";
-@import "../styles/typography.css";
-@import "../styles/components.css";
+@import "../styles/ui.css";
 @import "../styles/prose.css";
-@import "../styles/site.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Expose tokens to Tailwind so `text-fg-muted`, `bg-surface` etc. work. */
 @theme inline {
-  --font-sans: "Inter Arrows", var(--font-inter);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans-override, "Suisse Int'l", "Suisse Int'l Trial", "Inter Arrows", var(--font-inter), ui-sans-serif, system-ui, sans-serif);
+  --font-mono: var(--font-mono-override, "Suisse Int'l Mono", "Suisse Int'l Mono Trial", var(--font-geist-mono), ui-monospace, monospace);
 
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);

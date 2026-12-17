@@ -1,19 +1,15 @@
 import type { MetadataRoute } from "next";
-import { getBlogPosts } from "@/lib/blog";
+import { listed } from "@/lib/work";
 
+// Writing is dev-only, so it's left out.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const posts = getBlogPosts();
-
-  const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
-    url: `https://zeriax.com/blog/${post.slug}`,
-    lastModified: post.date,
-  }));
-
+  const base = "https://zeriax.com";
   return [
-    { url: "https://zeriax.com", lastModified: new Date() },
-    { url: "https://zeriax.com/blog", lastModified: new Date() },
-    { url: "https://zeriax.com/portfolio", lastModified: new Date() },
-    { url: "https://zeriax.com/socials", lastModified: new Date() },
-    ...postEntries,
+    { url: base },
+    { url: `${base}/portfolio` },
+    { url: `${base}/portfolio/dollardeploy` },
+    ...listed.filter((p) => p.overview).map((p) => ({ url: `${base}/portfolio/${p.slug}` })),
+    { url: `${base}/socials` },
+    { url: `${base}/cv` },
   ];
 }

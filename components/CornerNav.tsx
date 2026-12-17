@@ -1,14 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import Button from "@/components/ui/Button";
-import { GithubIcon, EmailIcon } from "@/components/Footer";
 import { useThemeHotkey } from "@/hooks/useThemeHotkey";
 
+// Writing stays dev-only until there are real posts.
 const links = [
-  { href: "/blog", label: "Blog" },
-  { href: "/portfolio", label: "Portfolio" },
-  { href: "/socials", label: "Socials" },
+  { href: "/portfolio", label: "Work" },
+  ...(process.env.NODE_ENV === "development" ? [{ href: "/blog", label: "Writing" }] : []),
+  { href: "/socials", label: "Contact" },
 ];
 
 export default function CornerNav() {
@@ -16,36 +16,15 @@ export default function CornerNav() {
   const pathname = usePathname();
 
   return (
-    <div className="corner-bar">
-      <div className="corner-group">
-        <Button href="/">zeriax</Button>
-      </div>
-
-      <nav className="corner-group" aria-label="Main">
+    <header className="site-nav">
+      <Link href="/" className="site-nav-name" aria-label="zeriax, home" aria-current={pathname === "/" ? "page" : undefined}>
+        zer<span className="wm-i">i<span className="row-base" aria-hidden /></span>ax
+      </Link>
+      <nav className="site-nav-links" aria-label="Main">
         {links.map(({ href, label }) => (
-          <Button key={href} href={href} active={pathname.startsWith(href)}>
-            {label}
-          </Button>
+          <Link key={href} href={href} aria-current={pathname.startsWith(href) ? "page" : undefined}>{label}</Link>
         ))}
       </nav>
-
-      <div className="corner-group">
-        <Button
-          href="https://github.com/zeriaxdev/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub"
-          iconOnly
-          glyph={<GithubIcon />}
-        />
-        <Button
-          href="mailto:contact@zeriax.com"
-          variant="primary"
-          glyph={<EmailIcon />}
-        >
-          Email me
-        </Button>
-      </div>
-    </div>
+    </header>
   );
 }

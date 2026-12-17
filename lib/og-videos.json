@@ -1,0 +1,146 @@
+{
+  "/": {
+    "url": "/og/home-bff7eeab.mp4",
+    "image": "/og/home-7a0fe296.png",
+    "width": 1200,
+    "height": 630,
+    "seconds": 5,
+    "bytes": 29616,
+    "sha256": "bff7eeabad69f4bebda93b05425ff512fb1666b90991caf9f2166a03c9f807f7"
+  },
+  "/cv": {
+    "url": "/og/cv-86ed2997.mp4",
+    "image": "/og/cv-a88262e8.png",
+    "width": 1200,
+    "height": 630,
+    "seconds": 5,
+    "bytes": 24930,
+    "sha256": "86ed29974e4654faba7c8c7213fec19162e6b09da2dbf29dfdf850d4c4475786"
+  },
+  "/portfolio": {
+    "url": "/og/work-19b380db.mp4",
+    "image": "/og/work-ae95486e.png",
+    "width": 1200,
+    "height": 630,
+    "seconds": 5,
+    "bytes": 25785,
+    "sha256": "19b380db2a369172d39aa3f01409e78c5303065db96e7969d740b95d250c860d"
+  },
+  "/portfolio/archrice": {
+    "url": "/og/archrice-72c148a1.mp4",
+    "image": "/og/archrice-92e83df0.png",
+    "width": 1200,
+    "height": 630,
+    "seconds": 5,
+    "bytes": 23686,
+    "sha256": "72c148a1ba57c54433af63cab889713e64ca290e8e4c03c79d45aa41ef89779f"
+  },
+  "/portfolio/buckshot-roulette-mac": {
+    "url": "/og/buckshot-roulette-mac-3f5cd74d.mp4",
+    "image": "/og/buckshot-roulette-mac-5679db1b.png",
+    "width": 1200,
+    "height": 630,
+    "seconds": 5,
+    "bytes": 28268,
+    "sha256": "3f5cd74da74bbe6de87f4278d01cd6043bb428ec125817246da17b9d0b10a1d8"
+  },
+  "/portfolio/dollardeploy": {
+    "url": "/og/dollardeploy-0c0d27d3.mp4",
+    "image": "/og/dollardeploy-6c3ea259.png",
+    "width": 1200,
+    "height": 630,
+    "seconds": 5,
+    "bytes": 26044,
+    "sha256": "0c0d27d3dc9de0ea4557ac7fcc83bf4dea271cc5d4c2b62f72b506427a58143f"
+  },
+  "/portfolio/k-ruoka-scraper": {
+    "url": "/og/k-ruoka-scraper-460ff6ec.mp4",
+    "image": "/og/k-ruoka-scraper-def65b0d.png",
+    "width": 1200,
+    "height": 630,
+    "seconds": 5,
+    "bytes": 27345,
+    "sha256": "460ff6ec45941e011665561e9205423e5bf64e57d537d79969c9b0c8c47c95a0"
+  },
+  "/portfolio/mac-schoolmenu": {
+    "url": "/og/mac-schoolmenu-dfa9364e.mp4",
+    "image": "/og/mac-schoolmenu-c8cb2645.png",
+    "width": 1200,
+    "height": 630,
+    "seconds": 5,
+    "bytes": 25975,
+    "sha256": "dfa9364ea31d37022194d025e1a159b4a6d21ead66862324defa66d43ff53975"
+  },
+  "/portfolio/mcmove": {
+    "url": "/og/mcmove-d75d5d27.mp4",
+    "image": "/og/mcmove-ca343b7d.png",
+    "width": 1200,
+    "height": 630,
+    "seconds": 5,
+    "bytes": 24875,
+    "sha256": "d75d5d27e4de774d725a51be6d22d9962d0b6f2a1adc75d211d7920e0629c30a"
+  },
+  "/portfolio/menu-api": {
+    "url": "/og/menu-api-2728f2b0.mp4",
+    "image": "/og/menu-api-9c76d506.png",
+    "width": 1200,
+    "height": 630,
+    "seconds": 5,
+    "bytes": 24890,
+    "sha256": "2728f2b0189199aa3be80b9f58c99f0a24c7862719a4e74da68238c0217efe03"
+  },
+  "/portfolio/metalport": {
+    "url": "/og/metalport-5052f8df.mp4",
+    "image": "/og/metalport-bbd9772d.png",
+    "width": 1200,
+    "height": 630,
+    "seconds": 5,
+    "bytes": 26880,
+    "sha256": "5052f8df2bce331dd54f31cade24f71de0d8f7e594e0f43e0dedab7194c60f40"
+  },
+  "/portfolio/solidtime-cli": {
+    "url": "/og/solidtime-cli-5c317afc.mp4",
+    "image": "/og/solidtime-cli-4c8be90a.png",
+    "width": 1200,
+    "height": 630,
+    "seconds": 5,
+    "bytes": 24357,
+    "sha256": "5c317afcccdc15ab5b8b5ea599aa51d7cf322cd50162f2a48e7abd4c2478b025"
+  },
+  "/portfolio/tcv-mods": {
+    "url": "/og/tcv-mods-79d20da3.mp4",
+    "image": "/og/tcv-mods-4b469f03.png",
+    "width": 1200,
+    "height": 630,
+    "seconds": 5,
+    "bytes": 26324,
+    "sha256": "79d20da34ec4aa771a0cb8511932d05abdc36de1250a589f25bac8c4f739e326"
+  },
+  "/portfolio/wiki-refresh": {
+    "url": "/og/wiki-refresh-025cad22.mp4",
+    "image": "/og/wiki-refresh-66325e2a.png",
+    "width": 1200,
+    "height": 630,
+    "seconds": 5,
+    "bytes": 24589,
+    "sha256": "025cad2288f414d8755da8595f829fade7f5ae0232ad51ee1104a42017809288"
+  },
+  "/portfolio/wilma-refresh": {
+    "url": "/og/wilma-refresh-795bac07.mp4",
+    "image": "/og/wilma-refresh-3e0576fa.png",
+    "width": 1200,
+    "height": 630,
+    "seconds": 5,
+    "bytes": 23898,
+    "sha256": "795bac070f86b14f020d1df9f718cc27862adb23a201aadf75f33793a938b409"
+  },
+  "/socials": {
+    "url": "/og/contact-a12a91f2.mp4",
+    "image": "/og/contact-8304ec76.png",
+    "width": 1200,
+    "height": 630,
+    "seconds": 5,
+    "bytes": 20357,
+    "sha256": "a12a91f24fcb006ad9f432ed7703cf448874fd27c3d27eadf7a8e7a106221602"
+  }
+}

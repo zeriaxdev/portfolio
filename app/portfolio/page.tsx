@@ -1,62 +1,36 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { A, Console, Row } from "@/components/work/parts";
-import { projects } from "@/lib/projects";
-import { consoles, ddCase, hidden, notes, projectConsole } from "@/lib/work";
+import { pageMeta } from "@/lib/meta";
+import PageHead from "@/components/PageHead";
+import Background from "@/components/Background";
+import Rows from "@/components/Rows";
+import { groups } from "@/lib/projects";
+import { listed, projectHref } from "@/lib/work";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Work",
-  description: "Product design at DollarDeploy, and small tools by zeriax.",
-};
+  description: "Product design at DollarDeploy, and smaller side projects by Egor Gaynutdinov.",
+  path: "/portfolio",
+  image: "/portfolio/opengraph-image",
+});
 
-const href = (p: (typeof projects)[number]) => (p.overview ? `/portfolio/${p.slug}` : p.href);
 
 export default function Portfolio() {
-  const shown = projects.filter((p) => !hidden.has(p.slug));
-  const framed = shown.filter((p) => p.slug === "dollardeploy" || projectConsole[p.slug]);
-  const rest = shown.filter((p) => !framed.includes(p));
-
   return (
-    <div className="span-all">
-      <header className="page-head">
-        <h1 className="page-title">Work</h1>
-        <p className="page-lede">Product design at DollarDeploy, and small tools I build for myself and other people.</p>
-      </header>
+    <>
+      <PageHead title="Work" lede="Product design at DollarDeploy, and smaller side projects." />
 
-      <div className="col">
-        {framed.map((p) => {
-          const key = projectConsole[p.slug];
-          return (
-            <figure key={p.slug} className="work-fig">
-              <div className={`frame${key ? "" : " frame-wide"}`}>
-                {key ? (
-                  <Console console={consoles[key]} />
-                ) : (
-                  <>
-                    <Image src={`${ddCase.after.src}-light.webp`} alt={ddCase.after.alt} width={2000} height={1250} sizes="34rem" className="only-light frame-shot" />
-                    <Image src={`${ddCase.after.src}-dark.webp`} alt={ddCase.after.alt} width={2000} height={1250} sizes="34rem" className="only-dark frame-shot" />
-                  </>
-                )}
-              </div>
-              <Row name={p.name} href={href(p)} note={notes[p.slug] ?? p.description} as="h2" />
-            </figure>
-          );
-        })}
-      </div>
+      <Background />
 
-      <section className="work col" aria-labelledby="also-title">
-        <h2 id="also-title" className="section-title">Also</h2>
-        <ul className="rows">
-          {rest.map((p) => (
-            <li key={p.slug}>
-              <A href={href(p)} className="row-link">
-                <span className="row-main">{p.name}</span>
-                <span className="row-side">{notes[p.slug] ?? p.description}</span>
-              </A>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </div>
+      {groups.map((g) => (
+        <section key={g.id} className="section" aria-labelledby={g.id}>
+          <h2 id={g.id} className="section-label">{g.label}</h2>
+          <Rows
+            items={listed
+              .filter((p) => p.group === g.id)
+              .map((p) => ({ name: p.name, note: p.note, meta: p.kind, href: projectHref(p) }))}
+          />
+        </section>
+      ))}
+    </>
   );
 }

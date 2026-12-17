@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Inter } from "next/font/google";
+import { Geist_Mono, Inter, Newsreader } from "next/font/google";
 import ClientShell from "@/components/ClientShell";
+import DevEsqia from "@/components/DevEsqia";
+import { canEdit } from "@/lib/can-edit";
 import "./globals.css";
 
-// Inter Variable with its optical-size axis: text cuts at body sizes,
-// display cuts on headings, chosen automatically by size.
+// Fallback for Suisse: same x-height and cap height; Inter Tight ran ~7% narrower.
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  axes: ["opsz"],
+});
+
+// Serif for definitions and quotes only.
+const newsreader = Newsreader({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
 });
 
 const geistMono = Geist_Mono({
@@ -17,38 +24,60 @@ const geistMono = Geist_Mono({
 });
 
 const siteDescription =
-  "zeriax — software engineer building web apps, CLI tools, and Discord bots. Self-hosting and free software enthusiast.";
+  "Egor Gaynutdinov (zeriax): product designer at DollarDeploy in Helsinki, and side projects.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://zeriax.com"),
   title: {
-    default: "zeriax",
+    default: "Egor Gaynutdinov · zeriax",
     template: "%s · zeriax",
   },
   description: siteDescription,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "zeriax",
+    title: "Egor Gaynutdinov · zeriax",
     description: siteDescription,
     type: "website",
-    url: "https://zeriax.com",
+    url: "/",
     siteName: "zeriax",
+    locale: "en_GB",
   },
   twitter: {
-    card: "summary",
-    title: "zeriax",
+    card: "summary_large_image",
+    title: "Egor Gaynutdinov · zeriax",
     description: siteDescription,
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${inter.variable} ${geistMono.variable} antialiased font-sans`}
-      >
+    <html lang="en" className={`${inter.variable} ${geistMono.variable} ${newsreader.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Profile verification for accounts no longer listed on the page. */}
+        <link rel="me" href="https://mementomori.social/@zeriax" />
+        <link rel="me" href="https://matrix.to/#/@egorrg:matrix.org" />
+        {/* Trial fonts are local-only (gitignored folders, test licences). Never linked in production. */}
+        {process.env.NEXT_PUBLIC_TRIAL_FONTS === "1" && (
+          <>
+            {/* eslint-disable-next-line @next/next/no-css-tags */}
+            <link rel="stylesheet" href="/fonts/suisse-trial/trial.css" />
+            {/* eslint-disable-next-line @next/next/no-css-tags */}
+            <link rel="stylesheet" href="/fonts/trials/trials.css" />
+            <link rel="stylesheet" href="/fonts/trials2/trials.css" />
+            {/* eslint-disable-next-line @next/next/no-css-tags */}
+            <link rel="stylesheet" href="/fonts/trial/trial.css" />
+          </>
+        )}
+      </head>
+      {/* Font variables live on <html>: the :root theme stacks reference them, and a
+          variable that points at one defined lower down is invalid (that silently
+          dropped every font to system-ui). */}
+      <body className="antialiased">
         <ClientShell>{children}</ClientShell>
+        {/* Edit posts on the page in dev: ⌘⌥E. Not over Tailscale Funnel (lib/can-edit.ts). */}
+        {(await canEdit()) && <DevEsqia />}
       </body>
     </html>
   );

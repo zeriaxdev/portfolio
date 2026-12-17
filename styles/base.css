@@ -1,8 +1,7 @@
-/* Element defaults. Everything else is a token or a component. */
+/* Element defaults and the text helpers every page shares. */
 
 /* Google's Inter subsets leave out arrows, so ← fell back to Arial's long
-   thin one. This is Inter's own arrows only (U+2190–2199, 5KB), first in
-   the sans stack; unicode-range keeps it to those characters.
+   thin one. Inter's own arrows only (U+2190–2199), first in the sans stack.
    Inter © The Inter Project Authors, SIL Open Font License 1.1. */
 @font-face {
   font-family: "Inter Arrows";
@@ -13,33 +12,87 @@
 }
 
 @layer base {
-  /* A thin, quiet thumb on a page-coloured track. The track gets its own
-     colour because a transparent one shows the root background, which is
-     sky on the homepage (for the rubber band) all the way down. */
   html {
     scrollbar-gutter: stable;
     scrollbar-width: thin;
     scrollbar-color: color-mix(in srgb, var(--fg) 22%, var(--surface)) var(--surface);
   }
-  /* Safari still reads only the prefixed version. */
-  ::-webkit-scrollbar { width: 8px; height: 8px; background: var(--surface); }
-  ::-webkit-scrollbar-thumb { border-radius: var(--radius-full); background: color-mix(in srgb, var(--fg) 22%, var(--surface)); }
 
   body {
+    overflow-x: clip;
     background: var(--surface);
     color: var(--fg);
-    /* Root only — never per component. */
+    font-family: var(--font-body-override, var(--font-sans-override, var(--font-sans)));
+    font-size: var(--text-base);
+    line-height: var(--leading);
+    letter-spacing: var(--tracking);
+    font-kerning: normal;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    text-rendering: optimizeLegibility;
   }
 
-  ::selection {
-    background: var(--accent);
-    color: #fff;
-  }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+  h1, h2, h3 { font-size: inherit; font-weight: 400; }
 
-  input[type="checkbox"] {
-    @apply w-4 h-4 accent-neutral-900 dark:accent-neutral-100;
+  ::selection { background: var(--fg); color: var(--surface); }
+
+  /* Keyboard focus only; quiet, and it follows rounded corners. */
+  :focus-visible { outline: 1.5px solid color-mix(in srgb, var(--fg) 55%, transparent); outline-offset: 2px; }
+}
+
+@layer components {
+  .muted { color: var(--fg-muted); }
+  .small { font-size: var(--text-sm); line-height: 1.45; letter-spacing: 0; }
+  .t-mono { font-family: var(--font-mono-override, var(--font-mono)); font-size: var(--text-xs); letter-spacing: 0; }
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  /* The tight underline: hairline, close to the baseline, ink on hover. */
+  .t-link {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.16em;
+    text-decoration-skip-ink: auto;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    transition: text-decoration-color var(--dur) var(--ease);
+  }
+  .t-link:hover { text-decoration-color: currentColor; }
+  /* Brand links (components/BrandLink.tsx): an underlined link with the site's
+     logo. Ink at rest; on hover logo, text and underline take the brand colour,
+     pre-mixed per theme to stay 4.5:1 readable (lib/brand.ts). */
+  .brand-link {
+    color: inherit; white-space: nowrap;
+    text-decoration: underline 1px color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 0.17em;
+    transition: color 0.2s, text-decoration-color 0.2s;
+  }
+  .brand-icon { display: inline-block; width: 0.8em; height: 0.8em; margin-inline-end: 0.3em; vertical-align: -0.06em; fill: var(--fg-muted); transition: fill 0.2s; }
+  .brand-link:is(:hover, :focus-visible) { color: var(--brand-l); text-decoration-color: currentColor; }
+  .brand-link:is(:hover, :focus-visible) .brand-icon { fill: currentColor; }
+  .dark .brand-link:is(:hover, :focus-visible) { color: var(--brand-d); }
+
+  /* A company name in running text: weight says "link", no underline. */
+  .t-org { color: inherit; font-weight: 500; text-decoration: none; }
+  .t-org:hover { opacity: 0.7; }
+  /* Extra info, not a link: a close dotted underline. */
+  .t-hint { text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 0.12em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); cursor: default; }
+  .t-hint:focus-visible { outline: none; text-decoration-color: currentColor; }
+
+  /* Small tooltip above a .tip-host, on hover or focus (tap on phones). */
+  .tip-host { position: relative; }
+  .tip {
+    position: absolute; inset-inline-start: 50%; bottom: calc(100% + 0.35em); z-index: 5;
+    padding: 0.2em 0.6em; border-radius: 999px; white-space: nowrap; pointer-events: none;
+    background: var(--fg); color: var(--surface); font-size: var(--text-sm); line-height: 1.5;
+    opacity: 0; filter: blur(2px); transform: translate(-50%, 0.25em);
+    transition: opacity 0.2s, filter 0.2s, transform 0.3s cubic-bezier(.22,1,.36,1);
+  }
+  .tip-host:is(:hover, :focus-visible, :focus) .tip { opacity: 1; filter: none; transform: translate(-50%, 0); }
+
+  .only-dark { display: none !important; }
+  .dark .only-light { display: none !important; }
+  .dark .only-dark { display: block !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; }
   }
 }

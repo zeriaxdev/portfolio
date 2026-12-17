@@ -1,84 +1,58 @@
-import { Compare, Motion, SkyOverscroll } from "@/components/work/client";
-import { A, Console, Row } from "@/components/work/parts";
-import { consoles, ddCase, pricingMotion } from "@/lib/work";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { pageMeta } from "@/lib/meta";
+import Background from "@/components/Background";
+import Clock from "@/components/Clock";
+import { ContactMark, DollarDeployMark } from "@/components/Marks";
+import Rows from "@/components/Rows";
+import { contact, listed, projectHref } from "@/lib/work";
 
-const more = [
-  { href: "/portfolio/solidtime-cli", label: "solidtime-cli" },
-  { href: "/portfolio/mcmove", label: "mcmove" },
-  { href: "/portfolio/k-ruoka-scraper", label: "k-ruoka-scraper" },
-  { href: "/portfolio/mac-schoolmenu", label: "mac-schoolmenu" },
-];
+export const metadata: Metadata = pageMeta({
+  title: "Egor Gaynutdinov",
+  description: "Egor Gaynutdinov (zeriax): product designer at DollarDeploy in Helsinki, and side projects.",
+  path: "/",
+});
 
 export default function Home() {
   return (
-    <div className="span-all">
-      {/* A dithered sky behind the top of the page; it fades into the page colour. */}
-      <div className="home-sky" aria-hidden suppressHydrationWarning>
-        {/* Before first paint: pick one of three cloud tiles and a random start. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "(function(e){e.dataset.v=1+Math.floor(Math.random()*3);e.style.setProperty('--sky-r',Math.random().toFixed(3))})(document.currentScript.parentElement)",
-          }}
+    <>
+      <header className="page-head">
+        <h1>
+          Egor Gaynutdinov, product designer at{" "}
+          <a className="t-org" href="https://dollardeploy.com" target="_blank" rel="noopener noreferrer">
+            <DollarDeployMark />DollarDeploy
+          </a>{" "}
+          in <Clock />.
+        </h1>
+        <p className="page-lede">
+          I also study electricity and automation alongside upper secondary school, and I’ve been writing code since 2021.
+        </p>
+      </header>
+
+      <Background />
+
+      <section className="section" aria-labelledby="work">
+        <h2 id="work" className="section-label">Selected work</h2>
+        <Rows
+          items={listed
+            .filter((p) => p.featured)
+            .map((p) => ({
+              name: p.name,
+              note: p.note,
+              meta: p.kind,
+              href: projectHref(p),
+            }))}
         />
-        <div className="home-sky-clouds" />
-      </div>
-      <SkyOverscroll />
-      <section className="home-hero on-sky" aria-labelledby="home-title">
-        <h1 id="home-title" className="home-title">Hi, I&apos;m zeriax.</h1>
-        <p className="home-sub">
-          I&apos;m a student and a part-time product designer at DollarDeploy. I also build small
-          tools for things people use every day.
-        </p>
-        <div className="actions">
-          <A href="#work" className="quiet-btn is-solid">See the work</A>
-          <A href="mailto:contact@zeriax.com" className="quiet-btn">Email me</A>
-        </div>
+        <p className="section-more"><Link className="more-link" href="/portfolio">All work <span aria-hidden>→</span></Link></p>
       </section>
 
-      <section id="work" className="work col-wide" aria-labelledby="dd-title">
-        <header className="work-head">
-          <h2 id="dd-title" className="section-title">DollarDeploy</h2>
-          <p className="work-meta">
-            Product designer since 2025, working on the landing, pricing, app shell, settings and AI agent.
-          </p>
-        </header>
-
-        <figure className="work-fig">
-          <div className="frame frame-wide">
-            <Compare before={ddCase.before} after={ddCase.after} w={2000} h={1250} />
-          </div>
-          <Row name="Landing" href={ddCase.landing} note={ddCase.landingNote} />
-        </figure>
-
-        <figure className="work-fig">
-          <div className="frame frame-wide">
-            <Motion {...pricingMotion} />
-          </div>
-          <Row name="Pricing" href={ddCase.pricing} note={ddCase.pricingNote} />
-        </figure>
+      <section className="section" aria-labelledby="contact">
+        <h2 id="contact" className="section-label">Contact</h2>
+        <Rows
+          variant="contact"
+          items={contact.slice(0, 4).map((c) => ({ name: c.label, mark: <ContactMark icon={c.icon} label="" />, note: c.handle, href: c.href }))}
+        />
       </section>
-
-      <section className="work col" aria-labelledby="more-title">
-        <h2 id="more-title" className="section-title">More</h2>
-        <figure className="work-fig">
-          <div className="frame">
-            <Console console={consoles.menu} />
-          </div>
-          <Row name="menu-api" href="/portfolio/menu-api" note="Finnish school lunches as one JSON shape" />
-        </figure>
-        <p className="work-also">
-          Also{" "}
-          {more.map((l, i) => (
-            <span key={l.href}>
-              <A href={l.href} className="t-link">{l.label}</A>
-              {i < more.length - 2 ? ", " : i === more.length - 2 ? " and " : ". "}
-            </span>
-          ))}
-          <A href="/portfolio" className="t-link">See all work</A>
-        </p>
-      </section>
-
-    </div>
+    </>
   );
 }

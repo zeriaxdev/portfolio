@@ -1,10 +1,13 @@
+import { projects } from "@/lib/projects";
+
 /* What the site shows of projects beyond lib/projects.ts: real output and
    captures, plus the DollarDeploy case. Nothing here is mocked up. */
 
 /** A console line: [text, colour]. Colours: p prompt, c command, k subcommand,
  *  f flag, s string, n number, b boolean, d dim. Unmarked text is plain. */
 export type Seg = [string, ("p" | "c" | "k" | "f" | "s" | "n" | "b" | "d")?];
-export type Console = { label: string; lines: Seg[][] };
+/** `kind` picks the header glyph and line numbers; `hl` lists 0-based lines to highlight. */
+export type Console = { label: string; lines: Seg[][]; kind?: "shell" | "json"; hl?: number[] };
 
 /** Real output. Whitespace in help text is condensed and long values are
  *  trimmed with "…"; solidtime-cli ran against its own demo server, whose
@@ -12,6 +15,7 @@ export type Console = { label: string; lines: Seg[][] };
 export const consoles = {
   solidtime: {
     label: "solidtime-cli",
+    hl: [7],
     lines: [
       [["$ ", "p"], ["solidtime ", "c"], ["report ", "k"], ["--from ", "f"], ["2026-01-01 ", "n"], ["--to ", "f"], ["2026-01-31", "n"]],
       [["2026-01-01 .. 2026-01-31", "d"]],
@@ -25,6 +29,7 @@ export const consoles = {
   },
   solidtimeDelete: {
     label: "solidtime-cli",
+    hl: [6],
     lines: [
       [["$ ", "p"], ["solidtime ", "c"], ["delete ", "k"], ["--from ", "f"], ["2026-01-01 ", "n"], ["--to ", "f"], ["2026-01-31 ", "n"], ["--project ", "f"], ["Internal", "s"]],
       [["DATE            TIME         HOURS  PROJECT", "d"]],
@@ -45,8 +50,20 @@ export const consoles = {
       [["  update  ", "k"], ["Check Modrinth for newer mod versions…"]],
     ],
   },
+  // metalport's three commands, from its README.
+  metalport: {
+    label: "metalport",
+    kind: "shell",
+    lines: [
+      [["$ ", "p"], ["tools/metalport ", "c"], ["lookup ", "k"], ["\"Bopl Battle\"", "s"], ["          # Steam app ID and depot", "d"]],
+      [["$ ", "p"], ["tools/metalport ", "c"], ["check ", "k"], ["/path/to/Windows/game", "s"], ["   # go/no-go, builds nothing", "d"]],
+      [["$ ", "p"], ["tools/metalport ", "c"], ["port ", "k"], ["/path/to/Windows/game", "s"], ["    # builds ports/<Game>/<Game>.app", "d"]],
+    ],
+  },
   kruoka: {
     label: "k-ruoka-scraper",
+    kind: "json",
+    hl: [2],
     lines: [
       [["{", "d"]],
       [["  \"name\"", "f"], [": "], ["\"Oddlygood Barista…\"", "s"], [","]],
@@ -74,6 +91,7 @@ export const consoles = {
 
 /** The console each project shows on /portfolio and on its own page. */
 export const projectConsole: Partial<Record<string, keyof typeof consoles>> = {
+  metalport: "metalport",
   "solidtime-cli": "solidtimeDelete",
   mcmove: "mcmove",
   "k-ruoka-scraper": "kruoka",
@@ -83,18 +101,8 @@ export const projectConsole: Partial<Record<string, keyof typeof consoles>> = {
 /** Projects kept in the data but not shown on the site. */
 export const hidden = new Set(["peek", "zenith"]);
 
-/** A few words per project for list rows, design.how style. */
-export const notes: Record<string, string> = {
-  dollardeploy: "Landing, pricing and the app, at work",
-  "solidtime-cli": "Time tracking CLI in Go",
-  mcmove: "Minecraft mods to servers over SFTP",
-  "k-ruoka-scraper": "Grocery prices as an API and MCP",
-  "menu-api": "Finnish school lunches as one JSON shape",
-  "mac-schoolmenu": "School lunch in the macOS menu bar",
-  archrice: "My Arch and bspwm dotfiles",
-  "maykbot-ts": "School Discord bot, archived",
-  "ruoka-rs": "School menu CLI in Rust, archived",
-};
+/** Projects shown in lists. DollarDeploy lives under Experience instead. */
+export const listed = projects.filter((p) => !hidden.has(p.slug) && p.slug !== "dollardeploy");
 
 export type Side = { src: string; label: string; alt: string };
 
@@ -122,3 +130,16 @@ export const pricingMotion = {
   label:
     "Screen recording of the DollarDeploy pricing cards: as the pointer moves across each plan's button, that card's dithered background shifts to the plan's colour.",
 };
+
+/** Detail page when there is drafted copy, else the outbound link. */
+export const projectHref = (p: (typeof projects)[number]) => (p.overview ? `/portfolio/${p.slug}` : p.href);
+
+/** Ways to reach me. `icon` keys map to marks in components/Marks.tsx. */
+export const contact: { label: string; handle: string; href: string; icon: string }[] = [
+  { label: "Email", handle: "contact@zeriax.com", href: "mailto:contact@zeriax.com", icon: "email" },
+  { label: "LinkedIn", handle: "egor-gaynutdinov", href: "https://www.linkedin.com/in/egor-gaynutdinov/", icon: "linkedin" },
+  { label: "GitHub", handle: "zeriaxdev", href: "https://github.com/zeriaxdev", icon: "github" },
+  { label: "X", handle: "@zeriaxdev", href: "https://x.com/zeriaxdev", icon: "x" },
+  { label: "Bluesky", handle: "@zeriax.com", href: "https://bsky.app/profile/zeriax.com", icon: "bluesky" },
+  { label: "PGP", handle: "F915 0CF8", href: "/pgpkey.txt", icon: "pgp" },
+];
