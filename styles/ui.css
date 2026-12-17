@@ -449,8 +449,7 @@
   .cv-row { display: flex; justify-content: space-between; gap: 1em; }
   .cv-row > :last-child { flex-shrink: 0; text-align: end; }
   .cv-points { list-style: none; padding: 0; margin-block-start: 0.15lh; }
-  .cv-points li { padding-inline-start: 1em; text-indent: -1em; }
-  .cv-points li::before { content: "–\00a0\00a0"; color: var(--fg-muted); }
+  .cv-points li + li { margin-block-start: 0.2lh; }
   .cv-skills > div { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); column-gap: 1em; }
   .cv-skills > div + div { margin-block-start: 0.3lh; }
   .cv-skills dd { display: flex; flex-wrap: wrap; gap: 0.15em 0.9em; }

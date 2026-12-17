@@ -193,6 +193,57 @@ export const projects: Project[] = [
     },
     overview:
       "Mods for The Choicer Voicer, a small party game I love. Everything fits into the game’s own menus, buttons and fonts, so it feels like part of the game rather than bolted on. The installer builds a modded copy and never touches the original; on a Mac it builds a native app from the Windows download.",
+    walkthrough: {
+      title: "What the Mac installer does",
+      intro: "The game only ships for Windows. One double-click builds a native Mac app from your own download, with the mods you pick.",
+      diagram: {
+        label: "Install on Mac.command",
+        lines: [
+          "own the game?    y",
+          "Downloads/     ►  TCV 0.5.3 .zip",
+          "mods?          ►  pick from 4",
+          "build tools    ►  Godot 4.4.1, GDRE",
+          "~/Applications ►  The Choicer Voicer",
+          "Online (F9)    ►  UDP 7654",
+        ],
+      },
+      steps: [
+        {
+          title: "Find your copy",
+          text: "Download the game’s Windows ZIP from your itch.io library and leave it in Downloads. If it’s somewhere else, drag it onto the installer window.",
+          lines: [0, 1],
+          stat: { value: "0.5.3", label: "the standard Windows download" },
+        },
+        {
+          title: "Pick the mods",
+          text: "Community Packs, Multiplayer, Save as video and Translations. Press Enter to take each one. Multiplayer needs Community Packs, and Save as video needs FFmpeg.",
+          lines: [2],
+          stat: { value: "4", label: "features, each optional" },
+        },
+        {
+          title: "Fetch the build tools",
+          text: "Godot 4.4.1 and GDRETools 2.6.3 from their official GitHub releases, each checked against a fixed SHA-256 hash and cached, so later builds are faster.",
+          lines: [3],
+          stat: { value: "~330 MB", label: "once, the first time" },
+        },
+        {
+          title: "Build a native app",
+          text: "The app lands in the Applications folder in your home folder. Your original download is never changed. Allow the microphone the first time it opens.",
+          lines: [4],
+        },
+        {
+          title: "Play online",
+          text: "Open Online (F9). One player hosts, everyone else joins by address. Tailscale is the easiest way to play over the internet, and everyone needs the same port.",
+          lines: [5],
+          stat: { value: "7654", label: "default UDP port" },
+        },
+        {
+          title: "Update later",
+          text: "Nothing updates on its own. Run the new installer: your old app stays until the new one is built and signed, then goes to the Trash. Packs, dubs and settings aren’t touched.",
+          lines: [4],
+        },
+      ],
+    },
     highlights: [
       "Community Packs: search, download and remove GameBanana packs from the main menu",
       "Online multiplayer for Gameshow and Dub Mode, with packs shared across the lobby",
@@ -220,10 +271,10 @@ export const projects: Project[] = [
         lines: [
           "own the game?     y",
           "steam console  ►  download_depot",
-          "build tools    ►  Godot 4.4, GodotSteam",
+          "build tools    ►  Godot, GodotSteam",
           "game data      ►  fixes + MAC page",
           "Steam library  ►  Play button",
-          "~/Applications ►  Buckshot Roulette.app",
+          "~/Applications ►  Buckshot Roulette",
         ],
       },
       steps: [
@@ -401,6 +452,55 @@ export const projects: Project[] = [
     tags: ["Rust", "SFTP", "CLI"],
     overview:
       "Getting a single-player or Modrinth instance onto a hosted game server normally means a slow web file manager, or copying as root and then fixing ownership by hand. mcmove goes over the panel’s SFTP from your machine instead, so files land owned by the server user by construction — no root, no chown.",
+    walkthrough: {
+      title: "How a move works",
+      intro: "One wizard, over the SFTP every Pelican and Pterodactyl server already has. No root, no web file manager.",
+      diagram: {
+        label: "mcmove",
+        lines: [
+          "add-server ►  sftp://…:2022",
+          "instance   ►  mods/ config/ saves/",
+          "pick       ►  Mods, World, Config",
+          "world      ►  level-name in sync",
+          "backup?    ►  server files first",
+          "upload     ►  as the server user",
+        ],
+      },
+      steps: [
+        {
+          title: "Save a server",
+          text: "Paste the connection string from the panel’s SFTP Details once. Your panel password is never stored: it’s asked when connecting, or you use an SSH key.",
+          lines: [0],
+          stat: { value: "2022", label: "default SFTP port on the panel" },
+        },
+        {
+          title: "Point at your instance",
+          text: "The local folder with mods/, config/ and saves/, from single-player or a Modrinth instance. It’s remembered per server.",
+          lines: [1],
+        },
+        {
+          title: "Tick what to move",
+          text: "Mods, World and Config, in any mix.",
+          lines: [2],
+        },
+        {
+          title: "Keep the world loadable",
+          text: "It lists the worlds in saves/, confirms the target name and keeps level-name in server.properties in sync, the usual reason a moved world silently doesn’t load.",
+          lines: [3],
+        },
+        {
+          title: "Back up first",
+          text: "Before overwriting anything, it offers to back up the server’s current files.",
+          lines: [4],
+        },
+        {
+          title: "Upload as the server user",
+          text: "SFTP writes as the server user, so ownership is right without root or chown. Mods are patched, not replaced: unchanged ones stay, client-only mods like shaders are kept off the server, and mods added on the server are never touched.",
+          lines: [5],
+          stat: { value: "0", label: "chown or root needed" },
+        },
+      ],
+    },
     highlights: [
       "Mods are patched, not wiped — it diffs your local instance against the server and only adds, updates or removes what actually changed",
       "Mods you added directly on the server are never touched",
