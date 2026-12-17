@@ -25,8 +25,11 @@ type PreProps = React.ComponentProps<"pre"> & {
 export function Pre({ children, ...props }: PreProps) {
   const ref = useRef<HTMLPreElement>(null);
   const { copied, copy } = useCopy();
-  const code = React.Children.only(children) as React.ReactElement<{ className?: string }>;
-  const lang = /language-([\w-]+)/.exec(code.props.className ?? "")?.[1] ?? "";
+  // The <code> element; tools like Esqia can add text nodes beside it in dev.
+  const parts = React.Children.toArray(children);
+  const code = parts.find(React.isValidElement) as React.ReactElement<{ className?: string }> | undefined;
+  if (process.env.NODE_ENV === "development" && parts.length > 1) console.warn("Pre: extra children", parts.map((p) => (React.isValidElement(p) ? p.type : JSON.stringify(p))));
+  const lang = /language-([\w-]+)/.exec(code?.props.className ?? "")?.[1] ?? "";
   const diff = props["data-diff"] != null;
   // Copy what the file looks like now: every line but the removed ones, without numbers.
   const text = () =>

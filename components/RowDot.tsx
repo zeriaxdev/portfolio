@@ -101,8 +101,13 @@ export default function RowDot() {
       if (!name || !base) return;
       const fs = parseFloat(getComputedStyle(name).fontSize);
       const d = 0.25 * fs; // a90: 5px at 20px
-      const x = name.getBoundingClientRect().left + scrollX - 0.75 * fs - d / 2;
-      const y = base.getBoundingClientRect().top + scrollY - 0.34 * fs - d / 2;
+      // Two-line rows with a logo: left of the logo, centred on it. Otherwise
+      // a90's spot: 0.75em left of the name, at x-height middle.
+      const logo = row.classList.contains("has-mark") ? row.querySelector(".mark")?.getBoundingClientRect() : undefined;
+      const x = (logo ? logo.left : name.getBoundingClientRect().left) + scrollX - 0.75 * fs - d / 2;
+      const y = logo
+        ? logo.top + logo.height / 2 + scrollY - d / 2
+        : base.getBoundingClientRect().top + scrollY - 0.34 * fs - d / 2;
       const wasAway = away;
       away = true;
       if (!home && !wasAway) put({ x, y, w: d, h: d, round: true }, { instant: true, opacity: 0 });
