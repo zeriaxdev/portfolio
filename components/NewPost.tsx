@@ -10,7 +10,7 @@ export default function NewPost() {
   const [error, setError] = useState("");
   const [pending, start] = useTransition();
 
-  if (!open) return <button type="button" className="post-btn new-post" onClick={() => setOpen(true)}>+ New post</button>;
+  if (!open) return <button type="button" className="new-post" onClick={() => setOpen(true)}>New post +</button>;
   return (
     <form
       className="new-post-form"

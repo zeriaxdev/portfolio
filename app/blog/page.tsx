@@ -13,8 +13,10 @@ export default function BlogPage() {
   const posts = getBlogPosts();
   return (
     <>
-      <PageHead title="Writing" />
-      {process.env.NODE_ENV === "development" && <div className="post-bar"><NewPost /></div>}
+      <div className="blog-head">
+        <PageHead title="Writing" />
+        {process.env.NODE_ENV === "development" && <NewPost />}
+      </div>
       <Rows
         items={posts.map((post) => ({
           name: post.title,

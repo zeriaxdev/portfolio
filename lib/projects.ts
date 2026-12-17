@@ -147,6 +147,27 @@ export const projects: Project[] = [
     description: "Unofficial native macOS build of Buckshot Roulette from your own Steam copy.",
     href: "https://github.com/zeriaxdev/buckshot-roulette-mac",
     tags: ["C", "Godot", "macOS"],
+    overview:
+      "Buckshot Roulette is Windows-only on Steam. This installer takes the copy you already own and builds a native Mac app from it on your own Mac: Metal graphics, the Steam overlay, invites, achievements and online lobbies with Windows players, no Wine or CrossOver. There are no game files in the download, and the game checks with Steam that you own it every time it starts.",
+    highlights: [
+      "One double-click installer: it fetches the Windows depot through Steam's console, ports the game to Godot 4.4 and signs the app on your Mac",
+      "An optional Play button in Steam, added to that one game's entry and nothing else",
+      "Updates itself from GitHub releases; your old app stays until the new one is built and checked",
+      "A practice table against three bots that never touches Steam or your saves",
+    ],
+    sections: [
+      {
+        title: "What the installer adds",
+        text: "The game's scenes, models, textures and audio stay exactly as shipped.",
+        rows: [
+          { name: "Steam", note: "The official GodotSteam plug-in", meta: "Overlay, lobbies" },
+          { name: "Ownership check", note: "Asks Steam you own the game, every start", meta: "Courtesy, not DRM" },
+          { name: "Godot 4.4 fixes", note: "Scripts, table rendering, scene-change crashes", meta: "Metal" },
+          { name: "MAC page", note: "FPS limit and counter, Fill Screen for 16:10", meta: "Options" },
+          { name: "Discord", note: "Shows you playing Buckshot Roulette", meta: "Status" },
+        ],
+      },
+    ],
   },
   {
     slug: "dollardeploy",

@@ -51,7 +51,7 @@ export function Row({ name, href, note, as: H = "h3" }: { name: string; href: st
 const LANG_COLOR: Record<string, string> = {
   Python: "#3572A5", TypeScript: "#3178c6", JavaScript: "#f1e05a", "C#": "#178600", C: "#555555", "C++": "#f34b7d",
   "Objective-C": "#438eff", Swift: "#F05138", Shell: "#89e051", Rust: "#dea584", Go: "#00ADD8", HTML: "#e34c26",
-  CSS: "#663399", Kotlin: "#A97BFF", Lua: "#000080", Java: "#b07219", Dockerfile: "#384d54", MDX: "#fcb32c",
+  CSS: "#663399", Kotlin: "#A97BFF", GDScript: "#355570", "Objective-C++": "#6866fb", Lua: "#000080", Java: "#b07219", Dockerfile: "#384d54", MDX: "#fcb32c",
 };
 
 /** GitHub-style language split: a thin bar, then the top languages with shares. */

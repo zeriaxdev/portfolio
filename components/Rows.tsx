@@ -15,6 +15,7 @@ function action(href: string) {
   if (href.startsWith("mailto:")) return "Write";
   if (/\.(txt|pdf|asc)$/.test(href)) return "Download ↓";
   if (href.startsWith("/") || href.startsWith("#")) return "Open";
+  if (href.includes("github.com/")) return "GitHub ↗";
   return "Visit ↗";
 }
 
