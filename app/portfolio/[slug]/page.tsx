@@ -39,7 +39,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         ...(gh.release ? [{ name: "Release", mark: <ContactMark icon="tag" label="" />, note: gh.release, href: `${project.href}/releases/latest` }] : []),
         ...(gh.languages.length ? [{ name: gh.languages.length > 1 ? "Languages" : "Language", mark: <ContactMark icon="code" label="" />, note: <Languages languages={gh.languages} /> }] : []),
         gh.latest
-          ? { name: "Latest", mark: <ContactMark icon="commit" label="" />, note: <>{gh.latest.message} <span className="muted">· {day(gh.latest.date)}</span></>, href: gh.latest.url }
+          ? { name: "Latest", mark: <ContactMark icon="commit" label="" />, note: (
+              <span className="commit">
+                <span className="commit-msg">{gh.latest.message}</span>
+                {gh.latest.additions != null && gh.latest.deletions != null && (
+                  <span className="diffstat" aria-label={`${gh.latest.additions} lines added, ${gh.latest.deletions} removed`}>
+                    <span className="diffstat-add">+{gh.latest.additions}</span>
+                    <span className="diffstat-del">−{gh.latest.deletions}</span>
+                  </span>
+                )}
+                <span className="muted commit-date">{day(gh.latest.date)}</span>
+              </span>
+            ), href: gh.latest.url }
           : { name: "Updated", mark: <ContactMark icon="commit" label="" />, note: month(gh.pushed), href: `${project.href}/commits` },
       ]
     : project.href
