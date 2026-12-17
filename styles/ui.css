@@ -217,8 +217,29 @@
   .project-shot { display: block; width: 100%; height: auto; border-radius: var(--radius-md); box-shadow: var(--object-ring); }
   .project-text { max-width: 36em; text-wrap: pretty; }
   .project-list { list-style: none; padding: 0; margin-block-start: 1lh; color: var(--fg-muted); max-width: 36em; }
-  .project-list li { padding-inline-start: 1em; text-indent: -1em; }
-  .project-list li::before { content: "–\00a0\00a0"; }
+  /* Bullets are drawn dots (the hover dot's shape), centred on the first line. */
+  .project-list li { position: relative; padding-inline-start: 1.1em; }
+  .project-list li::before {
+    content: ""; position: absolute; inset-inline-start: 0.3em; top: calc(0.5lh - 0.12em);
+    width: 0.24em; height: 0.24em; border-radius: 50%; background: currentColor; opacity: 0.7;
+  }
+
+  /* Project links: grey until hovered, then the brand's colour (Simple Icons),
+     mixed toward the text colour so it reads in both themes. */
+  .project-links { display: flex; flex-wrap: wrap; gap: 0.5em; margin-block-start: 1lh; }
+  .project-link {
+    --brand: var(--fg);
+    display: inline-flex; align-items: center; gap: 0.45em; height: 2em; padding-inline: 0.8em;
+    border: var(--hair) solid var(--rule); border-radius: 999px; color: var(--fg-muted);
+    font-size: var(--text-sm); text-decoration: none; transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+  }
+  .project-link svg { width: 1em; height: 1em; fill: currentColor; transition: fill 0.2s; }
+  .project-link:is(:hover, :focus-visible) {
+    color: color-mix(in oklab, var(--brand) 55%, var(--fg));
+    border-color: color-mix(in oklab, var(--brand) 40%, var(--rule));
+    background: color-mix(in oklab, var(--brand) 8%, transparent);
+  }
+  .project-link:is(:hover, :focus-visible) svg { fill: var(--brand); }
   .project-foot { margin-block-start: 2lh; }
   .caption { display: flex; justify-content: space-between; gap: 1em; margin-block-start: 0.5lh; }
 

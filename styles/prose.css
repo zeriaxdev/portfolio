@@ -110,7 +110,12 @@
   .prose a:not(.heading-anchor, .row, .post-btn) { color: inherit; text-decoration: underline 1px color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 0.17em; transition: text-decoration-color 0.2s; }
   .prose a:not(.heading-anchor, .row, .post-btn):hover { text-decoration-color: currentColor; }
   .prose :is(ul, ol):not(.rows, .shortcuts) { padding-inline-start: 1.2em; }
-  .prose ul:not(.rows, .shortcuts) { list-style: disc; }
+  .prose ul:not(.rows, .shortcuts) { list-style: none; padding-inline-start: 1.1em; }
+  .prose ul:not(.rows, .shortcuts) > li { position: relative; }
+  .prose ul:not(.rows, .shortcuts) > li::before {
+    content: ""; position: absolute; inset-inline-start: -0.8em; top: calc(0.5lh - 0.12em);
+    width: 0.24em; height: 0.24em; border-radius: 50%; background: currentColor; opacity: 0.7;
+  }
   .prose ol { list-style: decimal; }
   .prose :is(ul, ol):not(.rows) > li + li { margin-block-start: 0.3em; }
   .prose .rows { line-height: var(--leading); }

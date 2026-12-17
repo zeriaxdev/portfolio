@@ -19,6 +19,8 @@ export interface Project {
   /** Drafted from the repo README. A project without one has no detail page. */
   overview?: string;
   highlights?: string[];
+  /** Buttons under the intro: stores, mod sites. A Download for the latest GitHub release is added automatically. */
+  actions?: { label: string; href: string; brand?: string }[];
   /** Extra fact rows for the page foot, e.g. a private repo or a store listing that isn't live yet. */
   links?: { name: string; note: string; href?: string; icon?: string }[];
   /** Extra headed parts for projects with more to say: text, rows, or both. */
@@ -135,8 +137,8 @@ export const projects: Project[] = [
       "Online multiplayer for Gameshow and Dub Mode, with packs shared across the lobby",
       "Save a dub as an MP4 with your voice mixed in",
       "Caption translations that sit under the pack’s original line",
-      "Also published on GameBanana",
     ],
+    actions: [{ label: "GameBanana", href: "https://gamebanana.com/mods/741068", brand: "gamebanana" }],
   },
   {
     slug: "buckshot-roulette-mac",

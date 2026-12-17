@@ -6,6 +6,7 @@ import PageHead from "@/components/PageHead";
 import { Compare, Motion } from "@/components/work/client";
 import { ContactMark } from "@/components/Marks";
 import Marquee from "@/components/Marquee";
+import ProjectLinks from "@/components/ProjectLinks";
 import { Console, Languages, Row } from "@/components/work/parts";
 import Rows, { type RowItem } from "@/components/Rows";
 import { repoStats } from "@/lib/github";
@@ -102,6 +103,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       )}
 
       <p className="project-text">{project.overview}</p>
+      <ProjectLinks actions={project.actions} release={gh?.release} repo={gh ? project.href : undefined} />
 
       {project.highlights && project.highlights.length > 0 && (
         <ul className="project-list">
