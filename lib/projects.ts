@@ -61,12 +61,12 @@ export const projects: Project[] = [
       diagram: {
         label: "port.py",
         lines: [
-          "Windows depot      ─clone─►  Data/",
-          "Unity Mac player   ───────►  MacOS/",
-          "Mono libs (macOS)  ───────►  Managed/",
-          "D3D11 ─HLSLcc─► Metal ────►  Shaders",
-          "native stand-ins   ───────►  Plugins/",
-          "codesign -s -      ───────►  Game.app",
+          "Windows depot      ─clone─▸  Data/",
+          "Unity Mac player   ───────▸  MacOS/",
+          "Mono libs (macOS)  ───────▸  Managed/",
+          "D3D11 ─HLSLcc─▸ Metal ────▸  Shaders",
+          "native stand-ins   ───────▸  Plugins/",
+          "codesign -s -      ───────▸  Game.app",
         ],
       },
       steps: [
@@ -200,11 +200,11 @@ export const projects: Project[] = [
         label: "Install on Mac.command",
         lines: [
           "own the game?    y",
-          "Downloads/     ►  TCV 0.5.3 .zip",
-          "mods?          ►  pick from 4",
-          "build tools    ►  Godot 4.4.1, GDRE",
-          "~/Applications ►  The Choicer Voicer",
-          "Online (F9)    ►  UDP 7654",
+          "Downloads/     ▸  TCV 0.5.3 .zip",
+          "mods?          ▸  pick from 4",
+          "build tools    ▸  Godot 4.4.1, GDRE",
+          "~/Applications ▸  The Choicer Voicer",
+          "Online (F9)    ▸  UDP 7654",
         ],
       },
       steps: [
@@ -270,11 +270,11 @@ export const projects: Project[] = [
         label: "Install Buckshot Roulette.command",
         lines: [
           "own the game?     y",
-          "steam console  ►  download_depot",
-          "build tools    ►  Godot, GodotSteam",
-          "game data      ►  fixes + MAC page",
-          "Steam library  ►  Play button",
-          "~/Applications ►  Buckshot Roulette",
+          "steam console  ▸  download_depot",
+          "build tools    ▸  Godot, GodotSteam",
+          "game data      ▸  fixes + MAC page",
+          "Steam library  ▸  Play button",
+          "~/Applications ▸  Buckshot Roulette",
         ],
       },
       steps: [
@@ -458,12 +458,12 @@ export const projects: Project[] = [
       diagram: {
         label: "mcmove",
         lines: [
-          "add-server ►  sftp://…:2022",
-          "instance   ►  mods/ config/ saves/",
-          "pick       ►  Mods, World, Config",
-          "world      ►  level-name in sync",
-          "backup?    ►  server files first",
-          "upload     ►  as the server user",
+          "add-server ▸  sftp://…:2022",
+          "instance   ▸  mods/ config/ saves/",
+          "pick       ▸  Mods, World, Config",
+          "world      ▸  level-name in sync",
+          "backup?    ▸  server files first",
+          "upload     ▸  as the server user",
         ],
       },
       steps: [
