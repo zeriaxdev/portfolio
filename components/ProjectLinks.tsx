@@ -29,10 +29,10 @@ export default function ProjectLinks({ actions = [], release, repo }: { actions?
         const icon = a.brand ? BRANDS[a.brand] : undefined;
         const color = icon ? brandColor(icon.hex) : undefined;
         return (
-          <a key={a.href} className="project-link" href={a.href} target="_blank" rel="noopener noreferrer" style={color ? ({ "--brand": color } as React.CSSProperties) : undefined}>
-            {icon ? <svg viewBox="0 0 24 24" aria-hidden><path d={icon.path} /></svg> : <span aria-hidden>{a.download ? "↓" : "↗"}</span>}
+          <a key={a.href} className={a.download ? "project-link is-download" : "project-link"} href={a.href} target="_blank" rel="noopener noreferrer" style={color ? ({ "--brand": color } as React.CSSProperties) : undefined}>
+            {icon && <span className="icon"><svg viewBox="0 0 24 24" aria-hidden><path d={icon.path} /></svg></span>}
             {a.label}
-            {icon && <span aria-hidden>↗</span>}
+            <span className="arrow" aria-hidden>{a.download ? "↓" : "↗"}</span>
           </a>
         );
       })}
