@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { DialRoot, useDialKit } from "dialkit";
 import "dialkit/styles.css";
 import { FontPicker, fontFamilyForId } from "@/components/FontPicker";
@@ -37,16 +37,22 @@ function applyFont(fontId: string, scope: FontScope) {
   }
 }
 
-export default function DesignTweaker() {
-  // null until the stored choice is read, so nothing saves the default over it.
-  const [stored, setFont] = useState<string | null>(null);
-  const font = stored ?? "suisse";
+/* The chosen font lives in localStorage; read it as an external store so the
+   server render (no storage) and the first client render agree. */
+const FONT_KEY = "zeriax-font";
+const onFontChange = (cb: () => void) => {
+  window.addEventListener("storage", cb);
+  window.addEventListener(FONT_KEY, cb);
+  return () => { window.removeEventListener("storage", cb); window.removeEventListener(FONT_KEY, cb); };
+};
+const readFont = () => { try { return localStorage.getItem(FONT_KEY); } catch { return null; } };
+const setFont = (id: string) => {
+  try { localStorage.setItem(FONT_KEY, id); } catch {}
+  window.dispatchEvent(new Event(FONT_KEY));
+};
 
-  useEffect(() => {
-    let saved: string | null = null;
-    try { saved = localStorage.getItem("zeriax-font"); } catch {}
-    setFont(saved ?? "suisse");
-  }, []);
+export default function DesignTweaker() {
+  const font = useSyncExternalStore(onFontChange, readFont, () => null) ?? "suisse";
 
   const values = useDialKit(
     "Design",
@@ -66,7 +72,6 @@ export default function DesignTweaker() {
 
   useEffect(() => {
     applyFont(font, values.scope as FontScope);
-    if (stored) try { localStorage.setItem("zeriax-font", stored); } catch {}
     const root = document.documentElement;
     // Only override a token once its dial moves, so the responsive defaults
     // (17px on phones, 20px on desktop) stay in charge otherwise.
@@ -75,7 +80,7 @@ export default function DesignTweaker() {
     set("--text-base", values.bodySize, 1.25, "rem");
     set("--leading", values.leading, 1.3, "");
     set("--tracking", values.tracking, 0, "em");
-  }, [font, stored, values.scope, values.bodySize, values.leading, values.tracking]);
+  }, [font, values.scope, values.bodySize, values.leading, values.tracking]);
 
   return (
     <>

@@ -24,7 +24,8 @@ export default function Toc() {
 
   useEffect(() => {
     const els = [...document.querySelectorAll<HTMLElement>(".prose h2[id], .prose h3[id]")];
-    setHeads(els.map((e) => ({ id: e.id, text: e.textContent ?? "" })));
+    // The headings are read from the rendered post, so set them a frame later.
+    const frame = requestAnimationFrame(() => setHeads(els.map((e) => ({ id: e.id, text: e.textContent ?? "" }))));
     const io = new IntersectionObserver(
       (entries) => {
         const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
@@ -33,7 +34,7 @@ export default function Toc() {
       { rootMargin: "0px 0px -70% 0px" }
     );
     els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
+    return () => { cancelAnimationFrame(frame); io.disconnect(); };
   }, []);
 
   useEffect(() => {
