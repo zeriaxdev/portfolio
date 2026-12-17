@@ -14,6 +14,38 @@
   /* Writing index: the dev-only New post sits on the title line, quiet like the nav. */
   .blog-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; }
   .blog-head > .page-head { flex: 1; }
+  /* Bar: back on the left; settings and copy on the right; the settings panel
+     wraps below at full width. */
+  .post-bar { flex-wrap: wrap; gap: 0.75em 0.5em; }
+  .post-bar-end { display: contents; }
+  .post-bar-end > .post-btn:first-child:not(:only-child) { margin-inline-start: auto; }
+  .draft-dot { width: 0.45em; height: 0.45em; border-radius: 50%; background: #e0a43a; }
+  .draft-tag { color: #b97d14; font-size: var(--text-sm); }
+  .dark .draft-tag { color: #e9b555; }
+
+  /* Dev-only post settings panel: the site's card, fields in rows. */
+  .post-settings {
+    order: 10; flex-basis: 100%; display: grid; gap: 0.6em; padding: 1em; border: var(--hair) solid var(--rule);
+    border-radius: 16px; background: var(--surface-raised); font-size: var(--text-sm);
+  }
+  .post-settings label, .post-settings-row { display: grid; grid-template-columns: 7em minmax(0, 1fr); align-items: center; gap: 1em; }
+  .post-settings label > span, .post-settings-row > span { color: var(--fg-muted); }
+  .post-settings :is(input, textarea) {
+    width: 100%; padding: 0.45em 0.7em; border: var(--hair) solid var(--rule); border-radius: 10px;
+    background: var(--surface); color: var(--fg); font: inherit; font-size: 16px; resize: vertical;
+  }
+  .post-settings :is(input, textarea):focus { outline: none; border-color: var(--fg-muted); }
+  .segmented { display: inline-flex; justify-self: start; padding: 2px; border-radius: 999px; background: var(--surface); border: var(--hair) solid var(--rule); }
+  .segmented button { padding: 0.3em 0.9em; border: 0; border-radius: 999px; background: none; color: var(--fg-muted); font: inherit; cursor: pointer; }
+  .segmented button[aria-checked="true"] { background: var(--fg); color: var(--surface); }
+  .post-settings-note { color: var(--fg-muted); font-size: 0.9em; }
+  .post-settings-actions { display: flex; align-items: center; gap: 0.5em; }
+  .post-settings-actions button { padding: 0.4em 1em; border: 0; border-radius: 999px; font: inherit; cursor: pointer; }
+  .post-settings-actions .primary { background: var(--fg); color: var(--surface); }
+  .post-settings-actions .quiet { background: none; color: var(--fg-muted); }
+  .post-settings-actions .danger { background: none; color: #c2553f; padding-inline: 0; }
+  .post-settings-actions button:disabled { opacity: 0.5; cursor: default; }
+
   .new-post { border: 0; padding: 0; background: none; color: var(--fg-muted); font: inherit; cursor: pointer; transition: color 0.2s; }
   .new-post:hover { color: var(--fg); }
   /* The form takes exactly the title line's height, so nothing below moves. */
@@ -74,7 +106,7 @@
      its header would claim every block is that file. Hide the copied name and
      icon while editing; the real ones come back when the page refreshes. */
   .esqia-editor .code-head .code-icon, .esqia-editor .code-head .code-name { display: none; }
-  .esqia-editor .code-head::before { content: "Code"; color: var(--c-text, var(--fg-muted)); }
+  .esqia-editor .code-head::before { content: "Editing code · first line // file.ts names it"; color: var(--c-text, var(--fg-muted)); }
   .prose a:not(.heading-anchor, .row, .post-btn) { color: inherit; text-decoration: underline 1px color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 0.17em; transition: text-decoration-color 0.2s; }
   .prose a:not(.heading-anchor, .row, .post-btn):hover { text-decoration-color: currentColor; }
   .prose :is(ul, ol):not(.rows, .shortcuts) { padding-inline-start: 1.2em; }

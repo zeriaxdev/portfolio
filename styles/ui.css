@@ -185,9 +185,14 @@
     mask-image: linear-gradient(90deg, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent);
   }
   @media (prefers-reduced-motion: no-preference) {
-    .marquee[data-overflow] { animation: marquee-fade var(--t) ease-in-out 2s infinite alternate both; }
-    .marquee[data-overflow] .marquee-track { animation: marquee-move var(--t) ease-in-out 2s infinite alternate both; }
+    /* Steady speed with only a short soften at each end (not an ease over the whole run). */
+    .marquee[data-overflow] { --ease: linear(0, 0.006 3%, 0.024 6%, 0.05 9%, 0.08 12%, 0.92 88%, 0.95 91%, 0.976 94%, 0.994 97%, 1); }
+    .marquee[data-overflow] { animation: marquee-fade var(--t) var(--ease) 2s infinite alternate both; }
+    .marquee[data-overflow] .marquee-track { animation: marquee-move var(--t) var(--ease) 2s infinite alternate both; }
   }
+  /* Hovering the row pauses it in place, so the line can be read and clicked. */
+  a.row:is(:hover, :focus-visible) .marquee,
+  a.row:is(:hover, :focus-visible) .marquee-track { animation-play-state: paused; }
   @keyframes marquee-move { to { transform: translateX(calc(-1 * var(--d))); } }
   @keyframes marquee-fade {
     0% { --fl: 0px; --fr: 1.5em; }
@@ -195,8 +200,9 @@
     88% { --fr: 1.5em; }
     100% { --fl: 1.5em; --fr: 0px; }
   }
-  .diffstat { display: inline-flex; flex-shrink: 0; align-self: center; border-radius: 0.4em; overflow: hidden; font-size: var(--text-sm); font-variant-numeric: tabular-nums; line-height: 1.5; }
-  .diffstat > span { padding-inline: 0.45em; }
+  /* On the text baseline like the words beside it; even padding keeps the pill centred on them. */
+  .diffstat { display: inline-flex; flex-shrink: 0; align-self: baseline; align-items: baseline; border-radius: 0.4em; overflow: hidden; font-size: var(--text-sm); font-variant-numeric: tabular-nums; line-height: 1.3; }
+  .diffstat > span { padding: 0.1em 0.45em; }
   .diffstat-add { color: #12974a; background: rgb(18 151 74 / 0.12); }
   .diffstat-del { color: #c2553f; background: rgb(194 85 63 / 0.12); }
   .dark .diffstat-add { color: #3ddc84; background: rgb(25 219 105 / 0.16); }

@@ -1,10 +1,71 @@
 ---
-title: "Markdown: Syntax"
-description: "A comprehensive Markdown test document."
-date: "2026-04-09"
-author: "zeriax"
-tags: ["mdx", "markdown", "testing", "blog"]
+title: "Reference"
+description: "Every block a post can use, then a full Markdown syntax test. Draft: never shown on the live site."
+date: "2026-12-17"
+draft: true
 ---
+
+A reference for what a post can do. Inline code looks like `remark-gfm`, and keys like `kbd:⌘ K`. Everything in the first half can be edited on the page with Esqia (⌘⌥E); the second half is the classic Markdown syntax test.
+
+## Code
+
+Fenced code gets the panel, a file icon and a copy button. A `title` sets the header.
+
+```ts title="next.config.ts"
+export default withMDX(nextConfig, {
+  pageExtensions: ["ts", "tsx", "mdx"],
+  experimental: { mdxRs: true },
+});
+```
+
+```diff title="package.json" start="12" unchanged="11"
+   "dependencies": {
+     "next": "16.4.5",
+-    "ws": "8.21.3"
++    "ws": "8.23.0"
+   }
+ }
+```
+
+Real output from a project, straight from the site's data:
+
+<Output name="solidtimeDelete" />
+
+## Boxes
+
+Written as code blocks with a special language, so they stay editable on the page.
+
+```definition
+com·mod·i·ty /kəˈmɒdɪti/
+an article of trade or commerce, especially a product.
+something of use, advantage, or value.
+```
+
+"Good design is as little design as possible." — Dieter Rams · Ten principles for good design
+
+```prompt
+Based on everything you know about me, suggest a few small tools I could build that I'd actually use. For each idea, say what it would do and why you suggested it.
+```
+
+### Live components
+
+Anything from the site can sit in a post. This list is the real one, so hover it.
+
+<Demo caption="The row list from the home page">
+  <Rows items={[
+    { name: "metalport", note: "Windows Unity games natively on Apple Silicon", meta: "Tooling", href: "/portfolio/metalport" },
+    { name: "Wiki Refresh", note: "Wikipedia, a little quieter", meta: "Extension", href: "/portfolio/wiki-refresh" },
+    { name: "tcv-mods", note: "Multiplayer mods for The Choicer Voicer", meta: "Mod", href: "/portfolio/tcv-mods" },
+  ]} />
+</Demo>
+
+## Shortcuts
+
+- Open the command palette `kbd:⌘ K`
+- Toggle the theme `kbd:D`
+- Edit this page `kbd:⌘ ⌥ E`
+
+## Markdown syntax
 
 - [Overview](#overview)
   - [Philosophy](#philosophy)

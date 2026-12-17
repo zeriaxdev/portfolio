@@ -36,9 +36,10 @@ function CodeBox({ kind, raw }: { kind: string; raw: string }) {
   }
   if (kind === "quote") {
     const last = lines.at(-1) ?? "";
-    const credit = /^(—|–|--)\s*/.test(last) ? last.replace(/^(—|–|--)\s*/, "") : "";
+    const dash = /^(—|–|-{1,2}|~)\s*/;
+    const credit = lines.length > 1 && dash.test(last) ? last.replace(dash, "") : "";
     const body = (credit ? lines.slice(0, -1) : lines).join(" ");
-    const [by, ...rest] = credit.split(/\s+·\s+|,\s+/);
+    const [by, ...rest] = credit.split(/\s+[·*|]\s+|,\s+/);
     return <Quote by={by} source={rest.join(", ") || undefined}>{body}</Quote>;
   }
   return <Prompt>{lines.join("\n")}</Prompt>;
@@ -88,6 +89,14 @@ export function Table({ children, ...props }: React.ComponentProps<"table">) {
 /** Turns "![alt](src)\n*caption*" into a figure with a caption. */
 export function P({ children }: { children?: React.ReactNode }) {
   const arr = React.Children.toArray(children);
+  // "The quote." — Who · Where  → a quote box. A plain paragraph, so Esqia can edit it.
+  if (arr.every((c) => typeof c === "string")) {
+    const q = /^\s*[“"]([\s\S]+)[”"]\s*(?:—|–|-{1,2})\s*([\s\S]+?)\s*$/.exec(arr.join(""));
+    if (q) {
+      const [by, ...rest] = q[2].split(/\s+[·*|]\s+|,\s+/);
+      return <Quote by={by} source={rest.join(", ") || undefined}>{q[1]}</Quote>;
+    }
+  }
   const img = arr.find((c) => React.isValidElement(c) && c.type === "img");
   if (!img) return <p>{children}</p>;
   const caption = arr.find((c) => React.isValidElement(c) && c.type === "em") as React.ReactElement<{ children: React.ReactNode }> | undefined;

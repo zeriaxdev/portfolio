@@ -12,10 +12,9 @@ export default function Marquee({ children, className = "" }: { children: ReactN
     const b = box.current, t = track.current;
     if (!b || !t) return;
     const measure = () => {
-      const fade = parseFloat(getComputedStyle(b).fontSize) * 1.5;
       const over = t.scrollWidth - b.clientWidth;
       if (over <= 1) { delete b.dataset.overflow; return; }
-      const distance = over + fade; // travel past the fade so the last letter is clear
+      const distance = over + 2; // stop right at the last letter (the end fade is gone by then)
       b.dataset.overflow = "";
       b.style.setProperty("--d", `${distance}px`);
       b.style.setProperty("--t", `${Math.max(4, distance / 24)}s`); // ~24px a second

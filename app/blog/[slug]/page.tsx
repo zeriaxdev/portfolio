@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import Link from "next/link";
 import CopyLink from "@/components/CopyLink";
+import PostSettings from "@/components/PostSettings";
 import PageHead from "@/components/PageHead";
 import Toc from "@/components/Toc";
 
@@ -85,7 +86,12 @@ export default async function BlogPostPage({
       />
       <div className="post-bar">
         <Link href="/blog" className="post-btn"><span aria-hidden>←</span> Writing</Link>
-        <CopyLink />
+        <span className="post-bar-end">
+          {process.env.NODE_ENV === "development" && (
+            <PostSettings slug={post.slug} meta={{ title: post.title, date: post.date, description: post.description, draft: post.draft }} />
+          )}
+          <CopyLink />
+        </span>
       </div>
       <PageHead
         title={post.title}

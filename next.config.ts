@@ -38,14 +38,13 @@ const withMDX = createMDX({
 // blocks it can only move. So the boxes are written as code blocks with a
 // special language (rendered as boxes by lib/mdx), shortcuts as a list, and
 // these "/" snippets insert them ready to edit. A code block's file name lives
-// in the fence (title="…"), which Esqia keeps but can't edit: pick the snippet
-// with the right name, or change it in the .mdx file.
+// on the code's first line as a comment (// file.ts), which Esqia can edit.
 const fence = (lang: string, body: string, meta = "") => "```" + lang + (meta ? " " + meta : "") + "\n" + body + "\n```";
 const snippets = [
-  { name: "Code: TypeScript file", source: fence("ts", "export const example = true;", 'title="example.ts"') },
-  { name: "Code: shell", source: fence("bash", "npm install") },
-  { name: "Code: diff", source: fence("diff", ' unchanged line\n-removed line\n+added line', 'title="file.ts"') },
-  { name: "Quote", source: fence("quote", "The quote.\n— Who · Where") },
+  { name: "File", source: fence("ts", "// example.ts\nexport const example = true;") },
+  { name: "Shell", source: fence("bash", "npm install") },
+  { name: "Diff", source: fence("diff", "// file.ts\n unchanged line\n-removed line\n+added line") },
+  { name: "Quote", source: '"The quote." — Who · Where' },
   { name: "Definition", source: fence("definition", "word /wɜːd/\nFirst meaning.\nSecond meaning.") },
   { name: "Prompt", source: fence("prompt", "The prompt to copy.") },
   { name: "Shortcuts", source: "- Open the menu `kbd:⌘ K`\n- Edit the page `kbd:⌘ ⌥ E`" },

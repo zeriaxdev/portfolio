@@ -38,7 +38,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         { name: "Source", mark: <ContactMark icon="github" label="" />, note: gh.repo, href: project.href },
         { name: "Stars", mark: <ContactMark icon="star" label="" />, note: gh.stars > 0 ? String(gh.stars) : "None yet, be the first", href: `${project.href}/stargazers` },
         ...(gh.release ? [{ name: "Release", mark: <ContactMark icon="tag" label="" />, note: gh.release, href: `${project.href}/releases/latest` }] : []),
-        ...(gh.languages.length ? [{ name: gh.languages.length > 1 ? "Languages" : "Language", mark: <ContactMark icon="code" label="" />, note: <Languages languages={gh.languages} /> }] : []),
         gh.latest
           ? { name: "Latest", mark: <ContactMark icon="commit" label="" />, note: (
               <span className="commit">
@@ -53,6 +52,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               </span>
             ), href: gh.latest.url }
           : { name: "Updated", mark: <ContactMark icon="commit" label="" />, note: month(gh.pushed), href: `${project.href}/commits` },
+        ...(gh.languages.length ? [{ name: gh.languages.length > 1 ? "Languages" : "Language", mark: <ContactMark icon="code" label="" />, note: <Languages languages={gh.languages} /> }] : []),
       ]
     : project.href
       ? [{ name: "Site", note: new URL(project.href).hostname.replace(/^www\./, ""), href: project.href }]
