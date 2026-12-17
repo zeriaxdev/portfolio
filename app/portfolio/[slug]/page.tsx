@@ -6,7 +6,8 @@ import PageHead from "@/components/PageHead";
 import { Compare, Motion } from "@/components/work/client";
 import { ContactMark } from "@/components/Marks";
 import Marquee from "@/components/Marquee";
-import ProjectLinks from "@/components/ProjectLinks";
+import Inline from "@/components/Inline";
+import Notice, { Status } from "@/components/Notice";
 import { Console, Languages, Row } from "@/components/work/parts";
 import Rows, { type RowItem } from "@/components/Rows";
 import { repoStats } from "@/lib/github";
@@ -102,20 +103,20 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </div>
       )}
 
-      <p className="project-text">{project.overview}</p>
-      <ProjectLinks actions={project.actions} release={gh?.release} repo={gh ? project.href : undefined} />
+      <p className="project-text"><Inline text={project.overview} /></p>
 
       {project.highlights && project.highlights.length > 0 && (
         <ul className="project-list">
-          {project.highlights.map((item) => <li key={item}>{item}</li>)}
+          {project.highlights.map((item) => <li key={item}><Inline text={item} /></li>)}
         </ul>
       )}
 
       {project.sections?.map((sec) => (
         <section key={sec.title} className="section project-section" aria-label={sec.title}>
           <h2 className="section-label">{sec.title}</h2>
-          {sec.text && <p className="project-section-text">{sec.text}</p>}
-          {sec.rows && <Rows items={sec.rows} />}
+          {sec.text && <p className="project-section-text"><Inline text={sec.text} /></p>}
+          {sec.notice && <Notice type={sec.notice.type}><p><Inline text={sec.notice.text} /></p></Notice>}
+          {sec.rows && <Rows items={sec.rows.map((r) => ({ ...r, meta: r.tone && r.meta ? <Status tone={r.tone}>{r.meta}</Status> : r.meta }))} />}
         </section>
       ))}
 

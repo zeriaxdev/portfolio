@@ -36,28 +36,28 @@ export function brandFor(href: string): Brand | undefined {
   }
 }
 
-/* Readable versions of a brand colour for each theme. The colour is mixed
-   toward black (light theme) or white (dark theme) only as far as needed to
-   reach 4.5:1 against that theme's page, so yellow darkens on white and
-   near-black logos (GitHub, X) lighten on dark. Backgrounds: styles/tokens.css. */
-const LIGHT_BG = [255, 255, 255];
-const DARK_BG = [15, 15, 16];
-const lin = (c: number) => { const s = c / 255; return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
-const lum = ([r, g, b]: number[]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
-const contrast = (a: number[], b: number[]) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
-const hex = (rgb: number[]) => "#" + rgb.map((c) => Math.round(c).toString(16).padStart(2, "0")).join("");
-
-function readable(base: number[], bg: number[], toward: number[]) {
-  for (let t = 0; t <= 1; t += 0.02) {
-    const c = base.map((v, i) => v + (toward[i] - v) * t);
-    if (contrast(c, bg) >= 4.5) return hex(c);
-  }
-  return hex(toward);
+/* Readable versions of a brand colour for each theme, in OKLCH: keep the
+   brand's hue, cap its chroma, and set lightness per theme (0.53 on light,
+   0.78 on dark: the status palette's levels, ≥5:1 and ≥9:1 measured).
+   Grey brands (GitHub, X, Vercel) have no hue to show, so they stay ink. */
+function oklch(h: string) {
+  const lin = (c: number) => { const s = c / 255; return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
+  const [r, g, b] = [0, 2, 4].map((i) => lin(parseInt(h.slice(i, i + 2), 16)));
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  const L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s;
+  const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
+  const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+  return { L, C: Math.hypot(A, B), H: ((Math.atan2(B, A) * 180) / Math.PI + 360) % 360 };
 }
 
 export function brandTones(h: string) {
-  const rgb = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
-  // Grey brands (GitHub, X, Vercel): no colour to show, so hover is just full ink.
-  if (Math.max(...rgb) - Math.min(...rgb) < 24) return { light: "var(--fg)", dark: "var(--fg)" };
-  return { light: readable(rgb, LIGHT_BG, [0, 0, 0]), dark: readable(rgb, DARK_BG, [255, 255, 255]) };
+  const { L, C, H } = oklch(h);
+  if (C < 0.04) return { light: "var(--fg)", dark: "var(--fg)" };
+  const f = (n: number) => n.toFixed(3);
+  return {
+    light: `oklch(${f(Math.min(L, 0.53))} ${f(Math.min(C, 0.11))} ${f(H)})`,
+    dark: `oklch(${f(Math.max(L, 0.78))} ${f(Math.min(C, 0.1))} ${f(H)})`,
+  };
 }

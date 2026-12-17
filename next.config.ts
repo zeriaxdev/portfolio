@@ -28,6 +28,7 @@ const withMDX = createMDX({
       ["rehype-highlight", { plainText: ["quote", "definition", "prompt"] }],
       local("rehype-code-lines.mjs"),
       local("rehype-kbd.mjs"),
+      local("rehype-notices.mjs"),
       "rehype-slug",
       ["rehype-autolink-headings", { behavior: "wrap", properties: { className: ["heading-anchor"] } }],
     ],

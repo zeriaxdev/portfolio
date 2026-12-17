@@ -19,12 +19,18 @@ export interface Project {
   /** Drafted from the repo README. A project without one has no detail page. */
   overview?: string;
   highlights?: string[];
-  /** Buttons under the intro: stores, mod sites. A Download for the latest GitHub release is added automatically. */
-  actions?: { label: string; href: string }[];
   /** Extra fact rows for the page foot, e.g. a private repo or a store listing that isn't live yet. */
   links?: { name: string; note: string; href?: string; icon?: string }[];
   /** Extra headed parts for projects with more to say: text, rows, or both. */
-  sections?: { title: string; text?: string; rows?: { name: string; note: string; meta?: string }[] }[];
+  /** Text in overview, highlights and sections may use [links](url), which get the site's logo, and `code`. */
+  sections?: {
+    title: string;
+    text?: string;
+    /** A GitHub-style notice under the title. */
+    notice?: { type: "note" | "tip" | "important" | "warning" | "caution"; text: string };
+    /** tone colours the meta as a status: ok, warn, new, bad, note, cyan, pink. */
+    rows?: { name: string; note: string; meta?: string; tone?: string }[];
+  }[];
 }
 
 export const projects: Project[] = [
@@ -49,22 +55,22 @@ export const projects: Project[] = [
     sections: [
       {
         title: "Games",
-        text: "Start with a Unity Mono game on the Built-in or URP pipeline. HDRP is experimental and IL2CPP is out of scope.",
+        notice: { type: "note", text: "Start with a Unity Mono game on the Built-in or URP pipeline. HDRP is experimental and IL2CPP is out of scope." },
         rows: [
-          { name: "R.E.P.O.", note: "Local play, online hosting and mods", meta: "Playable" },
-          { name: "Outer Wilds", note: "Giant’s Deep renders black from far away", meta: "With issues" },
-          { name: "Lethal Company", note: "Hosts LAN games with mods", meta: "Experimental" },
-          { name: "ULTRAKILL", note: "Menu, tutorial and level 0-1", meta: "Experimental" },
+          { name: "R.E.P.O.", note: "Local play, online hosting and mods", meta: "Playable", tone: "ok" },
+          { name: "Outer Wilds", note: "Giant’s Deep renders black from far away", meta: "With issues", tone: "warn" },
+          { name: "Lethal Company", note: "Hosts LAN games with mods", meta: "Experimental", tone: "new" },
+          { name: "ULTRAKILL", note: "Menu, tutorial and level 0-1", meta: "Experimental", tone: "new" },
         ],
       },
       {
         title: "What works",
         rows: [
-          { name: "Shaders", note: "Vertex and pixel, D3D11 to Metal", meta: "Works" },
-          { name: "Steam", note: "Overlay, rich presence, Cloud saves", meta: "Works" },
-          { name: "Mods", note: "BepInEx 5, Thunderstore profiles", meta: "Works" },
-          { name: "Multiplayer", note: "Hosting works; joining a friend untested", meta: "Partial" },
-          { name: "Compute shaders", note: "Selected Unity 2021 and 2022 data", meta: "Partial" },
+          { name: "Shaders", note: "Vertex and pixel, D3D11 to Metal", meta: "Works", tone: "ok" },
+          { name: "Steam", note: "Overlay, rich presence, Cloud saves", meta: "Works", tone: "ok" },
+          { name: "Mods", note: "BepInEx 5, Thunderstore profiles", meta: "Works", tone: "ok" },
+          { name: "Multiplayer", note: "Hosting works; joining a friend untested", meta: "Partial", tone: "warn" },
+          { name: "Compute shaders", note: "Selected Unity 2021 and 2022 data", meta: "Partial", tone: "warn" },
         ],
       },
     ],
@@ -137,8 +143,8 @@ export const projects: Project[] = [
       "Online multiplayer for Gameshow and Dub Mode, with packs shared across the lobby",
       "Save a dub as an MP4 with your voice mixed in",
       "Caption translations that sit under the pack’s original line",
+      "Also published on [GameBanana](https://gamebanana.com/mods/741068)",
     ],
-    actions: [{ label: "GameBanana", href: "https://gamebanana.com/mods/741068" }],
   },
   {
     slug: "buckshot-roulette-mac",

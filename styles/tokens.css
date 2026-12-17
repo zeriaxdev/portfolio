@@ -5,6 +5,16 @@
   --surface-raised: #f7f7f7;
   --fg:             #000000; /* a90 uses pure black */
   --fg-muted:       #767676; /* 4.5:1 on --surface */
+  /* Status palette, for notices and status labels only. One lightness and
+     chroma across hues so they read as a family; light ≥5:1 on --surface,
+     dark ≥9:1 (measured, all in sRGB gamut). Role names, not hues. */
+  --note: oklch(0.53 0.11 255); /* info, NOTE */
+  --ok:   oklch(0.53 0.11 150); /* works, playable, TIP */
+  --new:  oklch(0.53 0.11 295); /* experimental, IMPORTANT */
+  --warn: oklch(0.53 0.11 70);  /* with issues, partial, WARNING */
+  --bad:  oklch(0.53 0.11 27);  /* broken, out of scope, CAUTION */
+  --cyan: oklch(0.53 0.09 205);
+  --pink: oklch(0.53 0.11 350);
   --fg-faint:       #9a9a9a; /* decoration only, never text */
   --rule:           #e9e9e9;
   --accent:         var(--fg);
@@ -48,6 +58,13 @@
   --surface-raised: #18181a;
   --fg:             #f2f2f2;
   --fg-muted:       #9a9a9a;
+  --note: oklch(0.78 0.1 255);
+  --ok:   oklch(0.78 0.1 150);
+  --new:  oklch(0.78 0.1 295);
+  --warn: oklch(0.78 0.1 70);
+  --bad:  oklch(0.78 0.1 27);
+  --cyan: oklch(0.78 0.1 205);
+  --pink: oklch(0.78 0.1 350);
   --fg-faint:       #5f5f5f;
   --rule:           #2a2a2b;
   --object-ring:    0 0 0 var(--hair) rgb(255 255 255 / 0.14);

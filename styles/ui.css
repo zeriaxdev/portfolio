@@ -166,6 +166,28 @@
   .project-section { margin-block-start: 2.5lh; }
   .project-section-text { color: var(--fg-muted); margin-block-end: 0.75lh; max-width: 38em; }
 
+  /* Notices (components/Notice.tsx; > [!NOTE] in posts): a soft tint of the
+     notice colour, no border; the title (Pierre icon + word) in the colour,
+     the text in ink nudged slightly toward it. */
+  .notice {
+    --tone: var(--note);
+    margin-block: 1em; padding: 0.8em 1em; border-radius: 12px;
+    background: color-mix(in oklab, var(--tone) 9%, var(--surface));
+    color: color-mix(in oklab, var(--tone) 18%, var(--fg));
+  }
+  .notice > * + * { margin-block-start: 0.3em; }
+  .notice-title { display: flex; align-items: center; gap: 0.45em; color: var(--tone); font-weight: 500; }
+  .notice-title svg { flex-shrink: 0; }
+  .notice-ok { --tone: var(--ok); } .notice-new { --tone: var(--new); } .notice-warn { --tone: var(--warn); } .notice-bad { --tone: var(--bad); }
+
+  /* Status words (Playable, Partial, Experimental…) in their palette colour. */
+  .status { color: var(--tone, var(--fg-muted)); }
+  .status-ok { --tone: var(--ok); } .status-warn { --tone: var(--warn); } .status-new { --tone: var(--new); }
+  .status-bad { --tone: var(--bad); } .status-note { --tone: var(--note); } .status-cyan { --tone: var(--cyan); } .status-pink { --tone: var(--pink); }
+
+  /* `code` in project text, same as in posts. */
+  .t-code { font-family: var(--font-mono); font-size: 0.85em; padding: 0.1em 0.35em; border-radius: 5px; background: var(--surface-raised); border: var(--hair) solid var(--rule); }
+
   /* Latest commit: the message fills the line up to a split +/- pill and the date. */
   .commit { display: flex; align-items: baseline; gap: 0.6em; min-width: 0; }
   .commit-msg { flex: 1 1 auto; }
@@ -212,19 +234,14 @@
   .langs { display: grid; gap: 0.35em; }
   .langs-bar { display: flex; gap: 2px; height: 6px; border-radius: 3px; overflow: hidden; margin-block-start: 0.55em; max-width: 18rem; }
   .langs-list { display: flex; flex-wrap: wrap; column-gap: 0.9em; font-size: var(--text-sm); }
-  .langs-list i { display: inline-block; width: 0.5em; height: 0.5em; border-radius: 50%; margin-inline-end: 0.35em; vertical-align: 0.08em; }
+  .langs-list i { display: inline-block; width: 0.5em; height: 0.5em; border-radius: 2px; margin-inline-end: 0.35em; vertical-align: 0.08em; } /* square keys, matching the bar */
   .project-media { margin-block-end: 2lh; }
   .project-shot { display: block; width: 100%; height: auto; border-radius: var(--radius-md); box-shadow: var(--object-ring); }
   .project-text { max-width: 36em; text-wrap: pretty; }
   .project-list { list-style: none; padding: 0; margin-block-start: 1lh; color: var(--fg-muted); max-width: 36em; }
-  /* Bullets are drawn dots (the hover dot's shape), centred on the first line. */
-  .project-list li { position: relative; padding-inline-start: 1.1em; }
-  .project-list li::before {
-    content: ""; position: absolute; inset-inline-start: 0.3em; top: calc(0.5lh - 0.12em);
-    width: 0.24em; height: 0.24em; border-radius: 50%; background: currentColor; opacity: 0.7;
-  }
+  /* No markers: items are separated by space alone. */
+  .project-list li + li { margin-block-start: 0.35em; }
 
-  .project-links { display: flex; flex-wrap: wrap; gap: 0.4em 1.4em; margin-block-start: 1lh; }
   .project-foot { margin-block-start: 2lh; }
   .caption { display: flex; justify-content: space-between; gap: 1em; margin-block-start: 0.5lh; }
 

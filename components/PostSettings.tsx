@@ -28,7 +28,7 @@ export default function PostSettings({ slug, meta }: { slug: string; meta: PostM
   return (
     <>
       <button type="button" className="post-btn" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-        {meta.draft && <span className="draft-dot" aria-hidden />}{meta.draft ? "Draft" : "Settings"}
+        {meta.draft ? "Draft" : "Settings"}
       </button>
       {open && (
         <form className="post-settings" onSubmit={(e) => { e.preventDefault(); save(); }}>

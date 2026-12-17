@@ -87,7 +87,7 @@ export function Table({ children, ...props }: React.ComponentProps<"table">) {
 }
 
 /** Turns "![alt](src)\n*caption*" into a figure with a caption. */
-export function P({ children }: { children?: React.ReactNode }) {
+export function P({ children, ...props }: React.ComponentProps<"p">) {
   const arr = React.Children.toArray(children);
   // "The quote." — Who · Where  → a quote box. A plain paragraph, so Esqia can edit it.
   if (arr.every((c) => typeof c === "string")) {
@@ -98,7 +98,7 @@ export function P({ children }: { children?: React.ReactNode }) {
     }
   }
   const img = arr.find((c) => React.isValidElement(c) && c.type === "img");
-  if (!img) return <p>{children}</p>;
+  if (!img) return <p {...props}>{children}</p>;
   const caption = arr.find((c) => React.isValidElement(c) && c.type === "em") as React.ReactElement<{ children: React.ReactNode }> | undefined;
   return (
     <figure>
