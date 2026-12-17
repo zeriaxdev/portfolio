@@ -22,6 +22,15 @@ export interface Project {
   /** Extra fact rows for the page foot, e.g. a private repo or a store listing that isn't live yet. */
   links?: { name: string; note: string; href?: string; icon?: string }[];
   /** Extra headed parts for projects with more to say: text, rows, or both. */
+  /** An interactive "how it works": a diagram whose lines light up as you step
+      through the stages (components/work/StepThrough.tsx). Facts from the README. */
+  walkthrough?: {
+    title: string;
+    intro?: string;
+    /** The diagram, one string per line, shown in a code panel. */
+    diagram: { label: string; lines: string[] };
+    steps: { title: string; text: string; lines: number[]; stat?: { value: string; label: string } }[];
+  };
   /** Text in overview, highlights and sections may use [links](url), which get the site's logo, and `code`. */
   sections?: {
     title: string;
@@ -46,12 +55,58 @@ export const projects: Project[] = [
     tags: ["Python", "Metal", "Unity"],
     overview:
       "metalport takes the Windows copy of a Unity game you own, puts its data into Unity’s own Mac player of the exact same version, and translates its Direct3D 11 shaders to Metal, once, on your Mac. The result is a native app: no Rosetta, no Wine, no CrossOver, with the Steam overlay, invites, Cloud saves and mods working.",
-    highlights: [
-      "Shaders go through Unity’s own HLSLcc compiler with local patches, and the Metal programs are written back into the game’s shader objects",
-      "Windows-only plugins (Steam, voice, Discord) are swapped for Mac builds or stubs",
-      "One command checks a game, a second builds the app, with a log and JSON summary for every run",
-      "The repository holds tooling only: a test fails the build if any game, Unity or Valve file is ever committed",
-    ],
+    walkthrough: {
+      title: "How a port is built",
+      intro: "A Unity game’s data (scenes, assets, scripts, shaders) is mostly the same on every platform. Four things aren’t: the player, the .NET libraries, the shader code and the native plugins. metalport replaces exactly those.",
+      diagram: {
+        label: "port.py",
+        lines: [
+          "Windows depot      ─clone─►  Data/",
+          "Unity Mac player   ───────►  MacOS/",
+          "Mono libs (macOS)  ───────►  Managed/",
+          "D3D11 ─HLSLcc─► Metal ────►  Shaders",
+          "native stand-ins   ───────►  Plugins/",
+          "codesign -s -      ───────►  Game.app",
+        ],
+      },
+      steps: [
+        {
+          title: "Fetch Unity’s Mac player",
+          text: "The player must be the game’s exact Unity version. The Mac class libraries only ship inside Unity’s 5 GB editor package, so metalport reads its table of contents with a range request and streams out just the part it needs.",
+          lines: [1],
+          stat: { value: "~100 MB", label: "kept from a 5 GB download" },
+        },
+        {
+          title: "Assemble the app",
+          text: "The Windows data is cloned into a Mac app (an APFS clone, so no extra disk until it’s patched). Libraries that call Win32 are swapped for their macOS builds, and a same-size byte patch tells Unity to use Metal instead of Direct3D.",
+          lines: [0, 2],
+          stat: { value: "22", label: "class libraries swapped for R.E.P.O." },
+        },
+        {
+          title: "Translate the shaders",
+          text: "Every Direct3D 11 shader program goes through Unity’s own open-source HLSLcc compiler. Unity strips the reflection data HLSLcc needs, so metalport rebuilds it from the bytecode’s own declarations.",
+          lines: [3],
+          stat: { value: "5,826 / 5,871", label: "R.E.P.O. shader programs translated" },
+        },
+        {
+          title: "Add Metal next to Direct3D",
+          text: "The Metal programs are appended to each Shader object beside the Direct3D ones, never by re-saving whole files: that broke Photon and the animators. Every other object’s bytes are checked unchanged.",
+          lines: [3],
+          stat: { value: "59 / 59", label: "match Unity’s own Metal output" },
+        },
+        {
+          title: "Stand in for Windows plugins",
+          text: "Windows DLLs can’t load on a Mac. Steam gets the Mac library, Discord a no-op, Photon voice real Opus behind a small shim: Apple’s arm64 passes variadic arguments on the stack, so the codec read garbage until it was wrapped.",
+          lines: [4],
+          stat: { value: "1", label: "calling-convention bug, found the hard way" },
+        },
+        {
+          title: "Sign and launch",
+          text: "The finished app is signed on your Mac, re-signed after every change, and launches from Steam or the Applications folder like any other app.",
+          lines: [5],
+        },
+      ],
+    },
     sections: [
       {
         title: "Games",

@@ -9,6 +9,7 @@ import Marquee from "@/components/Marquee";
 import Inline from "@/components/Inline";
 import Notice, { Status } from "@/components/Notice";
 import { Console, Languages, Row } from "@/components/work/parts";
+import StepThrough from "@/components/work/StepThrough";
 import Rows, { type RowItem } from "@/components/Rows";
 import { repoStats } from "@/lib/github";
 import { projects, getProject } from "@/lib/projects";
@@ -104,6 +105,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       )}
 
       <p className="project-text"><Inline text={project.overview} /></p>
+
+      {project.walkthrough && (
+        <section className="section project-section" aria-label={project.walkthrough.title}>
+          <h2 className="section-label">{project.walkthrough.title}</h2>
+          {project.walkthrough.intro && <p className="project-section-text">{project.walkthrough.intro}</p>}
+          <StepThrough walkthrough={project.walkthrough} />
+        </section>
+      )}
 
       {project.highlights && project.highlights.length > 0 && (
         <ul className="project-list">
