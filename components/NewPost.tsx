@@ -25,9 +25,9 @@ export default function NewPost() {
         });
       }}
     >
-      <input autoFocus value={title} onChange={(e) => { setTitle(e.target.value); setError(""); }} placeholder="Title" aria-label="Post title" autoComplete="off" data-1p-ignore data-lpignore="true" data-bwignore />
-      <button type="submit" className="post-btn" disabled={pending}>{pending ? "Creating…" : "Create"}</button>
-      <button type="button" className="post-btn" onClick={() => setOpen(false)}>Cancel</button>
+      <input autoFocus onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }} value={title} onChange={(e) => { setTitle(e.target.value); setError(""); }} placeholder="Title" aria-label="Post title" autoComplete="off" data-1p-ignore data-lpignore="true" data-bwignore />
+      <button type="submit" className="is-primary" disabled={pending || !title.trim()}>{pending ? "Creating…" : "Create"}</button>
+      <button type="button" className="is-quiet" onClick={() => { setOpen(false); setTitle(""); setError(""); }}>Cancel</button>
       {error && <span className="muted">{error}</span>}
     </form>
   );

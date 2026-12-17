@@ -16,9 +16,18 @@
   .blog-head > .page-head { flex: 1; }
   .new-post { border: 0; padding: 0; background: none; color: var(--fg-muted); font: inherit; cursor: pointer; transition: color 0.2s; }
   .new-post:hover { color: var(--fg); }
-  .new-post-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em; }
-  .new-post-form input { height: 2em; padding-inline: 0.8em; border: var(--hair) solid var(--rule); border-radius: 999px; background: var(--surface); color: var(--fg); font: inherit; font-size: 16px; min-width: 14em; }
+  /* The form takes exactly the title line's height, so nothing below moves. */
+  .new-post-form { display: flex; align-items: center; gap: 0.4em; height: 1lh; }
+  .new-post-form input {
+    height: 100%; min-width: 12em; padding-inline: 0.75em; border: var(--hair) solid var(--rule); border-radius: 999px;
+    background: var(--surface); color: var(--fg); font: inherit; font-size: 16px; /* no iOS zoom */
+  }
   .new-post-form input:focus { outline: none; border-color: var(--fg-muted); }
+  .new-post-form button { height: 100%; padding-inline: 0.8em; border: 0; border-radius: 999px; font: inherit; font-size: var(--text-sm); cursor: pointer; }
+  .new-post-form .is-primary { background: var(--fg); color: var(--surface); }
+  .new-post-form .is-primary:disabled { opacity: 0.5; cursor: default; }
+  .new-post-form .is-quiet { padding-inline: 0.2em; background: none; color: var(--fg-muted); }
+  .new-post-form .is-quiet:hover { color: var(--fg); }
   .post-next { display: block; margin-block-start: 3lh; padding-block-start: 1.5lh; border-top: var(--hair) solid var(--rule); text-align: end; text-decoration: none; color: var(--fg); }
   .post-next span { display: block; color: var(--fg-muted); }
   .post-next strong { font-weight: 400; }
