@@ -141,6 +141,10 @@
   .row.has-mark .row-note { grid-row: 2; grid-column: 1 / -1; white-space: normal; }
   .row.has-mark .row-meta { grid-row: 1; grid-column: 2; }
   .rows > li:has(.has-mark) + li { margin-block-start: 0.4lh; }
+  /* Same gap, but no hole in the hover: each row's hit area reaches half-way
+     into the gap, so moving between rows never leaves them (the dot used to
+     fly home and the page un-dimmed for a frame). */
+  .row.has-mark::before { content: ""; position: absolute; inset: -0.2lh 0; }
   .row.has-mark .mark { position: absolute; inset-inline-start: 0; top: 0.2lh; width: 1.6lh; height: 1.6lh; margin: 0; }
   .row.has-mark .mark > * { width: 100%; height: 100%; }
   .row.has-mark .mark .mark-small { display: none; }
