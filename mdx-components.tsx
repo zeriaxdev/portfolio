@@ -1,9 +1,10 @@
 import type { MDXComponents } from "mdx/types";
 import { Definition, Demo, Kbd, Output, P, Pre, Prompt, Quote, Shortcuts, Table } from "@/components/MDXComponents";
+import BrandLink from "@/components/BrandLink";
 import Rows from "@/components/Rows";
 
 /** Components every .mdx post can use; @next/mdx reads this file by name. */
-const components: MDXComponents = { pre: Pre, table: Table, p: P, Kbd, Shortcuts, Definition, Quote, Prompt, Demo, Output, Rows };
+const components: MDXComponents = { a: BrandLink, pre: Pre, table: Table, p: P, Kbd, Shortcuts, Definition, Quote, Prompt, Demo, Output, Rows };
 
 export function useMDXComponents(): MDXComponents {
   return components;

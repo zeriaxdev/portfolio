@@ -224,22 +224,7 @@
     width: 0.24em; height: 0.24em; border-radius: 50%; background: currentColor; opacity: 0.7;
   }
 
-  /* Project links: plain links like the intro's DollarDeploy, with a small
-     icon. At rest they're ink; on hover the icon takes the brand's colour
-     (Simple Icons) and the text a softer mix of it, so it reads in both themes. */
   .project-links { display: flex; flex-wrap: wrap; gap: 0.4em 1.4em; margin-block-start: 1lh; }
-  .project-link {
-    --brand: var(--fg);
-    display: inline-flex; align-items: baseline; gap: 0.35em;
-    color: var(--fg); font-weight: 500; text-decoration: none; transition: color 0.2s;
-  }
-  .project-link .icon { align-self: center; display: inline-flex; color: var(--fg-muted); transition: color 0.2s; }
-  .project-link svg { width: 0.8em; height: 0.8em; fill: currentColor; }
-  .project-link .arrow { color: var(--fg-muted); font-weight: 400; transition: color 0.2s, transform 0.2s; }
-  .project-link:is(:hover, :focus-visible) { color: color-mix(in oklab, var(--brand) 60%, var(--fg)); }
-  .project-link:is(:hover, :focus-visible) :is(.icon, .arrow) { color: var(--brand); }
-  .project-link:is(:hover, :focus-visible) .arrow { transform: translate(0.08em, -0.08em); }
-  .project-link.is-download:is(:hover, :focus-visible) .arrow { transform: translateY(0.12em); }
   .project-foot { margin-block-start: 2lh; }
   .caption { display: flex; justify-content: space-between; gap: 1em; margin-block-start: 0.5lh; }
 

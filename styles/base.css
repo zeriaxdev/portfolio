@@ -56,6 +56,19 @@
     transition: text-decoration-color var(--dur) var(--ease);
   }
   .t-link:hover { text-decoration-color: currentColor; }
+  /* Brand links (components/BrandLink.tsx): an underlined link with the site's
+     logo. Ink at rest; on hover logo, text and underline take the brand colour,
+     pre-mixed per theme to stay 4.5:1 readable (lib/brand.ts). */
+  .brand-link {
+    color: inherit; white-space: nowrap;
+    text-decoration: underline 1px color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 0.17em;
+    transition: color 0.2s, text-decoration-color 0.2s;
+  }
+  .brand-icon { display: inline-block; width: 0.8em; height: 0.8em; margin-inline-end: 0.3em; vertical-align: -0.06em; fill: var(--fg-muted); transition: fill 0.2s; }
+  .brand-link:is(:hover, :focus-visible) { color: var(--brand-l); text-decoration-color: currentColor; }
+  .brand-link:is(:hover, :focus-visible) .brand-icon { fill: currentColor; }
+  .dark .brand-link:is(:hover, :focus-visible) { color: var(--brand-d); }
+
   /* A company name in running text: weight says "link", no underline. */
   .t-org { color: inherit; font-weight: 500; text-decoration: none; }
   .t-org:hover { opacity: 0.7; }

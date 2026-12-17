@@ -107,8 +107,8 @@
      icon while editing; the real ones come back when the page refreshes. */
   .esqia-editor .code-head .code-icon, .esqia-editor .code-head .code-name { display: none; }
   .esqia-editor .code-head::before { content: "Editing code · first line // file.ts names it"; color: var(--c-text, var(--fg-muted)); }
-  .prose a:not(.heading-anchor, .row, .post-btn) { color: inherit; text-decoration: underline 1px color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 0.17em; transition: text-decoration-color 0.2s; }
-  .prose a:not(.heading-anchor, .row, .post-btn):hover { text-decoration-color: currentColor; }
+  .prose a:not(.heading-anchor, .row, .post-btn, .brand-link) { color: inherit; text-decoration: underline 1px color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 0.17em; transition: text-decoration-color 0.2s; }
+  .prose a:not(.heading-anchor, .row, .post-btn, .brand-link):hover { text-decoration-color: currentColor; }
   .prose :is(ul, ol):not(.rows, .shortcuts) { padding-inline-start: 1.2em; }
   .prose ul:not(.rows, .shortcuts) { list-style: none; padding-inline-start: 1.1em; }
   .prose ul:not(.rows, .shortcuts) > li { position: relative; }
