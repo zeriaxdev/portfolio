@@ -204,7 +204,7 @@ export const projects: Project[] = [
   {
     slug: "buckshot-roulette-mac",
     name: "buckshot-roulette-mac",
-    note: "A native Mac build from your Steam copy",
+    note: "Your Steam copy, native on Mac",
     kind: "macOS",
     group: "tools",
     description: "Unofficial native macOS build of Buckshot Roulette from your own Steam copy.",
