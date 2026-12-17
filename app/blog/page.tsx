@@ -17,17 +17,21 @@ export default function BlogPage() {
         <PageHead title="Writing" />
         {process.env.NODE_ENV === "development" && <NewPost />}
       </div>
-      <Rows
-        items={posts.map((post) => ({
-          name: post.draft ? <>{post.title} <span className="draft-tag">Draft</span></> : post.title,
-          href: `/blog/${post.slug}`,
-          meta: (
-            <time dateTime={post.date}>
-              {new Date(post.date).toLocaleDateString("en-GB", { month: "short", year: "numeric" })}
-            </time>
-          ),
-        }))}
-      />
+      {posts.length === 0 ? (
+        <p className="project-section-text">Nothing here yet. Posts will show up here once they’re published.</p>
+      ) : (
+        <Rows
+          items={posts.map((post) => ({
+            name: post.draft ? <>{post.title} <span className="draft-tag">Draft</span></> : post.title,
+            href: `/blog/${post.slug}`,
+            meta: (
+              <time dateTime={post.date}>
+                {new Date(post.date).toLocaleDateString("en-GB", { month: "short", year: "numeric" })}
+              </time>
+            ),
+          }))}
+        />
+      )}
     </>
   );
 }
