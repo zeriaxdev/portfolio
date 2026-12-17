@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import { siBun, siDocker, siFigma, siGit, siGnubash, siGo, siLinux, siNextdotjs, siNodedotjs, siPython, siReact, siRust, siSwift, siTypescript } from "simple-icons";
 import { orgMarks } from "@/components/Background";
 import { ContactMark } from "@/components/Marks";
@@ -6,10 +7,11 @@ import PrintButton from "@/components/PrintButton";
 import { cv, type CvEntry } from "@/lib/cv";
 import { listed } from "@/lib/work";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "CV",
   description: "CV of Egor Gaynutdinov: product designer at DollarDeploy in Helsinki.",
-};
+  path: "/cv",
+});
 
 const ICONS: Record<string, { path: string; hex: string }> = {
   figma: siFigma, typescript: siTypescript, react: siReact, nextdotjs: siNextdotjs, nodedotjs: siNodedotjs, bun: siBun,

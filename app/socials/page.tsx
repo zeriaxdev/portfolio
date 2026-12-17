@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import PageHead from "@/components/PageHead";
 import { ContactMark } from "@/components/Marks";
 import Rows from "@/components/Rows";
 import { contact } from "@/lib/work";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Contact",
   description: "Email, LinkedIn, GitHub, X and Bluesky for Egor Gaynutdinov (zeriax).",
-};
+  path: "/socials",
+});
 
 export default function Contact() {
   return (

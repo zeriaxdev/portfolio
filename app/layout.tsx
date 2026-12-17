@@ -32,16 +32,18 @@ export const metadata: Metadata = {
     template: "%s · zeriax",
   },
   description: siteDescription,
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "zeriax",
+    title: "Egor Gaynutdinov · zeriax",
     description: siteDescription,
     type: "website",
-    url: "https://zeriax.com",
+    url: "/",
     siteName: "zeriax",
+    locale: "en_GB",
   },
   twitter: {
-    card: "summary",
-    title: "zeriax",
+    card: "summary_large_image",
+    title: "Egor Gaynutdinov · zeriax",
     description: siteDescription,
   },
 };

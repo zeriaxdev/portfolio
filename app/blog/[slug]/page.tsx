@@ -1,6 +1,7 @@
 import { getBlogPost, getBlogPosts } from "@/lib/blog";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import Link from "next/link";
 import CopyLink from "@/components/CopyLink";
 import PostSettings from "@/components/PostSettings";
@@ -26,26 +27,15 @@ export async function generateMetadata({
     return;
   }
 
-  const description = post.content.replace(/[#*`>\[\]]/g, "").substring(0, 160);
-
-  return {
+  const description = post.description || post.content.replace(/[#*`>\[\]]/g, "").replace(/\s+/g, " ").trim().slice(0, 160);
+  return pageMeta({
     title: post.title,
     description,
-    openGraph: {
-      title: post.title,
-      description,
-      type: "article",
-      publishedTime: post.date,
-      url: `https://zeriax.com/blog/${post.slug}`,
-      images: [{ url: `/blog/${post.slug}/opengraph-image`, width: 1200, height: 630 }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: post.title,
-      description,
-      images: [`/blog/${post.slug}/opengraph-image`],
-    },
-  };
+    path: `/blog/${post.slug}`,
+    image: `/blog/${post.slug}/opengraph-image`,
+    type: "article",
+    publishedTime: post.date,
+  });
 }
 
 export default async function BlogPostPage({

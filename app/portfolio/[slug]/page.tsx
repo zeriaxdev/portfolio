@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const project = getProject(slug);
   if (!project?.overview || hidden.has(project.slug)) return { title: "Page not found" };
-  return { title: project.name, description: project.description };
+  return { ...pageMeta({ title: project.name, description: project.description, path: `/portfolio/${project.slug}`, image: `/portfolio/${project.slug}/opengraph-image` }) };
 }
 
 const day = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });

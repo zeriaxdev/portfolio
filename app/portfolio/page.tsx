@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import PageHead from "@/components/PageHead";
 import Background from "@/components/Background";
 import Rows from "@/components/Rows";
 import { groups } from "@/lib/projects";
 import { listed, projectHref } from "@/lib/work";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Work",
   description: "Product design at DollarDeploy, and smaller side projects by Egor Gaynutdinov.",
-};
+  path: "/portfolio",
+});
 
 
 export default function Portfolio() {

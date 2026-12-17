@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/meta";
 import NewPost from "@/components/NewPost";
 import PageHead from "@/components/PageHead";
 import Rows from "@/components/Rows";
 import { getBlogPosts } from "@/lib/blog";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Writing",
-  description: "Posts by zeriax.",
-};
+  description: "Posts by Egor Gaynutdinov (zeriax).",
+  path: "/blog",
+});
 
 export default function BlogPage() {
   const posts = getBlogPosts();
